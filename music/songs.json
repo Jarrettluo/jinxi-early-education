@@ -1,0 +1,14 @@
+{
+  "updated": "2026-12-07",
+  "songs": [
+    {
+      "id": "one-little-finger",
+      "title": "One Little Finger",
+      "titleCn": "一根小手指",
+      "subtitle": "手指律动儿歌 · 认识身体部位",
+      "emoji": "👆",
+      "file": "audio/01-one-little-finger.mp3",
+      "theme": ["#ffd8a8", "#ff9f68"]
+    }
+  ]
+}

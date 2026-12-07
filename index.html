@@ -71,6 +71,27 @@
             font-size: 0.85rem;
             line-height: 1.4;
         }
+        .music-card {
+            grid-column: 1 / -1;
+            flex-direction: row;
+            justify-content: center;
+            gap: 18px;
+            padding: 22px 15px;
+            background: linear-gradient(135deg, #fff4e6 0%, #ffe8d9 55%, #ffe3ec 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .music-card::after {
+            content: '';
+            position: absolute;
+            right: -30px; top: -30px;
+            width: 130px; height: 130px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,159,104,0.28), rgba(255,159,104,0) 70%);
+        }
+        .music-card .card-icon { font-size: 2.6rem; margin-bottom: 0; }
+        .music-card .music-text { text-align: left; }
+        .music-card .card-title { margin-bottom: 4px; }
+        .music-card .card-desc { text-align: left; }
 
         @media (max-width: 480px) {
             .container { padding: 15px; }
@@ -94,6 +115,8 @@
             .card { padding: 16px 10px; }
             .card-icon { font-size: 2rem; }
             .card-title { font-size: 0.9rem; }
+            .music-card { padding: 16px 12px; gap: 12px; }
+            .music-card .card-icon { font-size: 2.1rem; }
         }
 
         @media (min-width: 768px) {
@@ -111,6 +134,14 @@
         <p class="subtitle">选择你喜欢的课程开始学习吧</p>
         
         <div class="cards">
+            <a href="music/" class="card music-card">
+                <span class="card-icon">🎵</span>
+                <div class="music-text">
+                    <h2 class="card-title">早教音乐</h2>
+                    <p class="card-desc">经典儿歌 · 循环播放<br>边听边玩边学</p>
+                </div>
+            </a>
+
             <a href="child-poetry/" class="card poetry-card">
                 <span class="card-icon">🏯</span>
                 <h2 class="card-title">诗词歌赋</h2>
