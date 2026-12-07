@@ -27,6 +27,15 @@
       "emoji": "🚶",
       "file": "audio/03-walking-walking.mp3",
       "theme": ["#cfdcff", "#6f8fe8"]
+    },
+    {
+      "id": "the-bath-song",
+      "title": "The Bath Song",
+      "titleCn": "洗澡歌",
+      "subtitle": "生活自理儿歌 · 认识身体部位",
+      "emoji": "🛁",
+      "file": "audio/04-the-bath-song.mp3",
+      "theme": ["#c9ecf2", "#57b8c9"]
     }
   ]
 }
