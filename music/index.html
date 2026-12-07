@@ -226,14 +226,10 @@
   .lrc-empty-icon { font-size: 26px; opacity: 0.28; }
   .lrc-empty-text { font-size: 12px; color: var(--ink-3); opacity: 0.75; letter-spacing: 1px; }
 
-  /* 全屏歌词模式 */
-  .app.full .disc-wrap { width: 96px; margin-bottom: 6px; }
-  .app.full .disc-emoji { font-size: 30px; }
-  .app.full .tonearm { display: none; }
-  .app.full .song-title { font-size: 15px; }
+  /* 全屏歌词模式：唱片移除，歌词吸收其高度，下方控件位置不变 */
+  .app.full .disc-wrap { display: none; }
+  .app.full .song-title { display: none; }
   .app.full .song-sub { display: none; }
-  .app.full .stage { justify-content: flex-start; padding-top: 4px; }
-  .app.full .lyrics { flex: 1 1 auto; height: auto; margin-top: 10px; }
   .app.full .lrc-en { font-size: 15px; }
   .app.full .lrc-line.cur .lrc-en { font-size: 19px; }
   .app.full .lrc-hint { opacity: 0; }
@@ -276,14 +272,15 @@
   .ctrl-main:active { transform: scale(0.94); background: var(--accent); }
   .ctrl-main svg { width: 31px; height: 31px; }
 
-  /* 顶部工具条：三个按钮一排，固定高度不跳动 */
+  /* 底部工具条：三个按钮一排，固定高度不跳动 */
   .toolbar {
     flex: 0 0 auto;
-    height: 44px;
+    height: 46px;
     padding: 0 14px;
     display: flex; align-items: center; justify-content: center; gap: 8px;
     position: relative; z-index: 5;
   }
+  .nav-spacer { width: 38px; height: 38px; }
   .mode-btn {
     display: flex; align-items: center; justify-content: center; gap: 5px;
     height: 30px; padding: 0 12px; border-radius: 15px;
@@ -359,8 +356,6 @@
     .lyrics { height: 108px; margin-top: 10px; }
     .progress-block { margin-top: 8px; }
     .ctrl-main { width: 64px; height: 64px; }
-    /* 短屏：顶部工具栏与唱片之间空间不足，隐藏唱臂避免遮挡 */
-    .tonearm { display: none; }
   }
 </style>
 </head>
@@ -373,25 +368,10 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
     </button>
     <div class="bar-title">早教音乐</div>
-    <button class="nav-btn" id="listBtn" aria-label="播放列表">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
-    </button>
+    <span class="nav-spacer"></span>
   </div>
 
-  <div class="toolbar" id="toolbar">
-    <button class="mode-btn" id="repeatBtn" aria-label="单曲重复">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 014-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 01-4 4H3"/><path d="M11 10.2l1.5-1v5"/></svg>
-      <span>单曲重复</span>
-    </button>
-    <button class="mode-btn" id="loopBtn" aria-label="列表循环">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 014-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 01-4 4H3"/></svg>
-      <span>列表循环</span>
-    </button>
-    <button class="mode-btn" id="playlistBtn" aria-label="播放列表">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
-      <span>播放列表 <span id="plCount">1</span></span>
-    </button>
-  </div>
+
 
   <div class="stage">
     <div class="disc-wrap" id="discWrap">
@@ -461,6 +441,21 @@
       </button>
     </div>
 
+  <div class="toolbar" id="toolbar">
+    <button class="mode-btn" id="playlistBtn" aria-label="播放列表">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+      <span>播放列表</span>
+    </button>
+    <button class="mode-btn" id="repeatBtn" aria-label="单曲重复">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 014-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 01-4 4H3"/><path d="M11 10.2l1.5-1v5"/></svg>
+      <span>单曲重复</span>
+    </button>
+    <button class="mode-btn" id="loopBtn" aria-label="列表循环">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 014-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 01-4 4H3"/></svg>
+      <span>列表循环</span>
+    </button>
+  </div>
+
   </div>
 </div>
 
@@ -499,11 +494,9 @@
   var repeatBtn = document.getElementById('repeatBtn');
   var loopBtn = document.getElementById('loopBtn');
   var playlistBtn = document.getElementById('playlistBtn');
-  var listBtn = document.getElementById('listBtn');
   var sheet = document.getElementById('sheet');
   var mask = document.getElementById('mask');
   var listEl = document.getElementById('list');
-  var plCount = document.getElementById('plCount');
   var sheetCount = document.getElementById('sheetCount');
   var glow = document.getElementById('glow');
   var toastEl = document.getElementById('toast');
@@ -582,7 +575,6 @@
   }
 
   function renderList() {
-    plCount.textContent = songs.length;
     sheetCount.textContent = songs.length + ' 首';
     listEl.innerHTML = '';
     songs.forEach(function (s, i) {
@@ -661,7 +653,13 @@
 
   function centerLine(animate) {
     if (!lrcEls.length) return;
-    var el = lrcEls[Math.max(0, lrcIdx)];
+    if (lrcIdx < 0) {
+      curTop = 0;
+      lyricsInner.style.transition = animate ? 'transform 0.45s ease' : 'none';
+      lyricsInner.style.transform = 'translate3d(0,0,0)';
+      return;
+    }
+    var el = lrcEls[lrcIdx];
     if (!el) return;
     var top = el.offsetTop + el.offsetHeight / 2 - lyricsBox.clientHeight / 2;
     curTop = top;
@@ -756,11 +754,27 @@
   lyricsBox.addEventListener('pointerup', endDrag);
   lyricsBox.addEventListener('pointercancel', endDrag);
 
+  // 全屏时唱片与副标题被移除，把腾出的高度补给歌词区，下方控件位置保持不变
+  function freedHeight() {
+    var discH = discWrap.offsetHeight + (parseFloat(getComputedStyle(discWrap).marginBottom) || 0);
+    var titleH = songTitle.offsetHeight + (parseFloat(getComputedStyle(songSub).marginTop) || 0);
+    var subH = songSub.offsetHeight;
+    return discH + titleH + subH;
+  }
+
   function setFull(on) {
+    if (on && !lrc.length) return;
+    var baseH = lyricsBox.getBoundingClientRect().height;
+    var freed = on ? freedHeight() : 0;
     fullMode = on;
     app.classList.toggle('full', on);
+    if (on) {
+      lyricsBox.style.height = Math.round(baseH + freed) + 'px';
+    } else {
+      lyricsBox.style.height = '';
+    }
     setTimeout(function () { centerLine(false); }, 60);
-    setTimeout(function () { centerLine(true); }, 500);
+    setTimeout(function () { centerLine(true); }, 520);
   }
 
   // ---------- 播放核心 ----------
@@ -933,7 +947,6 @@
   function openSheet() { sheet.classList.add('show'); mask.classList.add('show'); }
   function closeSheet() { sheet.classList.remove('show'); mask.classList.remove('show'); }
   playlistBtn.addEventListener('click', openSheet);
-  listBtn.addEventListener('click', openSheet);
   mask.addEventListener('click', closeSheet);
 
   // 锁屏控制
@@ -946,7 +959,17 @@
     } catch (e) {}
   }
 
-  window.addEventListener('resize', function () { centerLine(false); });
+  window.addEventListener('resize', function () {
+    if (fullMode) {
+      var h = lyricsBox.getBoundingClientRect().height;
+      lyricsBox.style.height = '';
+      var baseH = lyricsBox.getBoundingClientRect().height;
+      lyricsBox.style.height = Math.round(baseH) + 'px';
+      setTimeout(function () { centerLine(false); }, 30);
+    } else {
+      centerLine(false);
+    }
+  });
 
   // ---------- 启动 ----------
   fetch('songs.json?v=' + Date.now())
