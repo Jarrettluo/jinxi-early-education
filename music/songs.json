@@ -24,7 +24,8 @@
       "theme": [
         "#c7ecd8",
         "#5cc79a"
-      ]
+      ],
+      "lyrics": "lyrics/hello-hello.json"
     },
     {
       "id": "walking-walking",
@@ -36,7 +37,8 @@
       "theme": [
         "#cfdcff",
         "#6f8fe8"
-      ]
+      ],
+      "lyrics": "lyrics/walking-walking.json"
     },
     {
       "id": "the-bath-song",
@@ -48,7 +50,8 @@
       "theme": [
         "#c9ecf2",
         "#57b8c9"
-      ]
+      ],
+      "lyrics": "lyrics/the-bath-song.json"
     },
     {
       "id": "open-shut-them",
@@ -73,7 +76,8 @@
       "theme": [
         "#ffe7a8",
         "#f2c249"
-      ]
+      ],
+      "lyrics": "lyrics/if-you-are-happy.json"
     },
     {
       "id": "wag-your-tail",
@@ -86,7 +90,8 @@
         "#ffe4b8",
         "#e8a33d"
       ],
-      "cover": "covers/wag-your-tail.svg"
+      "cover": "covers/wag-your-tail.svg",
+      "lyrics": "lyrics/wag-your-tail.json"
     }
   ]
 }
