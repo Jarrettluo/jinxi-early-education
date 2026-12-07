@@ -45,6 +45,15 @@
       "emoji": "🙌",
       "file": "audio/05-open-shut-them.mp3",
       "theme": ["#ffe0c9", "#f2a15f"]
+    },
+    {
+      "id": "wag-your-tail",
+      "title": "Wag Your Tail",
+      "titleCn": "摇摇尾巴",
+      "subtitle": "动物模仿儿歌 · 快慢动作跟做",
+      "emoji": "🐶",
+      "file": "audio/07-wag-your-tail.mp3",
+      "theme": ["#ffe4b8", "#e8a33d"]
     }
   ]
 }
