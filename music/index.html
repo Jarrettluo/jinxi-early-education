@@ -176,7 +176,7 @@
     margin-top: 14px;
     overflow: hidden;
     cursor: pointer;
-    transition: height 0.45s cubic-bezier(.22,1,.36,1), margin 0.45s, flex 0.45s;
+    transition: none;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%);
     mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%);
     touch-action: none;
@@ -767,14 +767,14 @@
     var baseH = lyricsBox.getBoundingClientRect().height;
     var freed = on ? freedHeight() : 0;
     fullMode = on;
+    // 高度即刻生效，不做过渡，底部控件视觉上完全静止
+    lyricsBox.style.transition = 'none';
     app.classList.toggle('full', on);
-    if (on) {
-      lyricsBox.style.height = Math.round(baseH + freed) + 'px';
-    } else {
-      lyricsBox.style.height = '';
-    }
-    setTimeout(function () { centerLine(false); }, 60);
-    setTimeout(function () { centerLine(true); }, 520);
+    lyricsBox.style.height = on ? Math.round(baseH + freed) + 'px' : '';
+    // 强制同步一次布局，避免浏览器合并成动画帧
+    void lyricsBox.offsetHeight;
+    setTimeout(function () { centerLine(false); }, 30);
+    setTimeout(function () { centerLine(true); }, 380);
   }
 
   // ---------- 播放核心 ----------
