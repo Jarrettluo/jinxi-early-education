@@ -93,6 +93,28 @@
         .music-card .card-title { margin-bottom: 4px; }
         .music-card .card-desc { text-align: left; }
 
+        .say-card {
+            grid-column: 1 / -1;
+            flex-direction: row;
+            justify-content: center;
+            gap: 18px;
+            padding: 22px 15px;
+            background: linear-gradient(135deg, #fff8e8 0%, #ffeecd 55%, #e6f4ff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .say-card::after {
+            content: '';
+            position: absolute;
+            left: -30px; bottom: -30px;
+            width: 130px; height: 130px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(120,180,240,0.25), rgba(120,180,240,0) 70%);
+        }
+        .say-card .card-icon { font-size: 2.6rem; margin-bottom: 0; }
+        .say-card .say-text { text-align: left; }
+        .say-card .card-title { margin-bottom: 4px; }
+        .say-card .card-desc { text-align: left; }
+
         @media (max-width: 480px) {
             .container { padding: 15px; }
             h1 { font-size: 1.6rem; margin-bottom: 0.5rem; }
@@ -139,6 +161,14 @@
                 <div class="music-text">
                     <h2 class="card-title">早教音乐</h2>
                     <p class="card-desc">经典儿歌 · 循环播放<br>边听边玩边学</p>
+                </div>
+            </a>
+
+            <a href="see-and-say/" class="card say-card">
+                <span class="card-icon">🗣️</span>
+                <div class="say-text">
+                    <h2 class="card-title">见物能聊</h2>
+                    <p class="card-desc">看见什么说什么 · 亲子英语启蒙<br>真实发音 · 边玩边学</p>
                 </div>
             </a>
 

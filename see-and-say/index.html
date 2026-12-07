@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#FFF7EA">
+<title>见物能聊 · 看见什么说什么</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --ink:#3D3230; --ink-2:#7A6D66; --ink-3:#A99C93;
+  --paper:#FFF7EA; --card:#FFFFFF;
+  --egg:#E8971F; --egg-soft:#FFF0D2;
+  --cup:#2E86C8; --cup-soft:#E3F1FB;
+  --shadow:0 10px 30px rgba(122,90,50,.12), 0 2px 6px rgba(122,90,50,.06);
+}
+html,body{height:100%}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink); background:var(--paper); overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- 背景装饰 ---------- */
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bg::before,.bg::after{content:'';position:absolute;border-radius:50%;filter:blur(60px)}
+.bg::before{width:70vw;height:70vw;left:-25vw;top:-20vw;background:rgba(255,214,138,.55)}
+.bg::after{width:65vw;height:65vw;right:-28vw;bottom:-18vw;background:rgba(168,212,245,.5)}
+.dot-grid{position:absolute;inset:0;background-image:radial-gradient(rgba(160,130,100,.10) 1px,transparent 1px);background-size:18px 18px;opacity:.65}
+
+/* ---------- 顶栏 ---------- */
+.top{
+  position:fixed;top:0;left:0;right:0;height:56px;padding:0 14px;
+  padding-top:env(safe-area-inset-top,0px);z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(255,247,234,.86);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(180,150,110,.14);
+}
+.brand{display:flex;align-items:center;gap:7px;font-size:16px;font-weight:700;letter-spacing:.5px}
+.brand .logo{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:15px;
+  background:linear-gradient(135deg,#FFD98A,#FFB85C);box-shadow:0 3px 8px rgba(230,160,60,.35)}
+.tools{display:flex;align-items:center;gap:8px}
+.pill-btn{
+  border:1px solid rgba(150,120,85,.20);background:rgba(255,255,255,.85);
+  height:30px;padding:0 11px;border-radius:15px;font-size:12.5px;font-weight:600;color:var(--ink-2);
+  display:flex;align-items:center;gap:5px;cursor:pointer;transition:.2s;
+}
+.pill-btn:active{transform:scale(.94)}
+.pill-btn.on{background:var(--ink);color:#FFF7EA;border-color:var(--ink)}
+.pager{font-size:12.5px;font-weight:700;color:var(--ink-3);letter-spacing:1px;min-width:34px;text-align:right}
+
+/* ---------- 卡片容器 ---------- */
+.deck{
+  position:fixed;left:0;right:0;bottom:0;
+  top:calc(56px + env(safe-area-inset-top,0px));
+  display:flex;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;z-index:10;
+}
+.deck::-webkit-scrollbar{display:none}
+
+.card{
+  min-width:100%;width:100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:14px 16px calc(30px + env(safe-area-inset-bottom,0px));
+  display:flex;flex-direction:column;gap:14px;
+}
+
+/* ---------- 主图 ---------- */
+.hero{
+  position:relative;border-radius:26px;background:var(--card);box-shadow:var(--shadow);
+  padding:10px 10px 6px;overflow:hidden;flex:0 0 auto;
+}
+.hero .blob{position:absolute;width:64%;height:70%;border-radius:50%;left:18%;top:8%;
+  filter:blur(26px);opacity:.6;transition:.6s}
+.hero[data-accent="egg"] .blob{background:#FFE3A8}
+.hero[data-accent="cup"] .blob{background:#CDE8FA}
+.hero img{position:relative;display:block;width:100%;max-width:min(34vh,240px);margin:0 auto;
+  aspect-ratio:1/1;object-fit:contain;animation:float 5.5s ease-in-out infinite;mix-blend-mode:multiply}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.hero .spark{position:absolute;font-size:19px;opacity:.55;animation:twinkle 3s ease-in-out infinite}
+.hero .s1{left:12%;top:18%}
+.hero .s2{right:13%;top:26%;animation-delay:.8s;font-size:15px}
+.hero .s3{left:20%;bottom:16%;animation-delay:1.6s;font-size:13px}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.9) rotate(-6deg)}50%{opacity:.8;transform:scale(1.15) rotate(6deg)}}
+
+/* ---------- 单词区 ---------- */
+.word-block{text-align:center;padding:0 4px}
+.word-line{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+.word{
+  font-family:"Trebuchet MS","Arial Rounded MT Bold","Verdana",sans-serif;
+  font-size:52px;font-weight:800;letter-spacing:-1px;line-height:1.05;
+  transition:.3s;
+}
+.word-block{cursor:pointer;position:relative}
+.word-block:active .word{transform:scale(.96)}
+.word-snd{
+  width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  background:rgba(255,255,255,.95);box-shadow:0 3px 10px rgba(122,90,50,.14);transition:.22s;
+}
+.word-block:active .word-snd{transform:scale(.9)}
+.word-snd svg{width:16px;height:16px}
+.card[data-accent="egg"] .word-snd{color:var(--egg)}
+.card[data-accent="cup"] .word-snd{color:var(--cup)}
+.card[data-accent="egg"] .word{color:var(--egg)}
+.card[data-accent="cup"] .word{color:var(--cup)}
+.ipa{font-size:15px;color:var(--ink-3);font-family:"Trebuchet MS",sans-serif;letter-spacing:.5px;margin-left:-1px}
+.cn-word{font-size:17px;color:var(--ink-2);font-weight:600;margin-top:5px}
+.cn-word b{color:var(--ink);font-weight:700}
+
+/* ---------- 分区标题 ---------- */
+.sec-title{display:flex;align-items:center;gap:8px;margin:2px 2px -2px}
+.sec-title .bar{width:4px;height:15px;border-radius:2px}
+.card[data-accent="egg"] .sec-title .bar{background:var(--egg)}
+.card[data-accent="cup"] .sec-title .bar{background:var(--cup)}
+.sec-title h2{font-size:14.5px;font-weight:700;letter-spacing:.4px}
+.sec-title .hint{font-size:11.5px;color:var(--ink-3);font-weight:500}
+.sec-title .all-btn{margin-left:auto;font-size:11.5px;color:var(--ink-2);background:rgba(255,255,255,.9);
+  border:1px solid rgba(150,120,85,.18);padding:5px 10px;border-radius:12px;font-weight:600;cursor:pointer}
+.sec-title .all-btn:active{transform:scale(.95)}
+
+/* ---------- 句子列表 ---------- */
+.sentences{display:flex;flex-direction:column;gap:9px}
+.sent{
+  display:flex;align-items:center;gap:11px;background:var(--card);border-radius:18px;
+  padding:13px 14px;box-shadow:0 4px 14px rgba(122,90,50,.07);
+  border:1.5px solid transparent;cursor:pointer;transition:.22s;
+  position:relative;overflow:hidden;
+}
+.sent:active{transform:scale(.985)}
+.sent .spk{
+  flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  transition:.25s;
+}
+.card[data-accent="egg"] .sent .spk{background:var(--egg-soft);color:var(--egg)}
+.card[data-accent="cup"] .sent .spk{background:var(--cup-soft);color:var(--cup)}
+.sent .spk svg{width:17px;height:17px}
+.sent .txt{flex:1;min-width:0;text-align:left}
+.sent .en{
+  font-family:"Trebuchet MS","Verdana",sans-serif;
+  font-size:17.5px;font-weight:700;line-height:1.35;letter-spacing:.2px;color:var(--ink);
+}
+.sent .zh{font-size:12.5px;color:var(--ink-3);margin-top:3px;line-height:1.4;transition:.3s}
+body.zh-hide .sent .zh{display:none}
+.sent.playing{border-color:currentColor;box-shadow:0 6px 20px rgba(122,90,50,.16)}
+.card[data-accent="egg"] .sent.playing{background:var(--egg-soft);color:var(--egg)}
+.card[data-accent="cup"] .sent.playing{background:var(--cup-soft);color:var(--cup)}
+.sent.playing .spk{background:#fff}
+.sent.playing .spk svg{animation:pulse .9s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+
+/* ---------- 数数 / 互动 ---------- */
+.play-area{background:var(--card);border-radius:22px;padding:15px 14px 17px;box-shadow:0 4px 16px rgba(122,90,50,.07)}
+.play-hint{font-size:12.5px;color:var(--ink-3);text-align:center;margin-bottom:12px;font-weight:500;min-height:18px}
+.eggs-row{display:flex;justify-content:center;gap:8px;flex-wrap:nowrap}
+.egg-item{
+  position:relative;flex:1;max-width:62px;aspect-ratio:1/1.22;border-radius:50% 50% 48% 48%/60% 60% 40% 40%;
+  background:linear-gradient(160deg,#FFFDF6,#FFF3DC);border:2px dashed rgba(200,160,90,.45);
+  display:grid;place-items:center;font-size:19px;cursor:pointer;transition:.28s cubic-bezier(.34,1.56,.64,1);
+}
+.egg-item:active{transform:scale(.9)}
+.egg-item.done{background:linear-gradient(160deg,#FFE9AF,#FFD46E);border-style:solid;border-color:#E8971F;
+  box-shadow:0 4px 12px rgba(232,151,31,.35);transform:translateY(-2px)}
+.egg-item.done::after{
+  content:attr(data-n);position:absolute;top:-7px;right:-6px;width:20px;height:20px;border-radius:50%;
+  background:var(--egg);color:#fff;font-size:11.5px;font-weight:800;display:grid;place-items:center;
+  box-shadow:0 2px 6px rgba(0,0,0,.18);
+}
+.egg-item.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+.cup-play{display:flex;flex-direction:column;align-items:center;gap:12px}
+.cup-stage{position:relative;width:150px;height:170px;cursor:pointer;transition:.25s}
+.cup-stage:active{transform:scale(.95)}
+.cup-stage svg{display:block;width:100%;height:100%}
+.tap-badge{position:absolute;right:-14px;top:2px;background:var(--cup);color:#fff;font-size:10px;
+  font-weight:700;padding:4px 8px;border-radius:10px;box-shadow:0 3px 8px rgba(46,134,200,.4);
+  animation:bounce 1.4s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.progress-dots{display:flex;gap:6px}
+.progress-dots i{width:7px;height:7px;border-radius:50%;background:rgba(46,134,200,.22);transition:.3s}
+.progress-dots i.on{background:var(--cup);transform:scale(1.15)}
+
+/* ---------- 家长提示 ---------- */
+.tip{
+  background:linear-gradient(135deg,#FFF9E8,#FFF3D6);border-radius:18px;padding:14px 15px;
+  border:1px solid rgba(220,180,100,.28);display:flex;gap:11px;
+}
+.tip .ic{font-size:18px;flex:0 0 auto;line-height:1.2}
+.tip .t{font-size:12px;color:#8A6B33;line-height:1.65}
+.tip .t b{color:#6B4F1E;font-weight:700}
+
+/* ---------- 底部提示 ---------- */
+.swipe-tip{
+  position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);
+  font-size:11px;color:var(--ink-3);background:rgba(255,255,255,.9);padding:6px 14px;border-radius:12px;
+  box-shadow:0 4px 14px rgba(122,90,50,.12);
+  backdrop-filter:blur(8px);z-index:60;display:flex;align-items:center;gap:6px;transition:opacity .5s;
+}
+.swipe-tip.hide{opacity:0;pointer-events:none}
+
+@media (min-width:640px){
+  .card{max-width:520px;margin:0 auto;padding-left:0;padding-right:0}
+  .word{font-size:60px}
+}
+
+/* 小屏幕：主图缩小，让句子更早出现 */
+@media (max-width:360px), (max-height:700px){
+  .hero{padding:6px 6px 2px;border-radius:22px}
+  .hero img{max-width:min(27vh,180px)}
+  .word{font-size:44px}
+  .card{gap:11px;padding-top:10px}
+  .sent{padding:11px 12px;gap:9px}
+  .sent .en{font-size:16.5px}
+}
+</style>
+</head>
+<body>
+<div class="bg"><div class="dot-grid"></div></div>
+
+<header class="top">
+  <div class="brand"><span class="logo">🗣️</span><span>见物能聊</span></div>
+  <div class="tools">
+    <button class="pill-btn on" id="zhToggle">中 / EN</button>
+    <div class="pager" id="pager">1 / 2</div>
+  </div>
+</header>
+
+<main class="deck" id="deck"></main>
+
+<div class="swipe-tip" id="swipeTip">左右滑动看下一页 →</div>
+
+<script>
+const DATA = [
+  {
+    id:'egg', accent:'egg', icon:'🥚',
+    word:'Egg', ipa:'/eɡ/', cn:'鸡蛋',
+    img:'img/egg.png',
+    sentences:[
+      {en:'Look, an egg!',                zh:'看，一个鸡蛋！',       a:'audio/egg-1.mp3'},
+      {en:'Do you want an egg?',          zh:'你想吃个鸡蛋吗？',     a:'audio/egg-2.mp3'},
+      {en:"Let's crack the egg.",         zh:'我们来敲开鸡蛋吧。',   a:'audio/egg-3.mp3'},
+      {en:'The egg is round and white.',  zh:'鸡蛋是圆圆的、白白的。', a:'audio/egg-4.mp3'},
+      {en:'Yummy egg!',                   zh:'好吃的鸡蛋！',         a:'audio/egg-5.mp3'}
+    ],
+    activity:'count',
+    tip:'早餐是最自然的教学场景：拿起鸡蛋说 <b>“egg”</b>，敲蛋壳时说 <b>“crack the egg”</b>。每天重复三五次，孩子不用背就记住了。',
+    tipIcon:'💡'
+  },
+  {
+    id:'cup', accent:'cup', icon:'🥤',
+    word:'Cup', ipa:'/kʌp/', cn:'杯子',
+    img:'img/cup.svg',
+    sentences:[
+      {en:'Here is your cup.',            zh:'这是你的杯子。',       a:'audio/cup-1.mp3'},
+      {en:'Hold the cup with two hands.', zh:'用两只手拿杯子。',     a:'audio/cup-2.mp3'},
+      {en:'I drink water from my cup.',   zh:'我用杯子喝水。',       a:'audio/cup-3.mp3'},
+      {en:'The cup is empty.',            zh:'杯子空了。',           a:'audio/cup-4.mp3'},
+      {en:"Careful, don't spill it!",     zh:'小心，别洒了！',       a:'audio/cup-5.mp3'}
+    ],
+    activity:'pour',
+    tip:'喝水时递给孩子杯子说 <b>“Here is your cup”</b>，喝完给他看空杯说 <b>“The cup is empty”</b>。生活里说一遍，胜过卡片上读十遍。',
+    tipIcon:'💧'
+  }
+];
+
+const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+
+const deck = document.getElementById('deck');
+const pager = document.getElementById('pager');
+const swipeTip = document.getElementById('swipeTip');
+
+/* ---------- 渲染 ---------- */
+DATA.forEach((d, idx) => {
+  const card = document.createElement('section');
+  card.className = 'card';
+  card.dataset.accent = d.accent;
+  card.dataset.idx = idx;
+  const sentHtml = d.sentences.map((s, i) => `
+    <div class="sent" data-i="${i}">
+      <div class="spk">${SPK}</div>
+      <div class="txt">
+        <div class="en">${s.en}</div>
+        <div class="zh">${s.zh}</div>
+      </div>
+    </div>`).join('');
+
+  card.innerHTML = `
+    <div class="hero" data-accent="${d.accent}">
+      <div class="blob"></div>
+      <span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
+      <img src="${d.img}" alt="${d.word}">
+    </div>
+
+    <div class="word-block" data-word="${idx}">
+      <div class="word-line">
+        <span class="word">${d.word}</span>
+        <span class="word-snd">${SPK}</span>
+      </div>
+      <div class="cn-word"><b>${d.cn}</b> <span class="ipa" style="font-size:13px">${d.ipa}</span> · 点单词或句子听发音</div>
+    </div>
+
+    <div class="sec-title">
+      <span class="bar"></span><h2>说一说</h2>
+      <span class="hint">点一句听一句</span>
+      <button class="all-btn" data-all="${idx}">▶ 连读</button>
+    </div>
+
+    <div class="sentences">${sentHtml}</div>
+
+    <div class="sec-title"><span class="bar"></span><h2>${d.activity === 'count' ? '数一数' : '玩一玩'}</h2>
+      <span class="hint">${d.activity === 'count' ? '按顺序点 5 个鸡蛋' : '点杯子倒水看看'}</span></div>
+
+    <div class="play-area" data-play="${idx}">
+      ${d.activity === 'count' ? `
+        <div class="play-hint" data-hint="count">先点第一个鸡蛋试试 👇</div>
+        <div class="eggs-row">
+          ${[1,2,3,4,5].map(n => `<div class="egg-item" data-n="${n}">🥚</div>`).join('')}
+        </div>` : `
+        <div class="play-hint" data-hint="pour">点一下杯子，把水倒进去 👇</div>
+        <div class="cup-play">
+          <div class="cup-stage" data-cup>
+            <svg viewBox="0 0 200 220">
+              <defs>
+                <clipPath id="cupClip${idx}">
+                  <path d="M46 40 C46 34 50 30 56 30 L144 30 C150 30 154 34 154 40 L146 178 C145 190 136 198 124 198 L76 198 C64 198 55 190 54 178 Z"/>
+                </clipPath>
+              </defs>
+              <path d="M143 74 C190 70 208 96 208 120 C208 146 190 170 143 166" fill="none" stroke="#4A3A34" stroke-width="13" stroke-linecap="round"/>
+              <path d="M143 74 C190 70 208 96 208 120 C208 146 190 170 143 166" fill="none" stroke="#A8D4F5" stroke-width="4" stroke-linecap="round"/>
+              <path d="M46 40 C46 34 50 30 56 30 L144 30 C150 30 154 34 154 40 L146 178 C145 190 136 198 124 198 L76 198 C64 198 55 190 54 178 Z" fill="#DCEEFF" stroke="#4A3A34" stroke-width="7" stroke-linejoin="round"/>
+              <g clip-path="url(#cupClip${idx})">
+                <rect class="water-rect" x="30" y="200" width="140" height="180" fill="#A8D4F5" style="transition:y .55s cubic-bezier(.34,1.3,.64,1)"/>
+                <path class="wave" d="M30 200 C55 192 70 208 92 200 C114 192 130 208 152 200 C166 194 174 196 178 198" fill="none" stroke="#6FB6E8" stroke-width="5" stroke-linecap="round" opacity=".7" style="transition:transform .55s cubic-bezier(.34,1.3,.64,1)"/>
+              </g>
+              <ellipse cx="88" cy="120" rx="6" ry="8" fill="#4A3A34"/>
+              <ellipse cx="116" cy="120" rx="6" ry="8" fill="#4A3A34"/>
+              <path d="M96 140 C101 148 111 148 116 140" fill="none" stroke="#4A3A34" stroke-width="5" stroke-linecap="round"/>
+              <ellipse cx="72" cy="142" rx="9" ry="6" fill="#F9C9D1" opacity=".9"/>
+              <ellipse cx="132" cy="142" rx="9" ry="6" fill="#F9C9D1" opacity=".9"/>
+              <path d="M60 48 C60 44 63 41 67 41 L78 41" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".95"/>
+            </svg>
+            <span class="tap-badge">TAP</span>
+          </div>
+          <div class="progress-dots">${[1,2,3,4].map(()=>'<i></i>').join('')}</div>
+        </div>`}
+    </div>
+
+    <div class="tip"><span class="ic">${d.tipIcon}</span><div class="t"><b>给家长：</b>${d.tip}</div></div>
+  `;
+  deck.appendChild(card);
+});
+
+/* ---------- 音频播放 ---------- */
+let currentAudio = null;
+let queue = [];
+let queueTimer = null;
+
+function stopAll(){
+  if (currentAudio){ currentAudio.pause(); currentAudio.currentTime = 0; }
+  currentAudio = null;
+  queue = [];
+  clearTimeout(queueTimer);
+  document.querySelectorAll('.sent.playing').forEach(el => el.classList.remove('playing'));
+}
+
+function playFile(src, onEnd){
+  stopAll();
+  const a = new Audio(src);
+  a.preload = 'auto';
+  currentAudio = a;
+  a.onended = () => { if (currentAudio === a) currentAudio = null; if (onEnd) onEnd(); };
+  a.onerror = () => { if (onEnd) onEnd(); };
+  a.play().catch(() => { if (onEnd) onEnd(); });
+  return a;
+}
+
+function playQueue(items, i = 0){
+  if (i >= items.length) return;
+  const el = items[i].el;
+  playFile(items[i].a, () => {
+    if (el) el.classList.remove('playing');
+    queueTimer = setTimeout(() => playQueue(items, i + 1), 320);
+  });
+  /* 高亮必须在 playFile 之后加：playFile 内部的 stopAll 会清掉所有 playing */
+  document.querySelectorAll('.sent.playing').forEach(x => x.classList.remove('playing'));
+  if (el) el.classList.add('playing');
+}
+
+/* ---------- 句子点击 ---------- */
+document.querySelectorAll('.card').forEach(card => {
+  const idx = +card.dataset.idx;
+  card.querySelectorAll('.sent').forEach(el => {
+    el.addEventListener('click', () => {
+      const i = +el.dataset.i;
+      playQueue([{el, a: DATA[idx].sentences[i].a}]);
+    });
+  });
+  const allBtn = card.querySelector('[data-all]');
+  if (allBtn){
+    allBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const items = [...card.querySelectorAll('.sent')].map((el, i) => ({el, a: DATA[idx].sentences[i].a}));
+      playQueue(items);
+    });
+  }
+});
+
+/* ---------- 词头点击 ---------- */
+document.querySelectorAll('[data-word]').forEach(block => {
+  block.addEventListener('click', () => {
+    const idx = +block.dataset.word;
+    const a = playFile(`audio/${DATA[idx].id}-word.mp3`);
+    const w = block.querySelector('.word');
+    w.style.transform = 'scale(1.08)';
+    setTimeout(() => w.style.transform = '', 260);
+  });
+});
+
+/* ---------- 数鸡蛋 ---------- */
+document.querySelectorAll('[data-play]').forEach(area => {
+  const idx = +area.dataset.play;
+  const d = DATA[idx];
+
+  if (d.activity === 'count'){
+    const eggs = [...area.querySelectorAll('.egg-item')];
+    const hint = area.querySelector('[data-hint="count"]');
+    let next = 1;
+    let timers = [];
+    eggs.forEach(egg => {
+      egg.addEventListener('click', () => {
+        const n = +egg.dataset.n;
+        if (egg.classList.contains('done')) return;
+        if (n !== next){
+          egg.classList.add('shake');
+          setTimeout(() => egg.classList.remove('shake'), 420);
+          hint.textContent = `先点第 ${next} 个哦～`;
+          return;
+        }
+        egg.classList.add('done');
+        egg.textContent = '🥚';
+        playFile(`audio/count-${n}.mp3`);
+        next++;
+        if (next <= 5){
+          hint.textContent = `很棒！再点下一个 👉`;
+        } else {
+          hint.textContent = '全部数完啦！🎉';
+          timers.push(setTimeout(() => playFile('audio/great.mp3'), 900));
+          timers.push(setTimeout(() => playFile('audio/clap.mp3'), 2000));
+          timers.push(setTimeout(() => {
+            eggs.forEach(e => e.classList.remove('done'));
+            next = 1;
+            hint.textContent = '再数一遍吧 👇';
+          }, 3600));
+        }
+      });
+    });
+  }
+
+  if (d.activity === 'pour'){
+    const stage = area.querySelector('[data-cup]');
+    const water = area.querySelector('.water-rect');
+    const wave = area.querySelector('.wave');
+    const dots = [...area.querySelectorAll('.progress-dots i')];
+    const hint = area.querySelector('[data-hint="pour"]');
+    const badge = area.querySelector('.tap-badge');
+    /* 水位：空杯 y=200，每点一次上升 36px，满杯 y=56 */
+    const LEVELS = [200, 164, 128, 92, 56];
+    let level = 0;
+    stage.addEventListener('click', () => {
+      if (level >= 4) return;
+      level++;
+      water.setAttribute('y', LEVELS[level]);
+      wave.style.transform = `translateY(${LEVELS[level] - 200}px)`;
+      dots[level - 1].classList.add('on');
+      if (level === 1){
+        hint.textContent = '水变多啦，继续点 👇';
+        playFile('audio/pour.mp3');
+      } else if (level < 4){
+        hint.textContent = '再来一点，快满了！';
+        playFile('audio/pour.mp3');
+      } else {
+        hint.textContent = '装满啦！杯子满了～ 🎉';
+        if (badge) badge.style.display = 'none';
+        playFile('audio/great.mp3');
+        setTimeout(() => playFile('audio/clap.mp3'), 1100);
+        setTimeout(() => {
+          level = 0;
+          water.setAttribute('y', LEVELS[0]);
+          wave.style.transform = 'translateY(0)';
+          dots.forEach(x => x.classList.remove('on'));
+          hint.textContent = '再倒一次吧 👇';
+          if (badge) badge.style.display = '';
+        }, 3400);
+      }
+    });
+  }
+});
+
+/* ---------- 中英切换 ---------- */
+document.getElementById('zhToggle').addEventListener('click', (e) => {
+  document.body.classList.toggle('zh-hide');
+  e.currentTarget.classList.toggle('on', !document.body.classList.contains('zh-hide'));
+});
+
+/* ---------- 翻页状态 ---------- */
+function updatePager(){
+  const w = deck.clientWidth;
+  const i = Math.round(deck.scrollLeft / w);
+  pager.textContent = `${Math.min(i + 1, DATA.length)} / ${DATA.length}`;
+  swipeTip.classList.toggle('hide', i > 0);
+}
+deck.addEventListener('scroll', () => {
+  clearTimeout(deck._t);
+  deck._t = setTimeout(updatePager, 60);
+});
+window.addEventListener('resize', updatePager);
+
+/* 首次触摸后隐藏提示 */
+deck.addEventListener('touchstart', () => swipeTip.classList.add('hide'), {once:true, passive:true});
+deck.addEventListener('wheel', () => swipeTip.classList.add('hide'), {once:true, passive:true});
+setTimeout(() => swipeTip.classList.add('hide'), 3500);
+</script>
+</body>
+</html>
