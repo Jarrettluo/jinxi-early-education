@@ -80,11 +80,11 @@
   /* 唱片背后的暖光晕 */
   .disc-halo {
     position: absolute; inset: -10%; border-radius: 50%; z-index: 0;
-    background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0) 68%);
-    opacity: 0; transition: opacity 0.7s ease;
+    background: radial-gradient(circle at 50% 48%, var(--g2, #ffb27a) 0%, rgba(255,255,255,0) 66%);
+    opacity: 0; transition: opacity 0.7s ease; filter: blur(6px);
     pointer-events: none;
   }
-  .disc-wrap.is-playing .disc-halo { opacity: 0.7; animation: haloPulse 4.2s ease-in-out infinite; }
+  .disc-wrap.is-playing .disc-halo { opacity: 0.42; animation: haloPulse 4.2s ease-in-out infinite; }
   @keyframes haloPulse {
     0%, 100% { transform: scale(0.97); opacity: 0.45; }
     50% { transform: scale(1.05); opacity: 0.8; }
@@ -102,7 +102,7 @@
         rgba(0,0,0,0) 4.6px 6.2px),
       radial-gradient(circle at 34% 26%, #3c3c45 0%, #22222a 30%, #15151b 60%, #0d0d12 100%);
     box-shadow:
-      0 22px 46px -18px rgba(24,16,10,0.55),
+      0 26px 52px -20px rgba(24,16,10,0.6),
       0 2px 0 rgba(255,255,255,0.05) inset,
       0 0 0 1px rgba(255,255,255,0.06) inset;
     animation: none;
@@ -121,7 +121,7 @@
 
   /* 中心圆标（专辑图 / 主题色+emoji） */
   .label {
-    position: relative; width: 57%; height: 57%; border-radius: 50%; overflow: hidden;
+    position: relative; width: 45%; height: 45%; border-radius: 50%; overflow: hidden;
     z-index: 3; display: flex; align-items: center; justify-content: center;
     background: var(--label, linear-gradient(145deg, #ffd8a8, #ff9f68));
     box-shadow: 0 0 0 3px rgba(9,9,12,0.55), 0 0 0 4px rgba(255,255,255,0.07), inset 0 0 14px rgba(0,0,0,0.14);
@@ -146,15 +146,16 @@
     background: radial-gradient(circle at 30% 21%, rgba(255,255,255,0.17) 0%, rgba(255,255,255,0) 46%);
   }
 
-  /* 唱针 */
+  /* 唱针：白色摇臂，轴心在唱片正上方（盘外） */
   .tonearm {
-    position: absolute; right: -10%; top: -14%; width: 42%; aspect-ratio: 120 / 220;
-    transform-origin: 76.7% 16.4%;
-    transform: rotate(-59deg);
-    transition: transform 0.95s cubic-bezier(.3,1.06,.56,1);
-    z-index: 6; pointer-events: none;
+    position: absolute; left: 50%; top: -26%;
+    width: 38%; aspect-ratio: 120 / 200;
+    transform-origin: 50% 9%;
+    transform: translateX(-50%) scaleX(-1) rotate(85deg);
+    transition: transform 0.95s cubic-bezier(.34,1.1,.5,1);
+    z-index: 7; pointer-events: none;
   }
-  .disc-wrap.is-playing .tonearm { transform: rotate(-29deg); }
+  .disc-wrap.is-playing .tonearm { transform: translateX(-50%) scaleX(-1) rotate(43deg); }
 
   .disc-emoji {
     font-size: min(13vw, 54px); line-height: 1; z-index: 2;
@@ -216,7 +217,7 @@
   /* 全屏歌词模式 */
   .app.full .disc-wrap { width: 96px; margin-bottom: 6px; }
   .app.full .disc-emoji { font-size: 30px; }
-  .app.full .tonearm { right: -7%; top: -13%; width: 46%; }
+  .app.full .tonearm { width: 40%; top: -27%; }
   .app.full .song-title { font-size: 15px; }
   .app.full .song-sub { display: none; }
   .app.full .stage { justify-content: flex-start; padding-top: 4px; }
@@ -379,31 +380,31 @@
       </div>
       <div class="sheen"></div>
       <div class="tonearm" id="tonearm">
-        <svg viewBox="0 0 120 220" width="100%" height="100%" aria-hidden="true">
+        <svg viewBox="0 0 120 200" width="100%" height="100%" aria-hidden="true">
           <defs>
-            <linearGradient id="armG" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#f4f5f8"/>
-              <stop offset="42%" stop-color="#ccd0d8"/>
-              <stop offset="100%" stop-color="#98a0ab"/>
+            <linearGradient id="armG" x1="0.2" y1="0" x2="0.9" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="55%" stop-color="#f7f8fa"/>
+              <stop offset="100%" stop-color="#e3e7ec"/>
             </linearGradient>
-            <linearGradient id="baseG" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#eceef3"/>
-              <stop offset="100%" stop-color="#a3a9b4"/>
+            <linearGradient id="headG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#dfe3e9"/>
             </linearGradient>
-            <filter id="armShadow" x="-50%" y="-50%" width="200%" height="200%">
-              <feDropShadow dx="1.5" dy="3.5" stdDeviation="3.2" flood-color="#3a2a1c" flood-opacity="0.3"/>
+            <filter id="armShadow" x="-60%" y="-40%" width="220%" height="200%">
+              <feDropShadow dx="2" dy="4" stdDeviation="4" flood-color="#2b1d12" flood-opacity="0.26"/>
             </filter>
           </defs>
           <g filter="url(#armShadow)">
-            <path d="M92 36 C 74 72, 52 118, 40 158" fill="none" stroke="url(#armG)" stroke-width="6.6" stroke-linecap="round"/>
-            <g transform="translate(40,158) rotate(-32)">
-              <rect x="-6" y="-6.5" width="27" height="13" rx="5.5" fill="#3b3e46"/>
-              <rect x="15" y="-4.5" width="13" height="9" rx="4" fill="#8e949e"/>
-              <rect x="26" y="-2" width="2.6" height="4" rx="1.3" fill="#d8dbe1"/>
+            <path d="M60 34 C 63 78, 64 130, 60 176" fill="none" stroke="url(#armG)" stroke-width="8.6" stroke-linecap="round"/>
+            <g transform="translate(60,176) rotate(16)">
+              <rect x="-8" y="-4" width="31" height="16" rx="7.5" fill="url(#headG)"/>
+              <rect x="14" y="-1" width="10" height="10" rx="3.5" fill="#cfd5dd"/>
+              <rect x="22" y="1.5" width="3.4" height="5" rx="1.7" fill="#eef1f5"/>
             </g>
-            <circle cx="92" cy="36" r="17" fill="url(#baseG)"/>
-            <circle cx="92" cy="36" r="8.6" fill="#7c828c" opacity="0.85"/>
-            <circle cx="92" cy="36" r="3.6" fill="#eef0f4"/>
+            <circle cx="60" cy="18" r="17" fill="#fcfdfe"/>
+            <circle cx="60" cy="18" r="17" fill="none" stroke="#e4e8ee" stroke-width="1.2"/>
+            <circle cx="60" cy="18" r="6.6" fill="#e9edf2"/>
           </g>
         </svg>
       </div>
@@ -616,7 +617,7 @@
     lrcEls = [];
     lrcIdx = -1;
     lyricsInner.innerHTML = '';
-    if (!lrc.length) { lyricsBox.classList.add('hide'); return; }
+    if (!lrc.length) { lyricsBox.classList.add('hide'); if (fullMode) setFull(false); return; }
 
     lrc.forEach(function (line) {
       var d = document.createElement('div');
@@ -717,7 +718,8 @@
     var dy = e ? (e.clientY - dragStartY) : 0;
     var dt = Date.now() - dragStartTime;
     if (Math.abs(dy) < 8 && dt < 320) {
-      // 视为点击：切换全屏歌词
+      // 视为点击：切换全屏歌词（无歌词时不响应）
+      if (!lrc.length) return;
       setFull(!fullMode);
       setTimeout(function () { centerLine(true); }, 460);
       return;
