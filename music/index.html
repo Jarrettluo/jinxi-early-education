@@ -11,6 +11,16 @@
 
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
+  /* 字号固定，不跟随系统字体缩放；整页文字不可选中 */
+  html { -webkit-text-size-adjust: 100% !important; text-size-adjust: 100% !important; }
+  body, body * {
+    -webkit-text-size-adjust: 100% !important;
+    text-size-adjust: 100% !important;
+    -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none;
+    -webkit-touch-callout: none;
+  }
+  input, textarea { -webkit-user-select: text; user-select: text; }
+
   :root {
     --ink: #2c1810;
     --ink-2: #7a6a5e;
@@ -124,7 +134,7 @@
     position: relative; width: 45%; height: 45%; border-radius: 50%; overflow: hidden;
     z-index: 3; display: flex; align-items: center; justify-content: center;
     background: var(--label, linear-gradient(145deg, #ffd8a8, #ff9f68));
-    box-shadow: 0 0 0 3px rgba(9,9,12,0.55), 0 0 0 4px rgba(255,255,255,0.07), inset 0 0 14px rgba(0,0,0,0.14);
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.10);
     transition: background 0.8s ease;
   }
   .disc-art {
@@ -132,13 +142,6 @@
     object-fit: cover; border-radius: 50%; z-index: 3; display: block;
   }
   .disc-art.hide { display: none; }
-
-  /* 中心轴孔 */
-  .spindle {
-    position: absolute; width: 8px; height: 8px; border-radius: 50%; z-index: 4;
-    background: radial-gradient(circle at 35% 30%, #ffffff, #cfd2d8 70%, #9aa0a8);
-    box-shadow: 0 1px 3px rgba(0,0,0,0.5), 0 0 0 1px rgba(0,0,0,0.35);
-  }
 
   /* 静止高光（不随唱片旋转） */
   .sheen {
@@ -178,7 +181,7 @@
     mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%);
     touch-action: none;
   }
-  .lyrics.hide { display: none; }
+  .lyrics.hide { opacity: 0; pointer-events: none; }
 
   .lyrics-inner {
     position: relative;
@@ -214,10 +217,19 @@
     display: none;
   }
 
+  /* 无歌词占位（保持高度稳定，不跳动） */
+  .lrc-empty {
+    height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 10px;
+  }
+  .lrc-empty-icon { font-size: 26px; opacity: 0.28; }
+  .lrc-empty-text { font-size: 12px; color: var(--ink-3); opacity: 0.75; letter-spacing: 1px; }
+
   /* 全屏歌词模式 */
   .app.full .disc-wrap { width: 96px; margin-bottom: 6px; }
   .app.full .disc-emoji { font-size: 30px; }
-  .app.full .tonearm { width: 40%; top: -27%; }
+  .app.full .tonearm { display: none; }
   .app.full .song-title { font-size: 15px; }
   .app.full .song-sub { display: none; }
   .app.full .stage { justify-content: flex-start; padding-top: 4px; }
@@ -227,20 +239,20 @@
   .app.full .lrc-hint { opacity: 0; }
 
   /* 进度 */
-  .progress-block { width: 100%; margin-top: 12px; flex: 0 0 auto; }
+  .progress-block { width: 100%; margin-top: 6px; flex: 0 0 auto; }
   .bar {
-    position: relative; height: 22px; display: flex; align-items: center;
+    position: relative; height: 16px; display: flex; align-items: center;
     cursor: pointer; touch-action: none;
   }
-  .bar-track { position: absolute; left: 0; right: 0; height: 3px; border-radius: 3px; background: rgba(44,24,16,0.1); overflow: hidden; }
-  .bar-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; border-radius: 3px; background: var(--accent); transition: background 0.8s; }
+  .bar-track { position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px; background: rgba(44,24,16,0.1); overflow: hidden; }
+  .bar-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; border-radius: 2px; background: var(--accent); transition: background 0.8s; }
   .bar-thumb {
-    position: absolute; width: 12px; height: 12px; border-radius: 50%;
-    background: #fff; box-shadow: 0 1px 6px rgba(44,24,16,0.28);
+    position: absolute; width: 10px; height: 10px; border-radius: 50%;
+    background: #fff; box-shadow: 0 1px 5px rgba(44,24,16,0.26);
     left: 0; transform: translateX(-50%) scale(0.001); transition: transform 0.18s;
   }
   .bar.active .bar-thumb, .bar:hover .bar-thumb { transform: translateX(-50%) scale(1); }
-  .times { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-3); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .times { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--ink-3); margin-top: -2px; font-variant-numeric: tabular-nums; }
 
   /* 控制区 */
   .controls {
@@ -264,29 +276,26 @@
   .ctrl-main:active { transform: scale(0.94); background: var(--accent); }
   .ctrl-main svg { width: 31px; height: 31px; }
 
-  /* 模式行 */
-  .mode-row {
+  /* 顶部工具条：三个按钮一排，固定高度不跳动 */
+  .toolbar {
+    flex: 0 0 auto;
+    height: 44px;
+    padding: 0 14px;
     display: flex; align-items: center; justify-content: center; gap: 8px;
-    margin-top: 12px; flex: 0 0 auto;
+    position: relative; z-index: 5;
   }
   .mode-btn {
-    display: flex; align-items: center; gap: 6px;
-    padding: 7px 13px; border-radius: 20px;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    height: 30px; padding: 0 12px; border-radius: 15px;
     border: 1px solid var(--line); background: rgba(255,255,255,0.55);
-    font-size: 11.5px; color: var(--ink-2); cursor: pointer;
-    font-family: inherit; letter-spacing: 0.5px;
-    transition: all 0.2s;
+    font-size: 11.5px; line-height: 1; color: var(--ink-2); cursor: pointer;
+    font-family: inherit; letter-spacing: 0.4px;
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
   }
-  .mode-btn svg { width: 14px; height: 14px; }
+  .mode-btn svg { width: 14px; height: 14px; flex: 0 0 auto; }
   .mode-btn.on { background: var(--ink); color: #fff; border-color: var(--ink); }
-
-  /* 播放列表 */
-  .playlist-toggle {
-    margin: 8px auto 0; flex: 0 0 auto;
-    display: flex; align-items: center; gap: 6px;
-    border: none; background: transparent; color: var(--ink-3);
-    font-size: 11.5px; font-family: inherit; cursor: pointer; padding: 5px 10px;
-  }
+  .mode-btn:active { transform: scale(0.97); }
 
   .sheet-mask {
     position: fixed; inset: 0; z-index: 50; background: rgba(30,20,14,0.24);
@@ -336,7 +345,7 @@
   .eq.paused i { animation-play-state: paused; }
 
   .toast {
-    position: fixed; left: 50%; top: 72px; transform: translate(-50%, -8px);
+    position: fixed; left: 50%; bottom: 34vh; transform: translate(-50%, 8px);
     background: rgba(44,24,16,0.82); color: #fff; font-size: 12.5px;
     padding: 9px 18px; border-radius: 20px; z-index: 80;
     opacity: 0; pointer-events: none; transition: all 0.25s;
@@ -350,7 +359,6 @@
     .lyrics { height: 108px; margin-top: 10px; }
     .progress-block { margin-top: 8px; }
     .ctrl-main { width: 64px; height: 64px; }
-    .mode-row { margin-top: 8px; }
   }
 </style>
 </head>
@@ -368,6 +376,21 @@
     </button>
   </div>
 
+  <div class="toolbar" id="toolbar">
+    <button class="mode-btn" id="repeatBtn" aria-label="单曲重复">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 014-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 01-4 4H3"/><path d="M11 10.2l1.5-1v5"/></svg>
+      <span>单曲重复</span>
+    </button>
+    <button class="mode-btn" id="loopBtn" aria-label="列表循环">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 014-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 01-4 4H3"/></svg>
+      <span>列表循环</span>
+    </button>
+    <button class="mode-btn" id="playlistBtn" aria-label="播放列表">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+      <span>播放列表 <span id="plCount">1</span></span>
+    </button>
+  </div>
+
   <div class="stage">
     <div class="disc-wrap" id="discWrap">
       <div class="disc-halo"></div>
@@ -376,7 +399,6 @@
           <div class="disc-emoji" id="discEmoji">🎵</div>
           <img class="disc-art hide" id="discArt" alt="">
         </div>
-        <div class="spindle"></div>
       </div>
       <div class="sheen"></div>
       <div class="tonearm" id="tonearm">
@@ -437,21 +459,6 @@
       </button>
     </div>
 
-    <div class="mode-row">
-      <button class="mode-btn" id="repeatBtn" aria-label="单曲重复">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 014-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 01-4 4H3"/><path d="M11 10.2l1.5-1v5"/></svg>
-        <span>单曲重复</span>
-      </button>
-      <button class="mode-btn" id="loopBtn" aria-label="列表循环">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 014-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 01-4 4H3"/></svg>
-        <span>列表循环</span>
-      </button>
-    </div>
-
-    <button class="playlist-toggle" id="playlistBtn">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
-      播放列表 · <span id="plCount">1</span> 首
-    </button>
   </div>
 </div>
 
@@ -603,6 +610,18 @@
   }
 
   // ---------- 歌词 ----------
+  function showPlaceholder() {
+    lrc = []; lrcEls = []; lrcIdx = -1; curTop = 0;
+    lyricsInner.innerHTML =
+      '<div class="lrc-empty">' +
+        '<span class="lrc-empty-icon">🎵</span>' +
+        '<span class="lrc-empty-text">这首歌暂无歌词</span>' +
+      '</div>';
+    lyricsInner.style.transition = 'none';
+    lyricsInner.style.transform = 'translate3d(0,0,0)';
+    lyricsBox.classList.remove('hide');
+  }
+
   function clearLyrics() {
     lrc = []; lrcEls = []; lrcIdx = -1; curTop = 0;
     lyricsInner.innerHTML = '';
@@ -617,7 +636,7 @@
     lrcEls = [];
     lrcIdx = -1;
     lyricsInner.innerHTML = '';
-    if (!lrc.length) { lyricsBox.classList.add('hide'); if (fullMode) setFull(false); return; }
+    if (!lrc.length) { showPlaceholder(); if (fullMode) setFull(false); return; }
 
     lrc.forEach(function (line) {
       var d = document.createElement('div');
@@ -671,7 +690,7 @@
 
   function loadLyrics(song) {
     clearLyrics();
-    if (!song || !song.lyrics) return;
+    if (!song || !song.lyrics) { showPlaceholder(); return; }
     var base = song.lyrics;
     fetch(base + '?v=' + Date.now())
       .then(function (r) { if (!r.ok) throw new Error('404'); return r.json(); })
