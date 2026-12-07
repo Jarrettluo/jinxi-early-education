@@ -98,6 +98,26 @@
   .disc.playing { animation: spin 16s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
+  /* 有 SVG 封面时：画作保持正向，改为光晕呼吸，不再旋转 */
+  .disc.has-cover.playing { animation: none; }
+  .disc.has-cover {
+    box-shadow: 0 22px 46px -20px rgba(44,24,16,0.42), inset 0 0 0 6px rgba(255,255,255,0.28);
+  }
+  .disc-art {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; border-radius: 50%; z-index: 3;
+    display: block;
+  }
+  .disc-art.hide { display: none; }
+  .disc-wrap.playing-cover .disc-ring {
+    animation: haloPulse 3.4s ease-in-out infinite;
+  }
+  .disc-wrap.playing-cover .disc-ring.r2 { animation-delay: 0.5s; }
+  @keyframes haloPulse {
+    0%, 100% { transform: scale(1); opacity: 0.55; }
+    50% { transform: scale(1.07); opacity: 1; }
+  }
+
   .disc-emoji {
     font-size: min(15vw, 60px); line-height: 1;
     filter: drop-shadow(0 4px 10px rgba(0,0,0,0.12));
@@ -317,7 +337,10 @@
     <div class="disc-wrap">
       <div class="disc-ring r2"></div>
       <div class="disc-ring"></div>
-      <div class="disc" id="disc"><div class="disc-emoji" id="discEmoji">🎵</div></div>
+      <div class="disc" id="disc">
+        <div class="disc-emoji" id="discEmoji">🎵</div>
+        <img class="disc-art hide" id="discArt" alt="">
+      </div>
     </div>
 
     <div class="song-title" id="songTitle">加载中…</div>
@@ -382,6 +405,8 @@
   var audio = document.getElementById('audio');
   var app = document.getElementById('app');
   var disc = document.getElementById('disc');
+  var discWrap = document.querySelector('.disc-wrap');
+  var discArt = document.getElementById('discArt');
   var discEmoji = document.getElementById('discEmoji');
   var songTitle = document.getElementById('songTitle');
   var songSub = document.getElementById('songSub');
@@ -463,7 +488,24 @@
     songSub.textContent = [s.titleCn, s.subtitle].filter(Boolean).join(' · ') || '锦汐的早教课堂';
     discEmoji.textContent = s.emoji || '🎵';
     paintTheme(s);
+    applyCover(s);
     document.title = s.title + ' · 早教音乐';
+  }
+
+  function applyCover(s) {
+    if (s && s.cover) {
+      discArt.src = encodeURI(s.cover);
+      discArt.classList.remove('hide');
+      discEmoji.style.display = 'none';
+      disc.classList.add('has-cover');
+      disc.style.background = 'none';
+    } else {
+      discArt.classList.add('hide');
+      discArt.removeAttribute('src');
+      discEmoji.style.display = '';
+      disc.classList.remove('has-cover');
+      disc.style.background = '';
+    }
   }
 
   function renderList() {
@@ -474,8 +516,11 @@
       var row = document.createElement('div');
       row.className = 'row' + (i === cur ? ' cur' : '');
       var bg = (s.theme && s.theme[0]) || '#ffe6cf';
+      var thumb = s.cover
+        ? '<div class="row-emoji" style="--row-bg:' + bg + ';background-image:url(' + encodeURI(s.cover) + ');background-size:cover;background-position:center"></div>'
+        : '<div class="row-emoji" style="--row-bg:' + bg + '">' + (s.emoji || '🎵') + '</div>';
       row.innerHTML =
-        '<div class="row-emoji" style="--row-bg:' + bg + '">' + (s.emoji || '🎵') + '</div>' +
+        thumb +
         '<div class="row-body">' +
           '<div class="row-title">' + esc(s.title || '未命名') + '</div>' +
           '<div class="row-sub">' + esc([s.titleCn, s.subtitle].filter(Boolean).join(' · ') || '儿歌') +
@@ -697,6 +742,7 @@
       : '<path d="M8 5.5v13l11-6.5z"/>';
     playBtn.setAttribute('aria-label', playing ? '暂停' : '播放');
     disc.classList.toggle('playing', playing);
+    discWrap.classList.toggle('playing-cover', playing && disc.classList.contains('has-cover'));
     var eq = document.getElementById('eq');
     if (eq) eq.classList.toggle('paused', !playing);
     if ('mediaSession' in navigator) {

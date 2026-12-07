@@ -85,7 +85,8 @@
       "theme": [
         "#ffe4b8",
         "#e8a33d"
-      ]
+      ],
+      "cover": "covers/wag-your-tail.svg"
     }
   ]
 }

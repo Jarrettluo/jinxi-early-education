@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="38 44 324 324" width="400" height="400" role="img" aria-label="Wag Your Tail 小狗封面">
+  <defs>
+    <radialGradient id="bg" cx="46%" cy="32%" r="78%">
+      <stop offset="0%" stop-color="#FFFCF5"/>
+      <stop offset="52%" stop-color="#FFF0D6"/>
+      <stop offset="100%" stop-color="#FFDCA3"/>
+    </radialGradient>
+    <linearGradient id="fur" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#FFC983"/>
+      <stop offset="55%" stop-color="#F8B064"/>
+      <stop offset="100%" stop-color="#EE9B48"/>
+    </linearGradient>
+    <linearGradient id="earG" x1="0.3" y1="0" x2="0.7" y2="1">
+      <stop offset="0%" stop-color="#DA8449"/>
+      <stop offset="100%" stop-color="#BC652E"/>
+    </linearGradient>
+    <linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7AE60"/>
+      <stop offset="100%" stop-color="#E48C39"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vign" cx="50%" cy="50%" r="50%">
+      <stop offset="72%" stop-color="#B96A24" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#B96A24" stop-opacity="0.13"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 背景 -->
+  <circle cx="200" cy="200" r="200" fill="url(#bg)"/>
+  <circle cx="196" cy="146" r="126" fill="url(#glow)" opacity="0.6"/>
+
+  <!-- 淡色同心弧 -->
+  <g fill="none" stroke="#E9A85F" stroke-opacity="0.15">
+    <circle cx="200" cy="208" r="152" stroke-width="1.4"/>
+    <circle cx="200" cy="208" r="176" stroke-width="1"/>
+  </g>
+
+  <!-- 背景浮点 -->
+  <g fill="#E9A85F" fill-opacity="0.26">
+    <circle cx="82" cy="118" r="4"/>
+    <circle cx="318" cy="146" r="5"/>
+    <circle cx="296" cy="80" r="3"/>
+    <circle cx="66" cy="266" r="3.4"/>
+    <circle cx="338" cy="302" r="4"/>
+  </g>
+
+  <!-- 音符 -->
+  <g fill="#D98043" opacity="0.42">
+    <g transform="translate(302,108)">
+      <ellipse cx="0" cy="0" rx="9" ry="7" transform="rotate(-18)"/>
+      <rect x="7" y="-30" width="3.6" height="30" rx="1.8"/>
+      <path d="M10.6 -30 q12 3 10 14 q-2 -7 -10 -8 z"/>
+    </g>
+  </g>
+  <g fill="#D98043" opacity="0.26">
+    <g transform="translate(94,192) scale(0.72)">
+      <ellipse cx="0" cy="0" rx="9" ry="7" transform="rotate(-18)"/>
+      <rect x="7" y="-30" width="3.6" height="30" rx="1.8"/>
+      <path d="M10.6 -30 q12 3 10 14 q-2 -7 -10 -8 z"/>
+    </g>
+  </g>
+
+  <!-- 地面阴影 -->
+  <ellipse cx="198" cy="352" rx="116" ry="16" fill="#C97C33" opacity="0.12"/>
+
+  <!-- 尾巴 -->
+  <path d="M264 320 C 302 324, 324 298, 320 262" fill="none" stroke="url(#earG)" stroke-width="23" stroke-linecap="round"/>
+  <path d="M320 262 C 318 250, 310 243, 302 243" fill="none" stroke="#FFE2B8" stroke-width="19" stroke-linecap="round" opacity="0.92"/>
+
+  <!-- 摇尾弧线 -->
+  <g stroke="#D98043" fill="none" stroke-linecap="round">
+    <path d="M334 234 q14 -7 20 -19" stroke-width="3.4" opacity="0.5"/>
+    <path d="M342 251 q17 -2 26 -12" stroke-width="3" opacity="0.42"/>
+    <path d="M338 272 q15 4 24 -1" stroke-width="2.6" opacity="0.28"/>
+  </g>
+
+  <!-- 身体 -->
+  <path d="M106 345 c0 -52 40 -87 92 -87 s92 35 92 87 z" fill="url(#bodyG)"/>
+  <path d="M163 345 c0 -35 16 -58 37 -58 s37 23 37 58 z" fill="#FFE5C0" opacity="0.9"/>
+
+  <!-- 前腿 -->
+  <g fill="#E99746">
+    <rect x="131" y="320" width="35" height="32" rx="16"/>
+    <rect x="234" y="320" width="35" height="32" rx="16"/>
+  </g>
+  <g fill="#FFE5C0">
+    <ellipse cx="148.5" cy="348" rx="15" ry="7.5"/>
+    <ellipse cx="251.5" cy="348" rx="15" ry="7.5"/>
+  </g>
+
+  <!-- 耳朵 -->
+  <g fill="url(#earG)">
+    <path d="M127 134 c-27 9 -39 41 -30 71 c6 24 21 30 29 21 c10 -11 5 -47 1 -92z"/>
+    <path d="M273 134 c27 9 39 41 30 71 c-6 24 -21 30 -29 21 c-10 -11 -5 -47 -1 -92z"/>
+  </g>
+
+  <!-- 头 -->
+  <ellipse cx="200" cy="197" rx="84" ry="78" fill="url(#fur)"/>
+  <ellipse cx="174" cy="150" rx="46" ry="25" fill="#FFFFFF" opacity="0.2"/>
+
+  <!-- 眼睛 -->
+  <circle cx="170" cy="187" r="10.5" fill="#4B3423"/>
+  <circle cx="230" cy="187" r="10.5" fill="#4B3423"/>
+  <circle cx="173.5" cy="183" r="3.5" fill="#FFFFFF"/>
+  <circle cx="233.5" cy="183" r="3.5" fill="#FFFFFF"/>
+
+  <!-- 腮红 -->
+  <ellipse cx="143" cy="214" rx="13" ry="8" fill="#FF9F8F" opacity="0.4"/>
+  <ellipse cx="257" cy="214" rx="13" ry="8" fill="#FF9F8F" opacity="0.4"/>
+
+  <!-- 口鼻 -->
+  <ellipse cx="200" cy="232" rx="52" ry="38" fill="#FFF1DA"/>
+
+  <!-- 舌头 -->
+  <path d="M200 240 c-9 0 -14 7 -14 14 c0 8 6 14 14 14 s14 -6 14 -14 c0 -7 -5 -14 -14 -14z" fill="#FF8FA3"/>
+  <path d="M200 247 v11" stroke="#E8708A" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- 鼻子 -->
+  <path d="M200 213 c-9.5 0 -16.5 5.2 -16.5 11.4 c0 7.2 8 12.4 16.5 12.4 s16.5 -5.2 16.5 -12.4 c0 -6.2 -7 -11.4 -16.5 -11.4z" fill="#4B3423"/>
+  <ellipse cx="194" cy="219.5" rx="4.2" ry="2.6" fill="#FFFFFF" opacity="0.42"/>
+
+  <!-- 嘴线 -->
+  <path d="M200 237 v6 M200 243 q-14 11 -23 2 M200 243 q14 11 23 2" stroke="#4B3423" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- 闪星 -->
+  <g fill="#FFD37A">
+    <path d="M94 94 l4.2 11.4 11.4 4.2 -11.4 4.2 -4.2 11.4 -4.2 -11.4 -11.4 -4.2 11.4 -4.2z" opacity="0.85"/>
+    <path d="M324 194 l3 8.2 8.2 3 -8.2 3 -3 8.2 -3 -8.2 -8.2 -3 8.2 -3z" opacity="0.55"/>
+  </g>
+
+  <circle cx="200" cy="200" r="200" fill="url(#vign)"/>
+</svg>
