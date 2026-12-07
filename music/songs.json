@@ -8,7 +8,11 @@
       "subtitle": "手指律动儿歌 · 认识身体部位",
       "emoji": "👆",
       "file": "audio/01-one-little-finger.mp3",
-      "theme": ["#ffd8a8", "#ff9f68"]
+      "theme": [
+        "#ffd8a8",
+        "#ff9f68"
+      ],
+      "lyrics": "lyrics/one-little-finger.json"
     },
     {
       "id": "hello-hello",
@@ -17,7 +21,10 @@
       "subtitle": "动作指令儿歌 · 拍拍手跺跺脚",
       "emoji": "👋",
       "file": "audio/02-hello-hello.mp3",
-      "theme": ["#c7ecd8", "#5cc79a"]
+      "theme": [
+        "#c7ecd8",
+        "#5cc79a"
+      ]
     },
     {
       "id": "walking-walking",
@@ -26,7 +33,10 @@
       "subtitle": "律动游戏儿歌 · 走跳跑停",
       "emoji": "🚶",
       "file": "audio/03-walking-walking.mp3",
-      "theme": ["#cfdcff", "#6f8fe8"]
+      "theme": [
+        "#cfdcff",
+        "#6f8fe8"
+      ]
     },
     {
       "id": "the-bath-song",
@@ -35,7 +45,10 @@
       "subtitle": "生活自理儿歌 · 认识身体部位",
       "emoji": "🛁",
       "file": "audio/04-the-bath-song.mp3",
-      "theme": ["#c9ecf2", "#57b8c9"]
+      "theme": [
+        "#c9ecf2",
+        "#57b8c9"
+      ]
     },
     {
       "id": "open-shut-them",
@@ -44,7 +57,11 @@
       "subtitle": "反义词儿歌 · 大小快慢响亮安静",
       "emoji": "🙌",
       "file": "audio/05-open-shut-them.mp3",
-      "theme": ["#ffe0c9", "#f2a15f"]
+      "theme": [
+        "#ffe0c9",
+        "#f2a15f"
+      ],
+      "lyrics": "lyrics/open-shut-them.json"
     },
     {
       "id": "if-you-are-happy",
@@ -53,7 +70,10 @@
       "subtitle": "情绪认知儿歌 · 开心生气害怕困了",
       "emoji": "😊",
       "file": "audio/06-if-you-are-happy.mp3",
-      "theme": ["#ffe7a8", "#f2c249"]
+      "theme": [
+        "#ffe7a8",
+        "#f2c249"
+      ]
     },
     {
       "id": "wag-your-tail",
@@ -62,7 +82,10 @@
       "subtitle": "动物模仿儿歌 · 快慢动作跟做",
       "emoji": "🐶",
       "file": "audio/07-wag-your-tail.mp3",
-      "theme": ["#ffe4b8", "#e8a33d"]
+      "theme": [
+        "#ffe4b8",
+        "#e8a33d"
+      ]
     }
   ]
 }
