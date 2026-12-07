@@ -18,6 +18,15 @@
       "emoji": "👋",
       "file": "audio/02-hello-hello.mp3",
       "theme": ["#c7ecd8", "#5cc79a"]
+    },
+    {
+      "id": "walking-walking",
+      "title": "Walking Walking",
+      "titleCn": "走呀走",
+      "subtitle": "律动游戏儿歌 · 走跳跑停",
+      "emoji": "🚶",
+      "file": "audio/03-walking-walking.mp3",
+      "theme": ["#cfdcff", "#6f8fe8"]
     }
   ]
 }
