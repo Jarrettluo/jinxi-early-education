@@ -36,6 +36,15 @@
       "emoji": "🛁",
       "file": "audio/04-the-bath-song.mp3",
       "theme": ["#c9ecf2", "#57b8c9"]
+    },
+    {
+      "id": "open-shut-them",
+      "title": "Open Shut Them",
+      "titleCn": "打开合上手",
+      "subtitle": "反义词儿歌 · 大小快慢响亮安静",
+      "emoji": "🙌",
+      "file": "audio/05-open-shut-them.mp3",
+      "theme": ["#ffe0c9", "#f2a15f"]
     }
   ]
 }
