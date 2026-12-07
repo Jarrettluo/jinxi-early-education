@@ -71,13 +71,15 @@
   }
   .nav-btn:active { transform: scale(0.94); }
   .nav-btn svg { width: 20px; height: 20px; }
-  .bar-title { font-family: 'ZCOOL XiaoWei', serif; font-size: 15px; color: var(--ink-2); letter-spacing: 2px; }
+  .bar-title { font-family: 'ZCOOL XiaoWei', serif; font-size: 15px; color: var(--ink-2); letter-spacing: 2px; transition: color 0.2s, transform 0.2s; }
+  .bar-title.flash { color: var(--accent); transform: scale(1.06); }
 
   /* 主体 */
   .stage {
     flex: 1 1 auto; min-height: 0;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 4px 26px 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+    /* 顶部留白：给唱针留出空间，不压顶栏 */
+    padding: 82px 26px 0;
   }
 
   .disc-wrap {
@@ -252,23 +254,35 @@
 
   /* 控制区 */
   .controls {
-    width: 100%; margin-top: 10px; flex: 0 0 auto;
+    width: 100%; flex: 0 0 auto;
+    margin-top: auto; margin-bottom: auto;
     display: flex; align-items: center; justify-content: center; gap: 42px;
   }
   .ctrl {
     border: none; background: transparent; cursor: pointer;
     color: rgba(44,24,16,0.45);
     display: flex; align-items: center; justify-content: center;
-    width: 50px; height: 50px; border-radius: 50%;
-    transition: transform 0.15s, background 0.2s;
+    /* 热区与播放键一致 72×72 */
+    width: 72px; height: 72px; border-radius: 50%;
+    transition: transform 0.14s ease, background-color 0.18s ease;
   }
-  .ctrl:active { transform: scale(0.92); background: rgba(44,24,16,0.05); }
-  .ctrl svg { width: 25px; height: 25px; }
+  .ctrl svg { width: 26px; height: 26px; pointer-events: none; }
+
+  /* 按下反馈：底色浮现 + 轻微缩放 + 扩散光环 */
+  .ctrl:active, .ctrl.pressed {
+    transform: scale(0.90);
+    background: rgba(44,24,16,0.07);
+  }
+  .ctrl.tapped { animation: tapRing 0.46s ease-out; }
+  @keyframes tapRing {
+    0%   { box-shadow: 0 0 0 0 rgba(44,24,16,0.16); }
+    100% { box-shadow: 0 0 0 18px rgba(44,24,16,0); }
+  }
 
   .ctrl-main {
-    width: 72px; height: 72px; background: var(--accent); color: #fff;
+    background: var(--accent); color: #fff;
     box-shadow: 0 12px 26px -10px var(--accent);
-    transition: transform 0.15s, background 0.8s;
+    transition: transform 0.14s ease, background-color 0.8s ease;
   }
   .ctrl-main:active { transform: scale(0.94); background: var(--accent); }
   .ctrl-main svg { width: 31px; height: 31px; }
@@ -277,7 +291,7 @@
   .toolbar {
     flex: 0 0 auto;
     height: 46px;
-    padding: 0 14px env(safe-area-inset-bottom, 6px);
+    padding: 6px 14px calc(env(safe-area-inset-bottom, 0px) + 14px);
     display: flex; align-items: center; justify-content: center; gap: 8px;
     position: relative; z-index: 5;
   }
@@ -343,6 +357,7 @@
   .eq.paused i { animation-play-state: paused; }
 
   .toast {
+    display: none !important;
     position: fixed; left: 50%; top: 62px; transform: translate(-50%, -8px);
     background: rgba(44,24,16,0.82); color: #fff; font-size: 12.5px;
     padding: 9px 18px; border-radius: 20px; z-index: 80;
@@ -351,12 +366,24 @@
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+  @media (max-width: 360px) {
+    .controls { gap: 18px; }
+    .ctrl { width: 68px; height: 68px; }
+    .ctrl-main { width: 68px; height: 68px; }
+    .ctrl-main svg { width: 28px; height: 28px; }
+  }
+
   @media (max-height: 720px) {
+    .stage { padding-top: 4px; }
     .disc-wrap { width: min(48vw, 186px); margin-bottom: 2vh; }
     .song-title { font-size: 18px; }
     .lyrics { height: 108px; margin-top: 10px; }
     .progress-block { margin-top: 8px; }
-    .ctrl-main { width: 64px; height: 64px; }
+    .tonearm { display: none; }
+    .ctrl { width: 66px; height: 66px; }
+    .ctrl-main { width: 66px; height: 66px; }
+    .ctrl-main svg { width: 27px; height: 27px; }
+    .ctrl svg { width: 24px; height: 24px; }
   }
 </style>
 </head>
@@ -432,7 +459,7 @@
 
     <div class="controls">
       <button class="ctrl" id="prevBtn" aria-label="上一首">
-        <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+        <svg viewBox="0 0 24 24" fill="currentColor">
           <path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z"/>
           <path d="M3.2 4.6h1.6a0.9 0.9 0 0 1 0.9 0.9v13a0.9 0.9 0 0 1-0.9 0.9h-1.6a0.9 0.9 0 0 1-0.9-0.9v-13a0.9 0.9 0 0 1 0.9-0.9z"/>
         </svg>
@@ -443,7 +470,7 @@
         </svg>
       </button>
       <button class="ctrl" id="nextBtn" aria-label="下一首">
-        <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+        <svg viewBox="0 0 24 24" fill="currentColor">
           <path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"/>
           <path d="M19.3 4.6h1.6a0.9 0.9 0 0 1 0.9 0.9v13a0.9 0.9 0 0 1-0.9 0.9h-1.6a0.9 0.9 0 0 1-0.9-0.9v-13a0.9 0.9 0 0 1 0.9-0.9z"/>
         </svg>
@@ -536,12 +563,18 @@
     var m = Math.floor(sec / 60), s = sec % 60;
     return (m < 10 ? '0' + m : m) + ':' + (s < 10 ? '0' + s : s);
   }
+  var barTitle = document.querySelector('.bar-title');
+  var barTitleText = barTitle ? barTitle.textContent : '';
   var toastTimer;
   function toast(msg) {
-    toastEl.textContent = msg;
-    toastEl.classList.add('show');
+    if (!barTitle) return;
+    barTitle.textContent = msg;
+    barTitle.classList.add('flash');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1600);
+    toastTimer = setTimeout(function () {
+      barTitle.classList.remove('flash');
+      barTitle.textContent = barTitleText;
+    }, 1500);
   }
   function store(k, v) { try { localStorage.setItem('jx-music-' + k, JSON.stringify(v)); } catch (e) {} }
   function load(k, d) { try { var v = localStorage.getItem('jx-music-' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
@@ -888,6 +921,26 @@
   playBtn.addEventListener('click', togglePlay);
   nextBtn.addEventListener('click', next);
   prevBtn.addEventListener('click', prev);
+
+  // 前后键点击反馈：扩散光环 + 轻微缩放（触屏与鼠标都触发）
+  function tapFeedback(btn) {
+    if (!btn) return;
+    btn.classList.remove('tapped');
+    void btn.offsetWidth;              // 重置动画
+    btn.classList.add('tapped');
+    btn.classList.add('pressed');
+    setTimeout(function () { btn.classList.remove('pressed'); }, 130);
+    setTimeout(function () { btn.classList.remove('tapped'); }, 480);
+    if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
+  }
+  [prevBtn, nextBtn].forEach(function (btn) {
+    btn.addEventListener('pointerdown', function () { btn.classList.add('pressed'); });
+    btn.addEventListener('pointerup', function () { btn.classList.remove('pressed'); });
+    btn.addEventListener('pointercancel', function () { btn.classList.remove('pressed'); });
+    btn.addEventListener('pointerleave', function () { btn.classList.remove('pressed'); });
+  });
+  prevBtn.addEventListener('click', function () { tapFeedback(prevBtn); });
+  nextBtn.addEventListener('click', function () { tapFeedback(nextBtn); });
 
   repeatBtn.addEventListener('click', function () {
     repeatOne = !repeatOne;
