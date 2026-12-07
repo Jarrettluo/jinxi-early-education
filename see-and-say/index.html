@@ -2,11 +2,12 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
 <meta name="theme-color" content="#FFF7EA">
-<title>见物能聊 · 看见什么说什么</title>
+<title>见物能聊</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
@@ -16,14 +17,20 @@
   --cup:#2E86C8; --cup-soft:#E3F1FB;
   --shadow:0 10px 30px rgba(122,90,50,.12), 0 2px 6px rgba(122,90,50,.06);
 }
-html,body{height:100%}
+html,body{
+  height:100%;
+  -webkit-text-size-adjust:100%; text-size-adjust:100%;
+  -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+  touch-action:pan-x pan-y;
+}
 body{
   font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
   color:var(--ink); background:var(--paper); overflow:hidden;
   -webkit-font-smoothing:antialiased;
 }
+a,button,img{-webkit-user-drag:none;user-select:none}
 
-/* ---------- 背景装饰 ---------- */
 .bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .bg::before,.bg::after{content:'';position:absolute;border-radius:50%;filter:blur(60px)}
 .bg::before{width:70vw;height:70vw;left:-25vw;top:-20vw;background:rgba(255,214,138,.55)}
@@ -38,9 +45,15 @@ body{
   background:rgba(255,247,234,.86);backdrop-filter:blur(14px);
   border-bottom:1px solid rgba(180,150,110,.14);
 }
-.brand{display:flex;align-items:center;gap:7px;font-size:16px;font-weight:700;letter-spacing:.5px}
-.brand .logo{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:15px;
-  background:linear-gradient(135deg,#FFD98A,#FFB85C);box-shadow:0 3px 8px rgba(230,160,60,.35)}
+.top-left{display:flex;align-items:center;gap:9px;min-width:0}
+.nav-btn{
+  width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(122,90,50,.14);
+  color:var(--ink-2);text-decoration:none;transition:.2s;
+}
+.nav-btn:active{transform:scale(.92)}
+.nav-btn svg{width:16px;height:16px}
+.brand{font-size:16px;font-weight:700;letter-spacing:.5px;white-space:nowrap}
 .tools{display:flex;align-items:center;gap:8px}
 .pill-btn{
   border:1px solid rgba(150,120,85,.20);background:rgba(255,255,255,.85);
@@ -64,8 +77,8 @@ body{
 .card{
   min-width:100%;width:100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;
   overflow-y:auto;-webkit-overflow-scrolling:touch;
-  padding:14px 16px calc(30px + env(safe-area-inset-bottom,0px));
-  display:flex;flex-direction:column;gap:14px;
+  padding:14px 16px calc(24px + env(safe-area-inset-bottom,0px));
+  display:flex;flex-direction:column;gap:13px;
 }
 
 /* ---------- 主图 ---------- */
@@ -87,15 +100,14 @@ body{
 @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.9) rotate(-6deg)}50%{opacity:.8;transform:scale(1.15) rotate(6deg)}}
 
 /* ---------- 单词区 ---------- */
-.word-block{text-align:center;padding:0 4px}
+.word-block{text-align:center;padding:0 4px;cursor:pointer;position:relative}
 .word-line{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
 .word{
   font-family:"Trebuchet MS","Arial Rounded MT Bold","Verdana",sans-serif;
   font-size:52px;font-weight:800;letter-spacing:-1px;line-height:1.05;
-  transition:.3s;
 }
-.word-block{cursor:pointer;position:relative}
-.word-block:active .word{transform:scale(.96)}
+.card[data-accent="egg"] .word{color:var(--egg)}
+.card[data-accent="cup"] .word{color:var(--cup)}
 .word-snd{
   width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
   background:rgba(255,255,255,.95);box-shadow:0 3px 10px rgba(122,90,50,.14);transition:.22s;
@@ -104,11 +116,9 @@ body{
 .word-snd svg{width:16px;height:16px}
 .card[data-accent="egg"] .word-snd{color:var(--egg)}
 .card[data-accent="cup"] .word-snd{color:var(--cup)}
-.card[data-accent="egg"] .word{color:var(--egg)}
-.card[data-accent="cup"] .word{color:var(--cup)}
-.ipa{font-size:15px;color:var(--ink-3);font-family:"Trebuchet MS",sans-serif;letter-spacing:.5px;margin-left:-1px}
-.cn-word{font-size:17px;color:var(--ink-2);font-weight:600;margin-top:5px}
+.cn-word{font-size:16px;color:var(--ink-2);font-weight:600;margin-top:6px}
 .cn-word b{color:var(--ink);font-weight:700}
+.ipa{font-size:13px;color:var(--ink-3);font-family:"Trebuchet MS",sans-serif;letter-spacing:.5px;font-weight:400}
 
 /* ---------- 分区标题 ---------- */
 .sec-title{display:flex;align-items:center;gap:8px;margin:2px 2px -2px}
@@ -116,7 +126,6 @@ body{
 .card[data-accent="egg"] .sec-title .bar{background:var(--egg)}
 .card[data-accent="cup"] .sec-title .bar{background:var(--cup)}
 .sec-title h2{font-size:14.5px;font-weight:700;letter-spacing:.4px}
-.sec-title .hint{font-size:11.5px;color:var(--ink-3);font-weight:500}
 .sec-title .all-btn{margin-left:auto;font-size:11.5px;color:var(--ink-2);background:rgba(255,255,255,.9);
   border:1px solid rgba(150,120,85,.18);padding:5px 10px;border-radius:12px;font-weight:600;cursor:pointer}
 .sec-title .all-btn:active{transform:scale(.95)}
@@ -151,9 +160,8 @@ body.zh-hide .sent .zh{display:none}
 .sent.playing .spk svg{animation:pulse .9s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 
-/* ---------- 数数 / 互动 ---------- */
-.play-area{background:var(--card);border-radius:22px;padding:15px 14px 17px;box-shadow:0 4px 16px rgba(122,90,50,.07)}
-.play-hint{font-size:12.5px;color:var(--ink-3);text-align:center;margin-bottom:12px;font-weight:500;min-height:18px}
+/* ---------- 互动 ---------- */
+.play-area{background:var(--card);border-radius:22px;padding:18px 14px;box-shadow:0 4px 16px rgba(122,90,50,.07)}
 .eggs-row{display:flex;justify-content:center;gap:8px;flex-wrap:nowrap}
 .egg-item{
   position:relative;flex:1;max-width:62px;aspect-ratio:1/1.22;border-radius:50% 50% 48% 48%/60% 60% 40% 40%;
@@ -175,38 +183,20 @@ body.zh-hide .sent .zh{display:none}
 .cup-stage{position:relative;width:150px;height:170px;cursor:pointer;transition:.25s}
 .cup-stage:active{transform:scale(.95)}
 .cup-stage svg{display:block;width:100%;height:100%}
-.tap-badge{position:absolute;right:-14px;top:2px;background:var(--cup);color:#fff;font-size:10px;
-  font-weight:700;padding:4px 8px;border-radius:10px;box-shadow:0 3px 8px rgba(46,134,200,.4);
-  animation:bounce 1.4s ease-in-out infinite}
-@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.cup-stage::after{
+  content:'';position:absolute;left:48%;top:52%;width:74%;height:80%;transform:translate(-50%,-50%);
+  border-radius:50%;border:2px solid rgba(46,134,200,.4);pointer-events:none;
+  animation:ringPulse 2s ease-out infinite}
+@keyframes ringPulse{0%{transform:translate(-50%,-50%) scale(.88);opacity:.75}70%{transform:translate(-50%,-50%) scale(1.08);opacity:0}100%{opacity:0}}
 .progress-dots{display:flex;gap:6px}
 .progress-dots i{width:7px;height:7px;border-radius:50%;background:rgba(46,134,200,.22);transition:.3s}
 .progress-dots i.on{background:var(--cup);transform:scale(1.15)}
-
-/* ---------- 家长提示 ---------- */
-.tip{
-  background:linear-gradient(135deg,#FFF9E8,#FFF3D6);border-radius:18px;padding:14px 15px;
-  border:1px solid rgba(220,180,100,.28);display:flex;gap:11px;
-}
-.tip .ic{font-size:18px;flex:0 0 auto;line-height:1.2}
-.tip .t{font-size:12px;color:#8A6B33;line-height:1.65}
-.tip .t b{color:#6B4F1E;font-weight:700}
-
-/* ---------- 底部提示 ---------- */
-.swipe-tip{
-  position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);
-  font-size:11px;color:var(--ink-3);background:rgba(255,255,255,.9);padding:6px 14px;border-radius:12px;
-  box-shadow:0 4px 14px rgba(122,90,50,.12);
-  backdrop-filter:blur(8px);z-index:60;display:flex;align-items:center;gap:6px;transition:opacity .5s;
-}
-.swipe-tip.hide{opacity:0;pointer-events:none}
 
 @media (min-width:640px){
   .card{max-width:520px;margin:0 auto;padding-left:0;padding-right:0}
   .word{font-size:60px}
 }
 
-/* 小屏幕：主图缩小，让句子更早出现 */
 @media (max-width:360px), (max-height:700px){
   .hero{padding:6px 6px 2px;border-radius:22px}
   .hero img{max-width:min(27vh,180px)}
@@ -221,7 +211,12 @@ body.zh-hide .sent .zh{display:none}
 <div class="bg"><div class="dot-grid"></div></div>
 
 <header class="top">
-  <div class="brand"><span class="logo">🗣️</span><span>见物能聊</span></div>
+  <div class="top-left">
+    <a class="nav-btn" href="../" aria-label="返回早教首页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>
+    </a>
+    <div class="brand">见物能聊</div>
+  </div>
   <div class="tools">
     <button class="pill-btn on" id="zhToggle">中 / EN</button>
     <div class="pager" id="pager">1 / 2</div>
@@ -230,12 +225,10 @@ body.zh-hide .sent .zh{display:none}
 
 <main class="deck" id="deck"></main>
 
-<div class="swipe-tip" id="swipeTip">左右滑动看下一页 →</div>
-
 <script>
 const DATA = [
   {
-    id:'egg', accent:'egg', icon:'🥚',
+    id:'egg', accent:'egg',
     word:'Egg', ipa:'/eɡ/', cn:'鸡蛋',
     img:'img/egg.png',
     sentences:[
@@ -245,12 +238,10 @@ const DATA = [
       {en:'The egg is round and white.',  zh:'鸡蛋是圆圆的、白白的。', a:'audio/egg-4.mp3'},
       {en:'Yummy egg!',                   zh:'好吃的鸡蛋！',         a:'audio/egg-5.mp3'}
     ],
-    activity:'count',
-    tip:'早餐是最自然的教学场景：拿起鸡蛋说 <b>“egg”</b>，敲蛋壳时说 <b>“crack the egg”</b>。每天重复三五次，孩子不用背就记住了。',
-    tipIcon:'💡'
+    activity:'count'
   },
   {
-    id:'cup', accent:'cup', icon:'🥤',
+    id:'cup', accent:'cup',
     word:'Cup', ipa:'/kʌp/', cn:'杯子',
     img:'img/cup.svg',
     sentences:[
@@ -260,9 +251,7 @@ const DATA = [
       {en:'The cup is empty.',            zh:'杯子空了。',           a:'audio/cup-4.mp3'},
       {en:"Careful, don't spill it!",     zh:'小心，别洒了！',       a:'audio/cup-5.mp3'}
     ],
-    activity:'pour',
-    tip:'喝水时递给孩子杯子说 <b>“Here is your cup”</b>，喝完给他看空杯说 <b>“The cup is empty”</b>。生活里说一遍，胜过卡片上读十遍。',
-    tipIcon:'💧'
+    activity:'pour'
   }
 ];
 
@@ -270,7 +259,6 @@ const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 
 const deck = document.getElementById('deck');
 const pager = document.getElementById('pager');
-const swipeTip = document.getElementById('swipeTip');
 
 /* ---------- 渲染 ---------- */
 DATA.forEach((d, idx) => {
@@ -278,6 +266,7 @@ DATA.forEach((d, idx) => {
   card.className = 'card';
   card.dataset.accent = d.accent;
   card.dataset.idx = idx;
+
   const sentHtml = d.sentences.map((s, i) => `
     <div class="sent" data-i="${i}">
       <div class="spk">${SPK}</div>
@@ -299,27 +288,23 @@ DATA.forEach((d, idx) => {
         <span class="word">${d.word}</span>
         <span class="word-snd">${SPK}</span>
       </div>
-      <div class="cn-word"><b>${d.cn}</b> <span class="ipa" style="font-size:13px">${d.ipa}</span> · 点单词或句子听发音</div>
+      <div class="cn-word"><b>${d.cn}</b> <span class="ipa">${d.ipa}</span></div>
     </div>
 
     <div class="sec-title">
       <span class="bar"></span><h2>说一说</h2>
-      <span class="hint">点一句听一句</span>
       <button class="all-btn" data-all="${idx}">▶ 连读</button>
     </div>
 
     <div class="sentences">${sentHtml}</div>
 
-    <div class="sec-title"><span class="bar"></span><h2>${d.activity === 'count' ? '数一数' : '玩一玩'}</h2>
-      <span class="hint">${d.activity === 'count' ? '按顺序点 5 个鸡蛋' : '点杯子倒水看看'}</span></div>
+    <div class="sec-title"><span class="bar"></span><h2>${d.activity === 'count' ? '数一数' : '玩一玩'}</h2></div>
 
     <div class="play-area" data-play="${idx}">
       ${d.activity === 'count' ? `
-        <div class="play-hint" data-hint="count">先点第一个鸡蛋试试 👇</div>
         <div class="eggs-row">
           ${[1,2,3,4,5].map(n => `<div class="egg-item" data-n="${n}">🥚</div>`).join('')}
         </div>` : `
-        <div class="play-hint" data-hint="pour">点一下杯子，把水倒进去 👇</div>
         <div class="cup-play">
           <div class="cup-stage" data-cup>
             <svg viewBox="0 0 200 220">
@@ -342,26 +327,21 @@ DATA.forEach((d, idx) => {
               <ellipse cx="132" cy="142" rx="9" ry="6" fill="#F9C9D1" opacity=".9"/>
               <path d="M60 48 C60 44 63 41 67 41 L78 41" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".95"/>
             </svg>
-            <span class="tap-badge">TAP</span>
           </div>
           <div class="progress-dots">${[1,2,3,4].map(()=>'<i></i>').join('')}</div>
         </div>`}
     </div>
-
-    <div class="tip"><span class="ic">${d.tipIcon}</span><div class="t"><b>给家长：</b>${d.tip}</div></div>
   `;
   deck.appendChild(card);
 });
 
 /* ---------- 音频播放 ---------- */
 let currentAudio = null;
-let queue = [];
 let queueTimer = null;
 
 function stopAll(){
   if (currentAudio){ currentAudio.pause(); currentAudio.currentTime = 0; }
   currentAudio = null;
-  queue = [];
   clearTimeout(queueTimer);
   document.querySelectorAll('.sent.playing').forEach(el => el.classList.remove('playing'));
 }
@@ -384,7 +364,6 @@ function playQueue(items, i = 0){
     if (el) el.classList.remove('playing');
     queueTimer = setTimeout(() => playQueue(items, i + 1), 320);
   });
-  /* 高亮必须在 playFile 之后加：playFile 内部的 stopAll 会清掉所有 playing */
   document.querySelectorAll('.sent.playing').forEach(x => x.classList.remove('playing'));
   if (el) el.classList.add('playing');
 }
@@ -412,10 +391,7 @@ document.querySelectorAll('.card').forEach(card => {
 document.querySelectorAll('[data-word]').forEach(block => {
   block.addEventListener('click', () => {
     const idx = +block.dataset.word;
-    const a = playFile(`audio/${DATA[idx].id}-word.mp3`);
-    const w = block.querySelector('.word');
-    w.style.transform = 'scale(1.08)';
-    setTimeout(() => w.style.transform = '', 260);
+    playFile(`audio/${DATA[idx].id}-word.mp3`);
   });
 });
 
@@ -426,9 +402,7 @@ document.querySelectorAll('[data-play]').forEach(area => {
 
   if (d.activity === 'count'){
     const eggs = [...area.querySelectorAll('.egg-item')];
-    const hint = area.querySelector('[data-hint="count"]');
     let next = 1;
-    let timers = [];
     eggs.forEach(egg => {
       egg.addEventListener('click', () => {
         const n = +egg.dataset.n;
@@ -436,24 +410,18 @@ document.querySelectorAll('[data-play]').forEach(area => {
         if (n !== next){
           egg.classList.add('shake');
           setTimeout(() => egg.classList.remove('shake'), 420);
-          hint.textContent = `先点第 ${next} 个哦～`;
           return;
         }
         egg.classList.add('done');
-        egg.textContent = '🥚';
         playFile(`audio/count-${n}.mp3`);
         next++;
-        if (next <= 5){
-          hint.textContent = `很棒！再点下一个 👉`;
-        } else {
-          hint.textContent = '全部数完啦！🎉';
-          timers.push(setTimeout(() => playFile('audio/great.mp3'), 900));
-          timers.push(setTimeout(() => playFile('audio/clap.mp3'), 2000));
-          timers.push(setTimeout(() => {
+        if (next > 5){
+          setTimeout(() => playFile('audio/great.mp3'), 900);
+          setTimeout(() => playFile('audio/clap.mp3'), 2000);
+          setTimeout(() => {
             eggs.forEach(e => e.classList.remove('done'));
             next = 1;
-            hint.textContent = '再数一遍吧 👇';
-          }, 3600));
+          }, 3600);
         }
       });
     });
@@ -464,9 +432,6 @@ document.querySelectorAll('[data-play]').forEach(area => {
     const water = area.querySelector('.water-rect');
     const wave = area.querySelector('.wave');
     const dots = [...area.querySelectorAll('.progress-dots i')];
-    const hint = area.querySelector('[data-hint="pour"]');
-    const badge = area.querySelector('.tap-badge');
-    /* 水位：空杯 y=200，每点一次上升 36px，满杯 y=56 */
     const LEVELS = [200, 164, 128, 92, 56];
     let level = 0;
     stage.addEventListener('click', () => {
@@ -475,15 +440,9 @@ document.querySelectorAll('[data-play]').forEach(area => {
       water.setAttribute('y', LEVELS[level]);
       wave.style.transform = `translateY(${LEVELS[level] - 200}px)`;
       dots[level - 1].classList.add('on');
-      if (level === 1){
-        hint.textContent = '水变多啦，继续点 👇';
-        playFile('audio/pour.mp3');
-      } else if (level < 4){
-        hint.textContent = '再来一点，快满了！';
+      if (level < 4){
         playFile('audio/pour.mp3');
       } else {
-        hint.textContent = '装满啦！杯子满了～ 🎉';
-        if (badge) badge.style.display = 'none';
         playFile('audio/great.mp3');
         setTimeout(() => playFile('audio/clap.mp3'), 1100);
         setTimeout(() => {
@@ -491,8 +450,6 @@ document.querySelectorAll('[data-play]').forEach(area => {
           water.setAttribute('y', LEVELS[0]);
           wave.style.transform = 'translateY(0)';
           dots.forEach(x => x.classList.remove('on'));
-          hint.textContent = '再倒一次吧 👇';
-          if (badge) badge.style.display = '';
         }, 3400);
       }
     });
@@ -510,7 +467,6 @@ function updatePager(){
   const w = deck.clientWidth;
   const i = Math.round(deck.scrollLeft / w);
   pager.textContent = `${Math.min(i + 1, DATA.length)} / ${DATA.length}`;
-  swipeTip.classList.toggle('hide', i > 0);
 }
 deck.addEventListener('scroll', () => {
   clearTimeout(deck._t);
@@ -518,10 +474,20 @@ deck.addEventListener('scroll', () => {
 });
 window.addEventListener('resize', updatePager);
 
-/* 首次触摸后隐藏提示 */
-deck.addEventListener('touchstart', () => swipeTip.classList.add('hide'), {once:true, passive:true});
-deck.addEventListener('wheel', () => swipeTip.classList.add('hide'), {once:true, passive:true});
-setTimeout(() => swipeTip.classList.add('hide'), 3500);
+/* ---------- 禁止长按/双击/缩放 ---------- */
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('dblclick', e => { e.preventDefault(); e.stopPropagation(); }, true);
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('gesturechange', e => e.preventDefault());
+document.addEventListener('gestureend', e => e.preventDefault());
+let lastTouchEnd = 0;
+document.addEventListener('touchend', (e) => {
+  const now = Date.now();
+  if (now - lastTouchEnd < 300){
+    e.preventDefault();
+  }
+  lastTouchEnd = now;
+}, { passive: false });
 </script>
 </body>
 </html>
