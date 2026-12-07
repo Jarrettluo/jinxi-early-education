@@ -268,16 +268,8 @@
   }
   .ctrl svg { width: 26px; height: 26px; pointer-events: none; }
 
-  /* 按下反馈：底色浮现 + 轻微缩放 + 扩散光环 */
-  .ctrl:active, .ctrl.pressed {
-    transform: scale(0.90);
-    background: rgba(44,24,16,0.07);
-  }
-  .ctrl.tapped { animation: tapRing 0.46s ease-out; }
-  @keyframes tapRing {
-    0%   { box-shadow: 0 0 0 0 rgba(44,24,16,0.16); }
-    100% { box-shadow: 0 0 0 18px rgba(44,24,16,0); }
-  }
+  /* 按下反馈：仅轻微缩小 */
+  .ctrl:active, .ctrl.pressed { transform: scale(0.90); }
 
   .ctrl-main {
     background: var(--accent); color: #fff;
@@ -922,16 +914,11 @@
   nextBtn.addEventListener('click', next);
   prevBtn.addEventListener('click', prev);
 
-  // 前后键点击反馈：扩散光环 + 轻微缩放（触屏与鼠标都触发）
+  // 前后键点击反馈：仅按下时缩小
   function tapFeedback(btn) {
     if (!btn) return;
-    btn.classList.remove('tapped');
-    void btn.offsetWidth;              // 重置动画
-    btn.classList.add('tapped');
     btn.classList.add('pressed');
     setTimeout(function () { btn.classList.remove('pressed'); }, 130);
-    setTimeout(function () { btn.classList.remove('tapped'); }, 480);
-    if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
   }
   [prevBtn, nextBtn].forEach(function (btn) {
     btn.addEventListener('pointerdown', function () { btn.classList.add('pressed'); });
