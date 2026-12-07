@@ -151,14 +151,14 @@
 
   /* 唱针：白色摇臂，轴心在唱片正上方（盘外） */
   .tonearm {
-    position: absolute; left: 50%; top: -26%;
+    position: absolute; left: 50%; top: -18%;
     width: 38%; aspect-ratio: 120 / 200;
     transform-origin: 50% 9%;
-    transform: translateX(-50%) scaleX(-1) rotate(85deg);
+    transform: translateX(-50%) scaleX(-1) rotate(78deg);
     transition: transform 0.95s cubic-bezier(.34,1.1,.5,1);
     z-index: 7; pointer-events: none;
   }
-  .disc-wrap.is-playing .tonearm { transform: translateX(-50%) scaleX(-1) rotate(43deg); }
+  .disc-wrap.is-playing .tonearm { transform: translateX(-50%) scaleX(-1) rotate(46deg); }
 
   .disc-emoji {
     font-size: min(13vw, 54px); line-height: 1; z-index: 2;
@@ -359,6 +359,8 @@
     .lyrics { height: 108px; margin-top: 10px; }
     .progress-block { margin-top: 8px; }
     .ctrl-main { width: 64px; height: 64px; }
+    /* 短屏：顶部工具栏与唱片之间空间不足，隐藏唱臂避免遮挡 */
+    .tonearm { display: none; }
   }
 </style>
 </head>
