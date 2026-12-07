@@ -9,6 +9,15 @@
       "emoji": "👆",
       "file": "audio/01-one-little-finger.mp3",
       "theme": ["#ffd8a8", "#ff9f68"]
+    },
+    {
+      "id": "hello-hello",
+      "title": "Hello Hello",
+      "titleCn": "你好你好",
+      "subtitle": "动作指令儿歌 · 拍拍手跺跺脚",
+      "emoji": "👋",
+      "file": "audio/02-hello-hello.mp3",
+      "theme": ["#c7ecd8", "#5cc79a"]
     }
   ]
 }
