@@ -1,201 +1,262 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>锦汐的早教课堂</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-        .container {
-            text-align: center;
-            max-width: 800px;
-        }
-        h1 {
-            color: white;
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
-        }
-        .subtitle {
-            color: rgba(255,255,255,0.9);
-            font-size: 1.2rem;
-            margin-bottom: 3rem;
-        }
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-            width: 100%;
-        }
-        .card {
-            background: white;
-            border-radius: 16px;
-            padding: 25px 15px;
-            text-decoration: none;
-            color: #333;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
-            transition: transform 0.3s, box-shadow 0.3s;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .card:active {
-            transform: scale(0.98);
-        }
-        .card-icon {
-            font-size: 2.8rem;
-            margin-bottom: 12px;
-        }
-        .card-title {
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-bottom: 8px;
-            color: #333;
-        }
-        .card-desc {
-            color: #666;
-            font-size: 0.85rem;
-            line-height: 1.4;
-        }
-        .music-card {
-            grid-column: 1 / -1;
-            flex-direction: row;
-            justify-content: center;
-            gap: 18px;
-            padding: 22px 15px;
-            background: linear-gradient(135deg, #fff4e6 0%, #ffe8d9 55%, #ffe3ec 100%);
-            position: relative;
-            overflow: hidden;
-        }
-        .music-card::after {
-            content: '';
-            position: absolute;
-            right: -30px; top: -30px;
-            width: 130px; height: 130px; border-radius: 50%;
-            background: radial-gradient(circle, rgba(255,159,104,0.28), rgba(255,159,104,0) 70%);
-        }
-        .music-card .card-icon { font-size: 2.6rem; margin-bottom: 0; }
-        .music-card .music-text { text-align: left; }
-        .music-card .card-title { margin-bottom: 4px; }
-        .music-card .card-desc { text-align: left; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
+<meta name="theme-color" content="#FCF8F2">
+<title>锦汐的早教课堂</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 
-        .say-card {
-            grid-column: 1 / -1;
-            flex-direction: row;
-            justify-content: center;
-            gap: 18px;
-            padding: 22px 15px;
-            background: linear-gradient(135deg, #fff8e8 0%, #ffeecd 55%, #e6f4ff 100%);
-            position: relative;
-            overflow: hidden;
-        }
-        .say-card::after {
-            content: '';
-            position: absolute;
-            left: -30px; bottom: -30px;
-            width: 130px; height: 130px; border-radius: 50%;
-            background: radial-gradient(circle, rgba(120,180,240,0.25), rgba(120,180,240,0) 70%);
-        }
-        .say-card .card-icon { font-size: 2.6rem; margin-bottom: 0; }
-        .say-card .say-text { text-align: left; }
-        .say-card .card-title { margin-bottom: 4px; }
-        .say-card .card-desc { text-align: left; }
+  html,body{
+    min-height:100%;
+    -webkit-text-size-adjust:100%; text-size-adjust:100%;
+    -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none;
+    -webkit-touch-callout:none;
+  }
+  a,img,svg{-webkit-user-drag:none;user-select:none}
 
-        @media (max-width: 480px) {
-            .container { padding: 15px; }
-            h1 { font-size: 1.6rem; margin-bottom: 0.5rem; }
-            .subtitle { font-size: 1rem; margin-bottom: 2rem; }
-            .cards {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 12px;
-            }
-            .card {
-                border-radius: 14px;
-                padding: 20px 12px;
-            }
-            .card-icon { font-size: 2.4rem; margin-bottom: 10px; }
-            .card-title { font-size: 1rem; margin-bottom: 6px; }
-            .card-desc { font-size: 0.8rem; }
-        }
+  body{
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    color:#3A3230;
+    background:#FCF8F2;
+    padding:calc(30px + env(safe-area-inset-top,0px)) 18px calc(28px + env(safe-area-inset-bottom,0px));
+    display:flex;justify-content:center;
+  }
 
-        @media (max-width: 360px) {
-            .cards { gap: 10px; }
-            .card { padding: 16px 10px; }
-            .card-icon { font-size: 2rem; }
-            .card-title { font-size: 0.9rem; }
-            .music-card { padding: 16px 12px; gap: 12px; }
-            .music-card .card-icon { font-size: 2.1rem; }
-        }
+  /* ---------- 背景氛围 ---------- */
+  body::before{
+    content:'';position:fixed;inset:0;z-index:-2;
+    background:
+      radial-gradient(60% 42% at 12% 0%, rgba(240,215,175,.34), rgba(240,215,175,0) 70%),
+      radial-gradient(55% 40% at 92% 96%, rgba(175,205,225,.30), rgba(175,205,225,0) 70%),
+      radial-gradient(45% 35% at 88% 8%, rgba(225,200,220,.20), rgba(225,200,220,0) 70%);
+  }
+  body::after{
+    content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:radial-gradient(rgba(150,125,95,.09) 1px, transparent 1px);
+    background-size:22px 22px;
+    opacity:.55;
+  }
 
-        @media (min-width: 768px) {
-            h1 { font-size: 2.2rem; }
-            .cards { gap: 25px; }
-            .card { padding: 40px 30px; }
-            .card-icon { font-size: 3.5rem; }
-            .card-title { font-size: 1.4rem; }
-        }
-    </style>
+  .page{width:100%;max-width:520px}
+
+  /* ---------- 标题 ---------- */
+  .masthead{margin-bottom:24px}
+  .eyebrow{
+    font-size:9.5px;font-weight:600;letter-spacing:2.4px;color:#B8A588;
+    text-transform:uppercase;
+  }
+  h1{
+    margin-top:9px;
+    font-size:23px;font-weight:600;letter-spacing:1.5px;line-height:1.3;color:#3A3230;
+  }
+  .rule{
+    width:26px;height:1.5px;border-radius:1px;background:#C9A87C;
+    margin-top:13px;
+  }
+
+  /* ---------- 卡片网格 ---------- */
+  .grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+  }
+
+  .card{
+    position:relative;
+    display:flex;flex-direction:column;align-items:center;
+    padding:17px 12px 15px;
+    border-radius:20px;
+    background:linear-gradient(158deg, var(--bg1), var(--bg2));
+    border:1px solid rgba(120,100,80,.07);
+    box-shadow:0 5px 18px rgba(120,95,65,.055), inset 0 1px 0 rgba(255,255,255,.55);
+    text-decoration:none;
+    overflow:hidden;
+    transition:transform .26s cubic-bezier(.34,1.3,.64,1), box-shadow .26s;
+  }
+  .card:active{
+    transform:scale(.972);
+    box-shadow:0 2px 9px rgba(120,95,65,.07), inset 0 1px 0 rgba(255,255,255,.5);
+  }
+
+  .num{
+    position:absolute;top:11px;right:13px;
+    font-size:9px;font-weight:600;letter-spacing:1.2px;
+    color:var(--ink);opacity:.26;
+  }
+
+  .art{width:60px;height:60px;display:block;margin-bottom:11px;flex:0 0 auto}
+  .art svg{display:block;width:100%;height:100%;overflow:visible}
+
+  .title{
+    font-size:15px;font-weight:600;letter-spacing:1px;color:var(--ink);
+    line-height:1.2;text-align:center;
+  }
+  .desc{
+    margin-top:5px;
+    font-size:10.5px;font-weight:400;letter-spacing:.4px;line-height:1.45;
+    color:var(--ink);opacity:.52;text-align:center;
+  }
+
+  @media (max-width:340px){
+    .grid{gap:10px}
+    .card{padding:15px 10px 13px;border-radius:18px}
+    .art{width:52px;height:52px;margin-bottom:9px}
+    .title{font-size:14px}
+    .desc{font-size:10px}
+  }
+</style>
 </head>
 <body>
-    <div class="container">
-        <h1>📚 锦汐的早教课堂</h1>
-        <p class="subtitle">选择你喜欢的课程开始学习吧</p>
-        
-        <div class="cards">
-            <a href="music/" class="card music-card">
-                <span class="card-icon">🎵</span>
-                <div class="music-text">
-                    <h2 class="card-title">早教音乐</h2>
-                    <p class="card-desc">经典儿歌 · 循环播放<br>边听边玩边学</p>
-                </div>
-            </a>
+<div class="page">
 
-            <a href="see-and-say/" class="card say-card">
-                <span class="card-icon">🗣️</span>
-                <div class="say-text">
-                    <h2 class="card-title">见物能聊</h2>
-                    <p class="card-desc">看见什么说什么 · 亲子英语启蒙<br>真实发音 · 边玩边学</p>
-                </div>
-            </a>
+  <header class="masthead">
+    <div class="eyebrow">Jinxi · Early Learning</div>
+    <h1>锦汐的早教课堂</h1>
+    <div class="rule"></div>
+  </header>
 
-            <a href="child-poetry/" class="card poetry-card">
-                <span class="card-icon">🏯</span>
-                <h2 class="card-title">诗词歌赋</h2>
-                <p class="card-desc">经典唐诗宋词<br>感受中华文化魅力</p>
-            </a>
+  <main class="grid">
 
-            <a href="chinese-history/" class="card history-card">
-                <span class="card-icon">🏺</span>
-                <h2 class="card-title">中国历史</h2>
-                <p class="card-desc">华夏五千年文明<br>按朝代编年展开</p>
-            </a>
+    <!-- 01 早教音乐 -->
+    <a class="card" href="music/" style="--bg1:#FDF3E6;--bg2:#FBEBD9;--ink:#A9713A">
+      <span class="num">01</span>
+      <span class="art">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="23.5" cy="44.5" rx="5.6" ry="4.3" transform="rotate(-18 23.5 44.5)" fill="#B97A3F"/>
+          <ellipse cx="44.5" cy="38.5" rx="5.6" ry="4.3" transform="rotate(-18 44.5 38.5)" fill="#B97A3F"/>
+          <path d="M28.6 43V22.5M49.6 37V16.5" stroke="#B97A3F" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M28.6 23.4 49.6 17.4" stroke="#B97A3F" stroke-width="4.6" stroke-linecap="round"/>
+          <path d="M13 25.5v5.4M10.3 28.2h5.4" stroke="#C9925C" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+          <path d="M51 46.5v4M49 48.5h4" stroke="#C9925C" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
+        </svg>
+      </span>
+      <span class="title">早教音乐</span>
+      <span class="desc">经典儿歌 · 循环播放</span>
+    </a>
 
-            <a href="world-history/" class="card world-card">
-                <span class="card-icon">🌍</span>
-                <h2 class="card-title">世界历史</h2>
-                <p class="card-desc">环球文明之旅<br>探索人类发展</p>
-            </a>
+    <!-- 02 见物能聊 -->
+    <a class="card" href="see-and-say/" style="--bg1:#EEF5ED;--bg2:#E4EFE5;--ink:#4F7D57">
+      <span class="num">02</span>
+      <span class="art">
+        <svg viewBox="0 0 64 64" fill="none">
+          <path d="M19 15h26a6 6 0 0 1 6 6v13a6 6 0 0 1-6 6H31l-7.5 7v-7H19a6 6 0 0 1-6-6V21a6 6 0 0 1 6-6z"
+                fill="#FFFFFF" fill-opacity=".55" stroke="#4F7D57" stroke-width="2.3" stroke-linejoin="round"/>
+          <path d="M32.2 35.6c-4.6 0-7.6-3.1-7.6-6.9 0-3.9 3.1-6.7 7.6-6.7s7.6 2.8 7.6 6.7c0 3.8-3 6.9-7.6 6.9z"
+                fill="#CFE4D2" stroke="#4F7D57" stroke-width="2.1"/>
+          <path d="M32.2 22.1v-3.3" stroke="#4F7D57" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M33.4 19.2c1.5-2.4 4.1-3.1 6.2-2.2.6 2.3-2.6 4.4-6.2 2.2z" fill="#8FB597"/>
+          <path d="M55 24.5c2.2 2.9 2.2 6.4 0 9.3" stroke="#7FA787" stroke-width="1.9" stroke-linecap="round" opacity=".7"/>
+          <path d="M59 21c3.4 4.6 3.4 10.3 0 14.9" stroke="#7FA787" stroke-width="1.6" stroke-linecap="round" opacity=".4"/>
+        </svg>
+      </span>
+      <span class="title">见物能聊</span>
+      <span class="desc">看见什么 · 说什么</span>
+    </a>
 
-            <a href="kids-encyclopedia/" class="card encyclopedia-card">
-                <span class="card-icon">🔬</span>
-                <h2 class="card-title">少儿百科</h2>
-                <p class="card-desc">趣味科学知识<br>探索奇妙世界</p>
-            </a>
-        </div>
-    </div>
+    <!-- 03 诗词歌赋 -->
+    <a class="card" href="child-poetry/" style="--bg1:#FBEFEF;--bg2:#F8E5E8;--ink:#A85F6B">
+      <span class="num">03</span>
+      <span class="art">
+        <svg viewBox="0 0 64 64" fill="none">
+          <rect x="19.5" y="13" width="25" height="38" rx="2.4" fill="#FFFFFF" fill-opacity=".6" stroke="#A85F6B" stroke-width="2.2"/>
+          <path d="M16 13h32M16 51h32" stroke="#A85F6B" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M27.5 21.5v21M36.5 21.5v17" stroke="#A85F6B" stroke-width="1.9" stroke-linecap="round" opacity=".72"/>
+          <path d="M25.5 38.5h3M25.5 43h3" stroke="#C98A94" stroke-width="1.6" stroke-linecap="round"/>
+          <rect x="34.6" y="42.6" width="6.4" height="6.4" rx="1.3" fill="#B76B77"/>
+          <path d="M37.8 44.4v2.8M36.4 45.8h2.8" stroke="#FBEFEF" stroke-width="1.1" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="title">诗词歌赋</span>
+      <span class="desc">唐诗宋词 · 文化之美</span>
+    </a>
+
+    <!-- 04 中国历史 -->
+    <a class="card" href="chinese-history/" style="--bg1:#F7F1E3;--bg2:#F1E8D5;--ink:#8E7439">
+      <span class="num">04</span>
+      <span class="art">
+                                <svg viewBox="0 0 64 64" fill="none">
+          <!-- 地面 -->
+          <path d="M11 51.8h42" stroke="#8E7439" stroke-width="1.6" stroke-linecap="round" opacity=".34"/>
+
+          <!-- 左侧敌楼 -->
+          <rect x="9" y="24" width="13" height="26" fill="#EFE3C8" stroke="#8E7439" stroke-width="1.8"/>
+          <rect x="10" y="20.2" width="3.2" height="3.8" fill="#EFE3C8" stroke="#8E7439" stroke-width="1.7"/>
+          <rect x="14.3" y="20.2" width="3.2" height="3.8" fill="#EFE3C8" stroke="#8E7439" stroke-width="1.7"/>
+          <rect x="18.6" y="20.2" width="3.2" height="3.8" fill="#EFE3C8" stroke="#8E7439" stroke-width="1.7"/>
+          <path d="M13.2 50v-4.4a3.1 3.1 0 0 1 6.2 0V50" stroke="#8E7439" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M18.8 30.6h3.2M18.8 35.2h3.2" stroke="#8E7439" stroke-width="1.3" stroke-linecap="round" opacity=".45"/>
+
+          <!-- 城墙 -->
+          <rect x="22" y="38" width="34" height="12" fill="#EFE3C8" stroke="#8E7439" stroke-width="1.8"/>
+          <!-- 垛口 -->
+          <rect x="22" y="34.2" width="3.4" height="3.8" fill="#EFE3C8" stroke="#8E7439" stroke-width="1.7"/>
+          <rect x="28.12" y="34.2" width="3.4" height="3.8" fill="#EFE3C8" stroke="#8E7439" stroke-width="1.7"/>
+          <rect x="34.24" y="34.2" width="3.4" height="3.8" fill="#EFE3C8" stroke="#8E7439" stroke-width="1.7"/>
+          <rect x="40.36" y="34.2" width="3.4" height="3.8" fill="#EFE3C8" stroke="#8E7439" stroke-width="1.7"/>
+          <rect x="46.48" y="34.2" width="3.4" height="3.8" fill="#EFE3C8" stroke="#8E7439" stroke-width="1.7"/>
+          <rect x="52.6" y="34.2" width="3.4" height="3.8" fill="#EFE3C8" stroke="#8E7439" stroke-width="1.7"/>
+          <!-- 城门洞 -->
+          <path d="M33.5 50v-5.2a4.5 4.5 0 0 1 9 0V50" fill="#FBF5E6" stroke="#8E7439" stroke-width="1.7" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="title">中国历史</span>
+      <span class="desc">华夏文明 · 按朝编年</span>
+    </a>
+
+    <!-- 05 世界历史 -->
+    <a class="card" href="world-history/" style="--bg1:#EBF2F9;--bg2:#E3EDF7;--ink:#47758F">
+      <span class="num">05</span>
+      <span class="art">
+        <svg viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="19" fill="#FFFFFF" fill-opacity=".55" stroke="#47758F" stroke-width="2.3"/>
+          <ellipse cx="32" cy="32" rx="7.6" ry="19" stroke="#47758F" stroke-width="1.8" opacity=".75"/>
+          <path d="M13 32h38" stroke="#47758F" stroke-width="1.9" opacity=".8"/>
+          <path d="M16.6 21.5Q32 25.6 47.4 21.5M16.6 42.5Q32 38.4 47.4 42.5"
+                stroke="#6E96AC" stroke-width="1.5" opacity=".55"/>
+          <path d="M50.5 14.5v4.6M48.2 16.8h4.6" stroke="#6E96AC" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>
+        </svg>
+      </span>
+      <span class="title">世界历史</span>
+      <span class="desc">环球文明 · 人类足迹</span>
+    </a>
+
+    <!-- 06 少儿百科 -->
+    <a class="card" href="kids-encyclopedia/" style="--bg1:#F2EFF9;--bg2:#EBE7F5;--ink:#6E5F9E">
+      <span class="num">06</span>
+      <span class="art">
+        <svg viewBox="0 0 64 64" fill="none">
+          <path d="M27 11.5v12.2L17.2 44.2c-1.7 3.2.6 7 4.2 7h21.2c3.6 0 5.9-3.8 4.2-7L37 23.7V11.5"
+                fill="#FFFFFF" fill-opacity=".55" stroke="#6E5F9E" stroke-width="2.3" stroke-linejoin="round"/>
+          <path d="M24.5 11.5h15" stroke="#6E5F9E" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M20.6 40.2q11.4 3.4 22.8 0l3 5.3c1.2 2.2-.5 4.7-3 4.7H20.6c-2.5 0-4.2-2.5-3-4.7z"
+                fill="#6E5F9E" fill-opacity=".26"/>
+          <circle cx="28" cy="33.5" r="2.2" stroke="#6E5F9E" stroke-width="1.7"/>
+          <circle cx="35.5" cy="29" r="1.6" stroke="#6E5F9E" stroke-width="1.5"/>
+          <circle cx="38" cy="36.5" r="1.2" fill="#6E5F9E" fill-opacity=".55"/>
+        </svg>
+      </span>
+      <span class="title">少儿百科</span>
+      <span class="desc">趣味科学 · 探索世界</span>
+    </a>
+
+  </main>
+</div>
+
+<script>
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('dblclick', e => { e.preventDefault(); e.stopPropagation(); }, true);
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('gesturechange', e => e.preventDefault());
+document.addEventListener('gestureend', e => e.preventDefault());
+let lastTouchEnd = 0;
+document.addEventListener('touchend', (e) => {
+  const now = Date.now();
+  if (now - lastTouchEnd < 300) e.preventDefault();
+  lastTouchEnd = now;
+}, { passive: false });
+</script>
 </body>
 </html>
