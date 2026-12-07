@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <!-- 蛋杯底座 -->
+  <ellipse cx="200" cy="330" rx="78" ry="16" fill="#EFCD8A" stroke="#4A3A34" stroke-width="9"/>
+  <path d="M152 288 L248 288 L232 318 L168 318 Z" fill="#F5DB9E" stroke="#4A3A34" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M138 268 C138 254 152 244 168 244 L232 244 C248 244 262 254 262 268 L262 288 C262 300 250 310 236 310 L164 310 C150 310 138 300 138 288 Z"
+        fill="#FBEEC5" stroke="#4A3A34" stroke-width="9" stroke-linejoin="round"/>
+  <!-- 蛋身 -->
+  <path d="M200 68 C248 68 288 152 288 208 C288 256 249 288 200 288 C151 288 112 256 112 208 C112 152 152 68 200 68 Z"
+        fill="#FFFDF7" stroke="#4A3A34" stroke-width="10"/>
+  <path d="M152 150 C142 172 140 196 146 216" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" opacity=".95"/>
+  <g transform="translate(200,196) scale(0.96)"><ellipse cx="-26" cy="0" rx="8" ry="10.5" fill="#4A3A34"/><ellipse cx="26" cy="0" rx="8" ry="10.5" fill="#4A3A34"/><circle cx="-23" cy="-3" r="3" fill="#FFFFFF" opacity=".85"/><circle cx="29" cy="-3" r="3" fill="#FFFFFF" opacity=".85"/><path d="M-12 20 Q0 32 12 20" fill="none" stroke="#4A3A34" stroke-width="6.5" stroke-linecap="round"/><ellipse cx="-52" cy="18" rx="13" ry="9" fill="#F9C9D1" opacity=".9"/><ellipse cx="52" cy="18" rx="13" ry="9" fill="#F9C9D1" opacity=".9"/></g>
+</svg>

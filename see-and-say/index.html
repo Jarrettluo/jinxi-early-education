@@ -13,8 +13,6 @@
 :root{
   --ink:#3D3230; --ink-2:#7A6D66; --ink-3:#A99C93;
   --paper:#FFF7EA; --card:#FFFFFF;
-  --egg:#E8971F; --egg-soft:#FFF0D2;
-  --cup:#2E86C8; --cup-soft:#E3F1FB;
   --shadow:0 10px 30px rgba(122,90,50,.12), 0 2px 6px rgba(122,90,50,.06);
 }
 html,body{
@@ -29,45 +27,56 @@ body{
   color:var(--ink); background:var(--paper); overflow:hidden;
   -webkit-font-smoothing:antialiased;
 }
-a,button,img{-webkit-user-drag:none;user-select:none}
+a,button,img,svg{-webkit-user-drag:none;user-select:none}
 
 .bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .bg::before,.bg::after{content:'';position:absolute;border-radius:50%;filter:blur(60px)}
-.bg::before{width:70vw;height:70vw;left:-25vw;top:-20vw;background:rgba(255,214,138,.55)}
-.bg::after{width:65vw;height:65vw;right:-28vw;bottom:-18vw;background:rgba(168,212,245,.5)}
-.dot-grid{position:absolute;inset:0;background-image:radial-gradient(rgba(160,130,100,.10) 1px,transparent 1px);background-size:18px 18px;opacity:.65}
+.bg::before{width:70vw;height:70vw;left:-25vw;top:-20vw;background:rgba(255,214,138,.5)}
+.bg::after{width:65vw;height:65vw;right:-28vw;bottom:-18vw;background:rgba(168,212,245,.45)}
+.dot-grid{position:absolute;inset:0;background-image:radial-gradient(rgba(160,130,100,.10) 1px,transparent 1px);background-size:18px 18px;opacity:.6}
 
 /* ---------- 顶栏 ---------- */
 .top{
-  position:fixed;top:0;left:0;right:0;height:56px;padding:0 14px;
+  position:fixed;top:0;left:0;right:0;height:54px;padding:0 14px;
   padding-top:env(safe-area-inset-top,0px);z-index:100;
   display:flex;align-items:center;justify-content:space-between;
-  background:rgba(255,247,234,.86);backdrop-filter:blur(14px);
-  border-bottom:1px solid rgba(180,150,110,.14);
+  background:rgba(255,247,234,.9);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(180,150,110,.13);
 }
 .top-left{display:flex;align-items:center;gap:9px;min-width:0}
 .nav-btn{
   width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
   background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(122,90,50,.14);
-  color:var(--ink-2);text-decoration:none;transition:.2s;
+  color:var(--ink-2);text-decoration:none;
 }
 .nav-btn:active{transform:scale(.92)}
 .nav-btn svg{width:16px;height:16px}
 .brand{font-size:16px;font-weight:700;letter-spacing:.5px;white-space:nowrap}
-.tools{display:flex;align-items:center;gap:8px}
-.pill-btn{
-  border:1px solid rgba(150,120,85,.20);background:rgba(255,255,255,.85);
-  height:30px;padding:0 11px;border-radius:15px;font-size:12.5px;font-weight:600;color:var(--ink-2);
-  display:flex;align-items:center;gap:5px;cursor:pointer;transition:.2s;
-}
-.pill-btn:active{transform:scale(.94)}
-.pill-btn.on{background:var(--ink);color:#FFF7EA;border-color:var(--ink)}
-.pager{font-size:12.5px;font-weight:700;color:var(--ink-3);letter-spacing:1px;min-width:34px;text-align:right}
+.pager{font-size:12.5px;font-weight:700;color:var(--ink-3);letter-spacing:.5px;flex:0 0 auto}
 
-/* ---------- 卡片容器 ---------- */
+/* ---------- 分类筛选 ---------- */
+.chips{
+  position:fixed;left:0;right:0;z-index:95;
+  top:calc(54px + env(safe-area-inset-top,0px));
+  height:42px;display:flex;align-items:center;gap:7px;
+  padding:0 14px;overflow-x:auto;scrollbar-width:none;
+  background:rgba(255,247,234,.9);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(180,150,110,.13);
+}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;height:27px;padding:0 13px;border-radius:14px;cursor:pointer;
+  border:1px solid rgba(150,120,85,.16);background:rgba(255,255,255,.7);
+  font-size:12.5px;font-weight:600;color:var(--ink-2);
+  font-family:inherit;transition:.2s;
+}
+.chip:active{transform:scale(.94)}
+.chip.on{background:var(--ink);color:#FFF7EA;border-color:var(--ink)}
+
+/* ---------- 卡片 ---------- */
 .deck{
   position:fixed;left:0;right:0;bottom:0;
-  top:calc(56px + env(safe-area-inset-top,0px));
+  top:calc(96px + env(safe-area-inset-top,0px));
   display:flex;overflow-x:auto;overflow-y:hidden;
   scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
   scrollbar-width:none;z-index:10;
@@ -77,133 +86,170 @@ a,button,img{-webkit-user-drag:none;user-select:none}
 .card{
   min-width:100%;width:100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;
   overflow-y:auto;-webkit-overflow-scrolling:touch;
-  padding:14px 16px calc(24px + env(safe-area-inset-bottom,0px));
-  display:flex;flex-direction:column;gap:13px;
+  padding:13px 16px calc(22px + env(safe-area-inset-bottom,0px));
+  display:flex;flex-direction:column;gap:12px;
 }
+.card[data-accent="amber"]{--ac:#E8971F;--ac-soft:#FFF0D2}
+.card[data-accent="red"]{--ac:#DD5B5B;--ac-soft:#FCE7E7}
+.card[data-accent="yellow"]{--ac:#C99A1C;--ac-soft:#FDF4D6}
+.card[data-accent="blue"]{--ac:#2E86C8;--ac-soft:#E3F1FB}
+.card[data-accent="caramel"]{--ac:#B87A3F;--ac-soft:#FAEEDF}
+.card[data-accent="orange"]{--ac:#DE7833;--ac-soft:#FDEADF}
+.card[data-accent="wood"]{--ac:#A87B4A;--ac-soft:#F7EDE0}
+.card[data-accent="indigo"]{--ac:#5B6BA8;--ac-soft:#E9ECF8}
+.card[data-accent="sky"]{--ac:#3F92C4;--ac-soft:#E2F2FB}
+.card[data-accent="teal"]{--ac:#3E9B93;--ac-soft:#E1F3F1}
+.card[data-accent="purple"]{--ac:#7A5FA8;--ac-soft:#EFE9F8}
+.card[data-accent="green"]{--ac:#4F9B62;--ac-soft:#E6F3E9}
+.card[data-accent="rose"]{--ac:#C4617A;--ac-soft:#FAE8ED}
+.card[data-accent="slate"]{--ac:#6B7B8C;--ac-soft:#EAEEF2}
+.card[data-accent="mint"]{--ac:#3F9E86;--ac-soft:#E2F3EE}
 
-/* ---------- 主图 ---------- */
 .hero{
-  position:relative;border-radius:26px;background:var(--card);box-shadow:var(--shadow);
-  padding:10px 10px 6px;overflow:hidden;flex:0 0 auto;
+  position:relative;border-radius:24px;background:var(--card);box-shadow:var(--shadow);
+  padding:8px 8px 4px;overflow:hidden;flex:0 0 auto;
 }
-.hero .blob{position:absolute;width:64%;height:70%;border-radius:50%;left:18%;top:8%;
-  filter:blur(26px);opacity:.6;transition:.6s}
-.hero[data-accent="egg"] .blob{background:#FFE3A8}
-.hero[data-accent="cup"] .blob{background:#CDE8FA}
-.hero img{position:relative;display:block;width:100%;max-width:min(34vh,240px);margin:0 auto;
-  aspect-ratio:1/1;object-fit:contain;animation:float 5.5s ease-in-out infinite;mix-blend-mode:multiply}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-.hero .spark{position:absolute;font-size:19px;opacity:.55;animation:twinkle 3s ease-in-out infinite}
+.hero .blob{position:absolute;width:62%;height:70%;border-radius:50%;left:19%;top:8%;
+  filter:blur(28px);opacity:.62}
+.hero[data-accent="amber"] .blob{background:#FFF0D2}
+.hero[data-accent="red"] .blob{background:#FCE7E7}
+.hero[data-accent="yellow"] .blob{background:#FDF4D6}
+.hero[data-accent="blue"] .blob{background:#E3F1FB}
+.hero[data-accent="caramel"] .blob{background:#FAEEDF}
+.hero[data-accent="orange"] .blob{background:#FDEADF}
+.hero[data-accent="wood"] .blob{background:#F7EDE0}
+.hero[data-accent="indigo"] .blob{background:#E9ECF8}
+.hero[data-accent="sky"] .blob{background:#E2F2FB}
+.hero[data-accent="teal"] .blob{background:#E1F3F1}
+.hero[data-accent="purple"] .blob{background:#EFE9F8}
+.hero[data-accent="green"] .blob{background:#E6F3E9}
+.hero[data-accent="rose"] .blob{background:#FAE8ED}
+.hero[data-accent="slate"] .blob{background:#EAEEF2}
+.hero[data-accent="mint"] .blob{background:#E2F3EE}
+.hero img{position:relative;display:block;width:100%;max-width:min(31vh,215px);margin:0 auto;
+  aspect-ratio:1/1;object-fit:contain;animation:float 5.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero .spark{position:absolute;font-size:17px;opacity:.5;animation:twinkle 3s ease-in-out infinite}
 .hero .s1{left:12%;top:18%}
-.hero .s2{right:13%;top:26%;animation-delay:.8s;font-size:15px}
-.hero .s3{left:20%;bottom:16%;animation-delay:1.6s;font-size:13px}
-@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.9) rotate(-6deg)}50%{opacity:.8;transform:scale(1.15) rotate(6deg)}}
+.hero .s2{right:13%;top:26%;animation-delay:.8s;font-size:13px}
+.hero .s3{left:20%;bottom:16%;animation-delay:1.6s;font-size:12px}
+@keyframes twinkle{0%,100%{opacity:.22;transform:scale(.9) rotate(-6deg)}50%{opacity:.75;transform:scale(1.15) rotate(6deg)}}
 
-/* ---------- 单词区 ---------- */
 .word-block{text-align:center;padding:0 4px;cursor:pointer;position:relative}
 .word-line{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
 .word{
   font-family:"Trebuchet MS","Arial Rounded MT Bold","Verdana",sans-serif;
-  font-size:52px;font-weight:800;letter-spacing:-1px;line-height:1.05;
+  font-size:48px;font-weight:800;letter-spacing:-1px;line-height:1.05;color:var(--ac);
 }
-.card[data-accent="egg"] .word{color:var(--egg)}
-.card[data-accent="cup"] .word{color:var(--cup)}
 .word-snd{
-  width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
-  background:rgba(255,255,255,.95);box-shadow:0 3px 10px rgba(122,90,50,.14);transition:.22s;
+  width:31px;height:31px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  background:rgba(255,255,255,.95);box-shadow:0 3px 10px rgba(122,90,50,.14);color:var(--ac);
 }
 .word-block:active .word-snd{transform:scale(.9)}
-.word-snd svg{width:16px;height:16px}
-.card[data-accent="egg"] .word-snd{color:var(--egg)}
-.card[data-accent="cup"] .word-snd{color:var(--cup)}
-.cn-word{font-size:16px;color:var(--ink-2);font-weight:600;margin-top:6px}
+.word-snd svg{width:15px;height:15px}
+.cn-word{font-size:15.5px;color:var(--ink-2);font-weight:600;margin-top:5px}
 .cn-word b{color:var(--ink);font-weight:700}
-.ipa{font-size:13px;color:var(--ink-3);font-family:"Trebuchet MS",sans-serif;letter-spacing:.5px;font-weight:400}
+.ipa{font-size:12.5px;color:var(--ink-3);font-family:"Trebuchet MS",sans-serif;letter-spacing:.4px;font-weight:400}
 
-/* ---------- 分区标题 ---------- */
-.sec-title{display:flex;align-items:center;gap:8px;margin:2px 2px -2px}
-.sec-title .bar{width:4px;height:15px;border-radius:2px}
-.card[data-accent="egg"] .sec-title .bar{background:var(--egg)}
-.card[data-accent="cup"] .sec-title .bar{background:var(--cup)}
-.sec-title h2{font-size:14.5px;font-weight:700;letter-spacing:.4px}
+.sec-title{display:flex;align-items:center;gap:8px;margin:1px 2px -3px}
+.sec-title .bar{width:4px;height:14px;border-radius:2px;background:var(--ac)}
+.sec-title h2{font-size:14px;font-weight:700;letter-spacing:.4px}
 .sec-title .all-btn{margin-left:auto;font-size:11.5px;color:var(--ink-2);background:rgba(255,255,255,.9);
-  border:1px solid rgba(150,120,85,.18);padding:5px 10px;border-radius:12px;font-weight:600;cursor:pointer}
+  border:1px solid rgba(150,120,85,.18);padding:5px 10px;border-radius:12px;font-weight:600;cursor:pointer;
+  font-family:inherit}
 .sec-title .all-btn:active{transform:scale(.95)}
 
-/* ---------- 句子列表 ---------- */
-.sentences{display:flex;flex-direction:column;gap:9px}
+.sentences{display:flex;flex-direction:column;gap:8px}
 .sent{
-  display:flex;align-items:center;gap:11px;background:var(--card);border-radius:18px;
-  padding:13px 14px;box-shadow:0 4px 14px rgba(122,90,50,.07);
-  border:1.5px solid transparent;cursor:pointer;transition:.22s;
+  display:flex;align-items:center;gap:10px;background:var(--card);border-radius:17px;
+  padding:11px 13px;box-shadow:0 4px 14px rgba(122,90,50,.07);
+  border:1.5px solid transparent;cursor:pointer;
   position:relative;overflow:hidden;
 }
 .sent:active{transform:scale(.985)}
 .sent .spk{
-  flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
-  transition:.25s;
+  flex:0 0 auto;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  background:var(--ac-soft);color:var(--ac);
 }
-.card[data-accent="egg"] .sent .spk{background:var(--egg-soft);color:var(--egg)}
-.card[data-accent="cup"] .sent .spk{background:var(--cup-soft);color:var(--cup)}
-.sent .spk svg{width:17px;height:17px}
+.sent .spk svg{width:16px;height:16px}
 .sent .txt{flex:1;min-width:0;text-align:left}
 .sent .en{
   font-family:"Trebuchet MS","Verdana",sans-serif;
-  font-size:17.5px;font-weight:700;line-height:1.35;letter-spacing:.2px;color:var(--ink);
+  font-size:17px;font-weight:700;line-height:1.34;letter-spacing:.2px;color:var(--ink);
 }
-.sent .zh{font-size:12.5px;color:var(--ink-3);margin-top:3px;line-height:1.4;transition:.3s}
+.sent .zh{font-size:12px;color:var(--ink-3);margin-top:2px;line-height:1.4}
 body.zh-hide .sent .zh{display:none}
-.sent.playing{border-color:currentColor;box-shadow:0 6px 20px rgba(122,90,50,.16)}
-.card[data-accent="egg"] .sent.playing{background:var(--egg-soft);color:var(--egg)}
-.card[data-accent="cup"] .sent.playing{background:var(--cup-soft);color:var(--cup)}
+.sent.playing{background:var(--ac-soft);border-color:var(--ac)}
 .sent.playing .spk{background:#fff}
 .sent.playing .spk svg{animation:pulse .9s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 
-/* ---------- 互动 ---------- */
-.play-area{background:var(--card);border-radius:22px;padding:18px 14px;box-shadow:0 4px 16px rgba(122,90,50,.07)}
-.eggs-row{display:flex;justify-content:center;gap:8px;flex-wrap:nowrap}
-.egg-item{
-  position:relative;flex:1;max-width:62px;aspect-ratio:1/1.22;border-radius:50% 50% 48% 48%/60% 60% 40% 40%;
-  background:linear-gradient(160deg,#FFFDF6,#FFF3DC);border:2px dashed rgba(200,160,90,.45);
-  display:grid;place-items:center;font-size:19px;cursor:pointer;transition:.28s cubic-bezier(.34,1.56,.64,1);
+/* ---------- 玩一玩 ---------- */
+.play-area{background:var(--card);border-radius:20px;padding:16px 14px;box-shadow:0 4px 16px rgba(122,90,50,.07)}
+
+/* 数一数 */
+.count-row{display:flex;justify-content:center;gap:7px}
+.cnt-item{
+  position:relative;flex:1;max-width:58px;aspect-ratio:1/1;border-radius:50%;
+  background:var(--ac-soft);display:grid;place-items:center;cursor:pointer;
+  transition:.26s cubic-bezier(.34,1.56,.64,1);
 }
-.egg-item:active{transform:scale(.9)}
-.egg-item.done{background:linear-gradient(160deg,#FFE9AF,#FFD46E);border-style:solid;border-color:#E8971F;
-  box-shadow:0 4px 12px rgba(232,151,31,.35);transform:translateY(-2px)}
-.egg-item.done::after{
-  content:attr(data-n);position:absolute;top:-7px;right:-6px;width:20px;height:20px;border-radius:50%;
-  background:var(--egg);color:#fff;font-size:11.5px;font-weight:800;display:grid;place-items:center;
-  box-shadow:0 2px 6px rgba(0,0,0,.18);
+.cnt-item img{width:76%;height:76%;object-fit:contain;opacity:.55;transition:.26s}
+.cnt-item.done{background:var(--ac);box-shadow:0 4px 12px rgba(0,0,0,.14);transform:translateY(-2px)}
+.cnt-item.done img{opacity:1;filter:brightness(0) invert(1)}
+.cnt-item.done::after{
+  content:attr(data-n);position:absolute;top:-6px;right:-5px;width:19px;height:19px;border-radius:50%;
+  background:#fff;color:var(--ac);font-size:11px;font-weight:800;display:grid;place-items:center;
+  box-shadow:0 2px 6px rgba(0,0,0,.16);
 }
-.egg-item.shake{animation:shake .4s}
+.cnt-item.shake{animation:shake .4s}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 
-.cup-play{display:flex;flex-direction:column;align-items:center;gap:12px}
-.cup-stage{position:relative;width:150px;height:170px;cursor:pointer;transition:.25s}
+/* 倒水 */
+.cup-play{display:flex;flex-direction:column;align-items:center;gap:11px}
+.cup-stage{position:relative;width:142px;height:162px;cursor:pointer}
 .cup-stage:active{transform:scale(.95)}
 .cup-stage svg{display:block;width:100%;height:100%}
 .cup-stage::after{
   content:'';position:absolute;left:48%;top:52%;width:74%;height:80%;transform:translate(-50%,-50%);
-  border-radius:50%;border:2px solid rgba(46,134,200,.4);pointer-events:none;
+  border-radius:50%;border:2px solid var(--ac);opacity:.28;pointer-events:none;
   animation:ringPulse 2s ease-out infinite}
-@keyframes ringPulse{0%{transform:translate(-50%,-50%) scale(.88);opacity:.75}70%{transform:translate(-50%,-50%) scale(1.08);opacity:0}100%{opacity:0}}
+@keyframes ringPulse{0%{transform:translate(-50%,-50%) scale(.88);opacity:.5}70%{transform:translate(-50%,-50%) scale(1.08);opacity:0}100%{opacity:0}}
 .progress-dots{display:flex;gap:6px}
-.progress-dots i{width:7px;height:7px;border-radius:50%;background:rgba(46,134,200,.22);transition:.3s}
-.progress-dots i.on{background:var(--cup);transform:scale(1.15)}
+.progress-dots i{width:7px;height:7px;border-radius:50%;background:var(--ac-soft);transition:.3s}
+.progress-dots i.on{background:var(--ac);transform:scale(1.15)}
+
+/* 点一点 */
+.tap-stage{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  height:150px;cursor:pointer;
+}
+.tap-stage::after{
+  content:'';position:absolute;width:132px;height:132px;border-radius:50%;
+  border:2px solid var(--ac);opacity:.26;pointer-events:none;
+  animation:ringPulse2 2.1s ease-out infinite;
+}
+@keyframes ringPulse2{0%{transform:scale(.85);opacity:.45}70%{transform:scale(1.12);opacity:0}100%{opacity:0}}
+.tap-stage img{width:118px;height:118px;object-fit:contain;transition:transform .2s}
+.tap-stage.pop img{animation:popOut .42s cubic-bezier(.34,1.56,.64,1)}
+@keyframes popOut{0%{transform:scale(1)}45%{transform:scale(1.16) rotate(-4deg)}100%{transform:scale(1)}}
+.tap-dots{display:flex;justify-content:center;gap:6px;margin-top:2px}
+.tap-dots i{width:7px;height:7px;border-radius:50%;background:var(--ac-soft);transition:.3s}
+.tap-dots i.on{background:var(--ac);transform:scale(1.15)}
 
 @media (min-width:640px){
   .card{max-width:520px;margin:0 auto;padding-left:0;padding-right:0}
-  .word{font-size:60px}
+  .word{font-size:56px}
 }
-
 @media (max-width:360px), (max-height:700px){
-  .hero{padding:6px 6px 2px;border-radius:22px}
-  .hero img{max-width:min(27vh,180px)}
-  .word{font-size:44px}
-  .card{gap:11px;padding-top:10px}
-  .sent{padding:11px 12px;gap:9px}
-  .sent .en{font-size:16.5px}
+  .hero{padding:5px 5px 1px;border-radius:20px}
+  .hero img{max-width:min(25vh,168px)}
+  .word{font-size:41px}
+  .card{gap:10px;padding-top:10px}
+  .sent{padding:10px 11px;gap:8px}
+  .sent .en{font-size:16px}
+  .tap-stage{height:130px}
+  .tap-stage img{width:100px;height:100px}
 }
 </style>
 </head>
@@ -212,46 +258,785 @@ body.zh-hide .sent .zh{display:none}
 
 <header class="top">
   <div class="top-left">
-    <a class="nav-btn" href="../" aria-label="返回早教首页">
+    <a class="nav-btn" href="../" aria-label="返回">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>
     </a>
     <div class="brand">见物能聊</div>
   </div>
-  <div class="tools">
-    <button class="pill-btn on" id="zhToggle">中 / EN</button>
-    <div class="pager" id="pager">1 / 2</div>
-  </div>
+  <div class="pager" id="pager">1 / 20</div>
 </header>
+
+<nav class="chips" id="chips">
+  <button class="chip on" data-cat="all">全部</button>
+  <button class="chip" data-cat="food">吃的</button>
+  <button class="chip" data-cat="home">家里</button>
+  <button class="chip" data-cat="wear">穿的</button>
+  <button class="chip" data-cat="play">玩的</button>
+</nav>
 
 <main class="deck" id="deck"></main>
 
 <script>
-const DATA = [
+const ALL = [
   {
-    id:'egg', accent:'egg',
-    word:'Egg', ipa:'/eɡ/', cn:'鸡蛋',
-    img:'img/egg.png',
-    sentences:[
-      {en:'Look, an egg!',                zh:'看，一个鸡蛋！',       a:'audio/egg-1.mp3'},
-      {en:'Do you want an egg?',          zh:'你想吃个鸡蛋吗？',     a:'audio/egg-2.mp3'},
-      {en:"Let's crack the egg.",         zh:'我们来敲开鸡蛋吧。',   a:'audio/egg-3.mp3'},
-      {en:'The egg is round and white.',  zh:'鸡蛋是圆圆的、白白的。', a:'audio/egg-4.mp3'},
-      {en:'Yummy egg!',                   zh:'好吃的鸡蛋！',         a:'audio/egg-5.mp3'}
-    ],
-    activity:'count'
+    "id": "egg",
+    "word": "Egg",
+    "ipa": "/eɡ/",
+    "cn": "鸡蛋",
+    "cat": "food",
+    "catName": "吃的",
+    "accent": "amber",
+    "activity": "count",
+    "img": "img/egg.svg",
+    "sentences": [
+      {
+        "en": "Look, an egg!",
+        "zh": "看，一个鸡蛋！",
+        "a": "audio/egg-1.mp3"
+      },
+      {
+        "en": "Do you want an egg?",
+        "zh": "你想吃个鸡蛋吗？",
+        "a": "audio/egg-2.mp3"
+      },
+      {
+        "en": "Let's crack the egg.",
+        "zh": "我们来敲开鸡蛋吧。",
+        "a": "audio/egg-3.mp3"
+      },
+      {
+        "en": "The egg is round and white.",
+        "zh": "鸡蛋是圆圆的、白白的。",
+        "a": "audio/egg-4.mp3"
+      },
+      {
+        "en": "Yummy egg!",
+        "zh": "好吃的鸡蛋！",
+        "a": "audio/egg-5.mp3"
+      }
+    ]
   },
   {
-    id:'cup', accent:'cup',
-    word:'Cup', ipa:'/kʌp/', cn:'杯子',
-    img:'img/cup.svg',
-    sentences:[
-      {en:'Here is your cup.',            zh:'这是你的杯子。',       a:'audio/cup-1.mp3'},
-      {en:'Hold the cup with two hands.', zh:'用两只手拿杯子。',     a:'audio/cup-2.mp3'},
-      {en:'I drink water from my cup.',   zh:'我用杯子喝水。',       a:'audio/cup-3.mp3'},
-      {en:'The cup is empty.',            zh:'杯子空了。',           a:'audio/cup-4.mp3'},
-      {en:"Careful, don't spill it!",     zh:'小心，别洒了！',       a:'audio/cup-5.mp3'}
-    ],
-    activity:'pour'
+    "id": "apple",
+    "word": "Apple",
+    "ipa": "/ˈæpl/",
+    "cn": "苹果",
+    "cat": "food",
+    "catName": "吃的",
+    "accent": "red",
+    "activity": "count",
+    "img": "img/apple.svg",
+    "sentences": [
+      {
+        "en": "Look, a red apple!",
+        "zh": "看，一个红苹果！",
+        "a": "audio/apple-1.mp3"
+      },
+      {
+        "en": "Do you want an apple?",
+        "zh": "你想吃个苹果吗？",
+        "a": "audio/apple-2.mp3"
+      },
+      {
+        "en": "Let's wash the apple.",
+        "zh": "我们来洗洗苹果。",
+        "a": "audio/apple-3.mp3"
+      },
+      {
+        "en": "The apple is sweet and crunchy.",
+        "zh": "苹果又甜又脆。",
+        "a": "audio/apple-4.mp3"
+      },
+      {
+        "en": "Yummy apple!",
+        "zh": "好吃的苹果！",
+        "a": "audio/apple-5.mp3"
+      }
+    ]
+  },
+  {
+    "id": "banana",
+    "word": "Banana",
+    "ipa": "/bəˈnɑːnə/",
+    "cn": "香蕉",
+    "cat": "food",
+    "catName": "吃的",
+    "accent": "yellow",
+    "activity": "tap",
+    "img": "img/banana.svg",
+    "sentences": [
+      {
+        "en": "Look, a banana!",
+        "zh": "看，一根香蕉！",
+        "a": "audio/banana-1.mp3"
+      },
+      {
+        "en": "Let's peel the banana.",
+        "zh": "我们把香蕉皮剥开。",
+        "a": "audio/banana-2.mp3"
+      },
+      {
+        "en": "The banana is yellow and soft.",
+        "zh": "香蕉是黄色的，软软的。",
+        "a": "audio/banana-3.mp3"
+      },
+      {
+        "en": "Do you want a bite?",
+        "zh": "你想咬一口吗？",
+        "a": "audio/banana-4.mp3"
+      },
+      {
+        "en": "Yummy banana!",
+        "zh": "好吃的香蕉！",
+        "a": "audio/banana-5.mp3"
+      }
+    ]
+  },
+  {
+    "id": "milk",
+    "word": "Milk",
+    "ipa": "/mɪlk/",
+    "cn": "牛奶",
+    "cat": "food",
+    "catName": "吃的",
+    "accent": "blue",
+    "activity": "tap",
+    "img": "img/milk.svg",
+    "sentences": [
+      {
+        "en": "Here is your milk.",
+        "zh": "这是你的牛奶。",
+        "a": "audio/milk-1.mp3"
+      },
+      {
+        "en": "The milk is warm.",
+        "zh": "牛奶是温温的。",
+        "a": "audio/milk-2.mp3"
+      },
+      {
+        "en": "Drink it slowly.",
+        "zh": "慢慢喝。",
+        "a": "audio/milk-3.mp3"
+      },
+      {
+        "en": "The cup is empty now.",
+        "zh": "杯子现在空了。",
+        "a": "audio/milk-4.mp3"
+      },
+      {
+        "en": "Milk makes you strong!",
+        "zh": "牛奶让你变强壮！",
+        "a": "audio/milk-5.mp3"
+      }
+    ]
+  },
+  {
+    "id": "bread",
+    "word": "Bread",
+    "ipa": "/bred/",
+    "cn": "面包",
+    "cat": "food",
+    "catName": "吃的",
+    "accent": "caramel",
+    "activity": "tap",
+    "img": "img/bread.svg",
+    "sentences": [
+      {
+        "en": "Look, a slice of bread.",
+        "zh": "看，一片面包。",
+        "a": "audio/bread-1.mp3"
+      },
+      {
+        "en": "Let's put some jam on it.",
+        "zh": "我们抹点果酱在上面。",
+        "a": "audio/bread-2.mp3"
+      },
+      {
+        "en": "The bread is soft.",
+        "zh": "面包软软的。",
+        "a": "audio/bread-3.mp3"
+      },
+      {
+        "en": "Take a big bite.",
+        "zh": "咬一大口。",
+        "a": "audio/bread-4.mp3"
+      },
+      {
+        "en": "Yummy bread!",
+        "zh": "好吃的面包！",
+        "a": "audio/bread-5.mp3"
+      }
+    ]
+  },
+  {
+    "id": "noodles",
+    "word": "Noodles",
+    "ipa": "/ˈnuːdlz/",
+    "cn": "面条",
+    "cat": "food",
+    "catName": "吃的",
+    "accent": "orange",
+    "activity": "tap",
+    "img": "img/noodles.svg",
+    "sentences": [
+      {
+        "en": "Here are your noodles.",
+        "zh": "这是你的面条。",
+        "a": "audio/noodles-1.mp3"
+      },
+      {
+        "en": "Let's blow on them first.",
+        "zh": "我们先吹一吹。",
+        "a": "audio/noodles-2.mp3"
+      },
+      {
+        "en": "The noodles are hot.",
+        "zh": "面条很烫。",
+        "a": "audio/noodles-3.mp3"
+      },
+      {
+        "en": "Slurp, slurp, slurp!",
+        "zh": "吸溜、吸溜、吸溜！",
+        "a": "audio/noodles-4.mp3"
+      },
+      {
+        "en": "All done!",
+        "zh": "全部吃完啦！",
+        "a": "audio/noodles-5.mp3"
+      }
+    ]
+  },
+  {
+    "id": "cup",
+    "word": "Cup",
+    "ipa": "/kʌp/",
+    "cn": "杯子",
+    "cat": "home",
+    "catName": "家里",
+    "accent": "blue",
+    "activity": "pour",
+    "img": "img/cup.svg",
+    "sentences": [
+      {
+        "en": "Here is your cup.",
+        "zh": "这是你的杯子。",
+        "a": "audio/cup-1.mp3"
+      },
+      {
+        "en": "Hold the cup with two hands.",
+        "zh": "用两只手拿杯子。",
+        "a": "audio/cup-2.mp3"
+      },
+      {
+        "en": "I drink water from my cup.",
+        "zh": "我用杯子喝水。",
+        "a": "audio/cup-3.mp3"
+      },
+      {
+        "en": "The cup is empty.",
+        "zh": "杯子空了。",
+        "a": "audio/cup-4.mp3"
+      },
+      {
+        "en": "Careful, don't spill it!",
+        "zh": "小心，别洒了！",
+        "a": "audio/cup-5.mp3"
+      }
+    ]
+  },
+  {
+    "id": "chair",
+    "word": "Chair",
+    "ipa": "/tʃer/",
+    "cn": "椅子",
+    "cat": "home",
+    "catName": "家里",
+    "accent": "wood",
+    "activity": "tap",
+    "img": "img/chair.svg",
+    "sentences": [
+      {
+        "en": "This is a chair.",
+        "zh": "这是一把椅子。",
+        "a": "audio/chair-1.mp3"
+      },
+      {
+        "en": "Sit on the chair, please.",
+        "zh": "请坐在椅子上。",
+        "a": "audio/chair-2.mp3"
+      },
+      {
+        "en": "The chair is just your size.",
+        "zh": "这把椅子正好是你的尺寸。",
+        "a": "audio/chair-3.mp3"
+      },
+      {
+        "en": "Can you push in your chair?",
+        "zh": "你能把椅子推进去吗？",
+        "a": "audio/chair-4.mp3"
+      },
+      {
+        "en": "Good job!",
+        "zh": "做得好！",
+        "a": "audio/chair-5.mp3"
+      }
+    ]
+  },
+  {
+    "id": "bed",
+    "word": "Bed",
+    "ipa": "/bed/",
+    "cn": "床",
+    "cat": "home",
+    "catName": "家里",
+    "accent": "indigo",
+    "activity": "tap",
+    "img": "img/bed.svg",
+    "sentences": [
+      {
+        "en": "This is your bed.",
+        "zh": "这是你的床。",
+        "a": "audio/bed-1.mp3"
+      },
+      {
+        "en": "The bed is soft and warm.",
+        "zh": "床又软又暖和。",
+        "a": "audio/bed-2.mp3"
+      },
+      {
+        "en": "No jumping on the bed!",
+        "zh": "不可以在床上跳！",
+        "a": "audio/bed-3.mp3"
+      },
+      {
+        "en": "Time to sleep in bed.",
+        "zh": "该上床睡觉啦。",
+        "a": "audio/bed-4.mp3"
+      },
+      {
+        "en": "Good night!",
+        "zh": "晚安！",
+        "a": "audio/bed-5.mp3"
+      }
+    ]
+  },
+  {
+    "id": "door",
+    "word": "Door",
+    "ipa": "/dɔːr/",
+    "cn": "门",
+    "cat": "home",
+    "catName": "家里",
+    "accent": "wood",
+    "activity": "tap",
+    "img": "img/door.svg",
+    "sentences": [
+      {
+        "en": "Here is the door.",
+        "zh": "这是门。",
+        "a": "audio/door-1.mp3"
+      },
+      {
+        "en": "Let's open the door.",
+        "zh": "我们把门打开。",
+        "a": "audio/door-2.mp3"
+      },
+      {
+        "en": "Knock, knock! Who is there?",
+        "zh": "咚咚咚！是谁呀？",
+        "a": "audio/door-3.mp3"
+      },
+      {
+        "en": "Please close the door.",
+        "zh": "请把门关上。",
+        "a": "audio/door-4.mp3"
+      },
+      {
+        "en": "Thank you!",
+        "zh": "谢谢！",
+        "a": "audio/door-5.mp3"
+      }
+    ]
+  },
+  {
+    "id": "window",
+    "word": "Window",
+    "ipa": "/ˈwɪndoʊ/",
+    "cn": "窗户",
+    "cat": "home",
+    "catName": "家里",
+    "accent": "sky",
+    "activity": "tap",
+    "img": "img/window.svg",
+    "sentences": [
+      {
+        "en": "Look out the window!",
+        "zh": "往窗外看！",
+        "a": "audio/window-1.mp3"
+      },
+      {
+        "en": "What can you see?",
+        "zh": "你看到了什么？",
+        "a": "audio/window-2.mp3"
+      },
+      {
+        "en": "The window is open.",
+        "zh": "窗户是开着的。",
+        "a": "audio/window-3.mp3"
+      },
+      {
+        "en": "Let's close the window.",
+        "zh": "我们把窗户关上吧。",
+        "a": "audio/window-4.mp3"
+      },
+      {
+        "en": "It is nice and cozy.",
+        "zh": "又舒服又暖和。",
+        "a": "audio/window-5.mp3"
+      }
+    ]
+  },
+  {
+    "id": "lamp",
+    "word": "Lamp",
+    "ipa": "/læmp/",
+    "cn": "台灯",
+    "cat": "home",
+    "catName": "家里",
+    "accent": "amber",
+    "activity": "tap",
+    "img": "img/lamp.svg",
+    "sentences": [
+      {
+        "en": "This is a lamp.",
+        "zh": "这是一盏台灯。",
+        "a": "audio/lamp-1.mp3"
+      },
+      {
+        "en": "Turn on the lamp.",
+        "zh": "把灯打开。",
+        "a": "audio/lamp-2.mp3"
+      },
+      {
+        "en": "The room is bright now.",
+        "zh": "房间现在亮起来了。",
+        "a": "audio/lamp-3.mp3"
+      },
+      {
+        "en": "Turn off the lamp.",
+        "zh": "把灯关掉。",
+        "a": "audio/lamp-4.mp3"
+      },
+      {
+        "en": "It is dark. Time to sleep.",
+        "zh": "天黑啦，该睡觉了。",
+        "a": "audio/lamp-5.mp3"
+      }
+    ]
+  },
+  {
+    "id": "shoe",
+    "word": "Shoe",
+    "ipa": "/ʃuː/",
+    "cn": "鞋子",
+    "cat": "wear",
+    "catName": "穿的",
+    "accent": "teal",
+    "activity": "tap",
+    "img": "img/shoe.svg",
+    "sentences": [
+      {
+        "en": "Here are your shoes.",
+        "zh": "这是你的鞋子。",
+        "a": "audio/shoe-1.mp3"
+      },
+      {
+        "en": "Let's put on your shoes.",
+        "zh": "我们来穿上鞋子。",
+        "a": "audio/shoe-2.mp3"
+      },
+      {
+        "en": "One foot, two feet.",
+        "zh": "一只脚，两只脚。",
+        "a": "audio/shoe-3.mp3"
+      },
+      {
+        "en": "Tie your shoelaces.",
+        "zh": "把鞋带系好。",
+        "a": "audio/shoe-4.mp3"
+      },
+      {
+        "en": "Let's go outside!",
+        "zh": "我们出门吧！",
+        "a": "audio/shoe-5.mp3"
+      }
+    ]
+  },
+  {
+    "id": "hat",
+    "word": "Hat",
+    "ipa": "/hæt/",
+    "cn": "帽子",
+    "cat": "wear",
+    "catName": "穿的",
+    "accent": "red",
+    "activity": "tap",
+    "img": "img/hat.svg",
+    "sentences": [
+      {
+        "en": "Look, a hat!",
+        "zh": "看，一顶帽子！",
+        "a": "audio/hat-1.mp3"
+      },
+      {
+        "en": "Put the hat on your head.",
+        "zh": "把帽子戴在头上。",
+        "a": "audio/hat-2.mp3"
+      },
+      {
+        "en": "The sun is bright today.",
+        "zh": "今天太阳很大。",
+        "a": "audio/hat-3.mp3"
+      },
+      {
+        "en": "The hat keeps you cool.",
+        "zh": "帽子让你凉快。",
+        "a": "audio/hat-4.mp3"
+      },
+      {
+        "en": "You look great!",
+        "zh": "你看起来真棒！",
+        "a": "audio/hat-5.mp3"
+      }
+    ]
+  },
+  {
+    "id": "socks",
+    "word": "Socks",
+    "ipa": "/sɑːks/",
+    "cn": "袜子",
+    "cat": "wear",
+    "catName": "穿的",
+    "accent": "purple",
+    "activity": "tap",
+    "img": "img/socks.svg",
+    "sentences": [
+      {
+        "en": "Where are your socks?",
+        "zh": "你的袜子在哪里？",
+        "a": "audio/socks-1.mp3"
+      },
+      {
+        "en": "Let's find your socks.",
+        "zh": "我们来找找袜子。",
+        "a": "audio/socks-2.mp3"
+      },
+      {
+        "en": "Put on your socks.",
+        "zh": "把袜子穿上。",
+        "a": "audio/socks-3.mp3"
+      },
+      {
+        "en": "One, two. Both feet!",
+        "zh": "一只、两只。两只脚都穿好啦！",
+        "a": "audio/socks-4.mp3"
+      },
+      {
+        "en": "Perfect!",
+        "zh": "太完美了！",
+        "a": "audio/socks-5.mp3"
+      }
+    ]
+  },
+  {
+    "id": "ball",
+    "word": "Ball",
+    "ipa": "/bɔːl/",
+    "cn": "球",
+    "cat": "play",
+    "catName": "玩的",
+    "accent": "green",
+    "activity": "count",
+    "img": "img/ball.svg",
+    "sentences": [
+      {
+        "en": "Look, a ball!",
+        "zh": "看，一个球！",
+        "a": "audio/ball-1.mp3"
+      },
+      {
+        "en": "Let's play with the ball.",
+        "zh": "我们来玩球吧。",
+        "a": "audio/ball-2.mp3"
+      },
+      {
+        "en": "Roll the ball to me.",
+        "zh": "把球滚给我。",
+        "a": "audio/ball-3.mp3"
+      },
+      {
+        "en": "Throw the ball up high!",
+        "zh": "把球抛得高高的！",
+        "a": "audio/ball-4.mp3"
+      },
+      {
+        "en": "Catch it!",
+        "zh": "接住！",
+        "a": "audio/ball-5.mp3"
+      }
+    ]
+  },
+  {
+    "id": "book",
+    "word": "Book",
+    "ipa": "/bʊk/",
+    "cn": "书",
+    "cat": "play",
+    "catName": "玩的",
+    "accent": "rose",
+    "activity": "tap",
+    "img": "img/book.svg",
+    "sentences": [
+      {
+        "en": "Let's read a book.",
+        "zh": "我们来看书吧。",
+        "a": "audio/book-1.mp3"
+      },
+      {
+        "en": "Open the book.",
+        "zh": "把书打开。",
+        "a": "audio/book-2.mp3"
+      },
+      {
+        "en": "Look at the pictures.",
+        "zh": "看看这些图画。",
+        "a": "audio/book-3.mp3"
+      },
+      {
+        "en": "Turn the page.",
+        "zh": "翻到下一页。",
+        "a": "audio/book-4.mp3"
+      },
+      {
+        "en": "The end! Let's read it again.",
+        "zh": "读完啦！我们再读一遍。",
+        "a": "audio/book-5.mp3"
+      }
+    ]
+  },
+  {
+    "id": "umbrella",
+    "word": "Umbrella",
+    "ipa": "/ʌmˈbrelə/",
+    "cn": "雨伞",
+    "cat": "play",
+    "catName": "玩的",
+    "accent": "blue",
+    "activity": "tap",
+    "img": "img/umbrella.svg",
+    "sentences": [
+      {
+        "en": "Look, an umbrella.",
+        "zh": "看，一把雨伞。",
+        "a": "audio/umbrella-1.mp3"
+      },
+      {
+        "en": "It is raining outside.",
+        "zh": "外面在下雨。",
+        "a": "audio/umbrella-2.mp3"
+      },
+      {
+        "en": "Open the umbrella.",
+        "zh": "把伞打开。",
+        "a": "audio/umbrella-3.mp3"
+      },
+      {
+        "en": "Let's walk under the umbrella.",
+        "zh": "我们走在伞下面。",
+        "a": "audio/umbrella-4.mp3"
+      },
+      {
+        "en": "We stay dry!",
+        "zh": "我们不会淋湿！",
+        "a": "audio/umbrella-5.mp3"
+      }
+    ]
+  },
+  {
+    "id": "spoon",
+    "word": "Spoon",
+    "ipa": "/spuːn/",
+    "cn": "勺子",
+    "cat": "home",
+    "catName": "家里",
+    "accent": "slate",
+    "activity": "tap",
+    "img": "img/spoon.svg",
+    "sentences": [
+      {
+        "en": "Here is your spoon.",
+        "zh": "这是你的勺子。",
+        "a": "audio/spoon-1.mp3"
+      },
+      {
+        "en": "Let's eat with the spoon.",
+        "zh": "我们用勺子吃饭。",
+        "a": "audio/spoon-2.mp3"
+      },
+      {
+        "en": "Scoop it up.",
+        "zh": "舀起来。",
+        "a": "audio/spoon-3.mp3"
+      },
+      {
+        "en": "Into your mouth.",
+        "zh": "送到嘴巴里。",
+        "a": "audio/spoon-4.mp3"
+      },
+      {
+        "en": "Well done!",
+        "zh": "做得好！",
+        "a": "audio/spoon-5.mp3"
+      }
+    ]
+  },
+  {
+    "id": "toothbrush",
+    "word": "Toothbrush",
+    "ipa": "/ˈtuːθbrʌʃ/",
+    "cn": "牙刷",
+    "cat": "home",
+    "catName": "家里",
+    "accent": "mint",
+    "activity": "tap",
+    "img": "img/toothbrush.svg",
+    "sentences": [
+      {
+        "en": "Where is your toothbrush?",
+        "zh": "你的牙刷在哪里？",
+        "a": "audio/toothbrush-1.mp3"
+      },
+      {
+        "en": "Put toothpaste on it.",
+        "zh": "挤一点牙膏在上面。",
+        "a": "audio/toothbrush-2.mp3"
+      },
+      {
+        "en": "Brush, brush, brush.",
+        "zh": "刷呀刷，刷呀刷。",
+        "a": "audio/toothbrush-3.mp3"
+      },
+      {
+        "en": "Up and down, side to side.",
+        "zh": "上上下下，左左右右。",
+        "a": "audio/toothbrush-4.mp3"
+      },
+      {
+        "en": "All clean and shiny!",
+        "zh": "干干净净，亮晶晶！",
+        "a": "audio/toothbrush-5.mp3"
+      }
+    ]
   }
 ];
 
@@ -259,89 +1044,16 @@ const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 
 const deck = document.getElementById('deck');
 const pager = document.getElementById('pager');
+const chips = document.getElementById('chips');
 
-/* ---------- 渲染 ---------- */
-DATA.forEach((d, idx) => {
-  const card = document.createElement('section');
-  card.className = 'card';
-  card.dataset.accent = d.accent;
-  card.dataset.idx = idx;
+let DATA = ALL.slice();
 
-  const sentHtml = d.sentences.map((s, i) => `
-    <div class="sent" data-i="${i}">
-      <div class="spk">${SPK}</div>
-      <div class="txt">
-        <div class="en">${s.en}</div>
-        <div class="zh">${s.zh}</div>
-      </div>
-    </div>`).join('');
-
-  card.innerHTML = `
-    <div class="hero" data-accent="${d.accent}">
-      <div class="blob"></div>
-      <span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
-      <img src="${d.img}" alt="${d.word}">
-    </div>
-
-    <div class="word-block" data-word="${idx}">
-      <div class="word-line">
-        <span class="word">${d.word}</span>
-        <span class="word-snd">${SPK}</span>
-      </div>
-      <div class="cn-word"><b>${d.cn}</b> <span class="ipa">${d.ipa}</span></div>
-    </div>
-
-    <div class="sec-title">
-      <span class="bar"></span><h2>说一说</h2>
-      <button class="all-btn" data-all="${idx}">▶ 连读</button>
-    </div>
-
-    <div class="sentences">${sentHtml}</div>
-
-    <div class="sec-title"><span class="bar"></span><h2>${d.activity === 'count' ? '数一数' : '玩一玩'}</h2></div>
-
-    <div class="play-area" data-play="${idx}">
-      ${d.activity === 'count' ? `
-        <div class="eggs-row">
-          ${[1,2,3,4,5].map(n => `<div class="egg-item" data-n="${n}">🥚</div>`).join('')}
-        </div>` : `
-        <div class="cup-play">
-          <div class="cup-stage" data-cup>
-            <svg viewBox="0 0 200 220">
-              <defs>
-                <clipPath id="cupClip${idx}">
-                  <path d="M46 40 C46 34 50 30 56 30 L144 30 C150 30 154 34 154 40 L146 178 C145 190 136 198 124 198 L76 198 C64 198 55 190 54 178 Z"/>
-                </clipPath>
-              </defs>
-              <path d="M143 74 C190 70 208 96 208 120 C208 146 190 170 143 166" fill="none" stroke="#4A3A34" stroke-width="13" stroke-linecap="round"/>
-              <path d="M143 74 C190 70 208 96 208 120 C208 146 190 170 143 166" fill="none" stroke="#A8D4F5" stroke-width="4" stroke-linecap="round"/>
-              <path d="M46 40 C46 34 50 30 56 30 L144 30 C150 30 154 34 154 40 L146 178 C145 190 136 198 124 198 L76 198 C64 198 55 190 54 178 Z" fill="#DCEEFF" stroke="#4A3A34" stroke-width="7" stroke-linejoin="round"/>
-              <g clip-path="url(#cupClip${idx})">
-                <rect class="water-rect" x="30" y="200" width="140" height="180" fill="#A8D4F5" style="transition:y .55s cubic-bezier(.34,1.3,.64,1)"/>
-                <path class="wave" d="M30 200 C55 192 70 208 92 200 C114 192 130 208 152 200 C166 194 174 196 178 198" fill="none" stroke="#6FB6E8" stroke-width="5" stroke-linecap="round" opacity=".7" style="transition:transform .55s cubic-bezier(.34,1.3,.64,1)"/>
-              </g>
-              <ellipse cx="88" cy="120" rx="6" ry="8" fill="#4A3A34"/>
-              <ellipse cx="116" cy="120" rx="6" ry="8" fill="#4A3A34"/>
-              <path d="M96 140 C101 148 111 148 116 140" fill="none" stroke="#4A3A34" stroke-width="5" stroke-linecap="round"/>
-              <ellipse cx="72" cy="142" rx="9" ry="6" fill="#F9C9D1" opacity=".9"/>
-              <ellipse cx="132" cy="142" rx="9" ry="6" fill="#F9C9D1" opacity=".9"/>
-              <path d="M60 48 C60 44 63 41 67 41 L78 41" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".95"/>
-            </svg>
-          </div>
-          <div class="progress-dots">${[1,2,3,4].map(()=>'<i></i>').join('')}</div>
-        </div>`}
-    </div>
-  `;
-  deck.appendChild(card);
-});
-
-/* ---------- 音频播放 ---------- */
-let currentAudio = null;
-let queueTimer = null;
+/* ---------- 音频 ---------- */
+let curAudio = null, queueTimer = null;
 
 function stopAll(){
-  if (currentAudio){ currentAudio.pause(); currentAudio.currentTime = 0; }
-  currentAudio = null;
+  if (curAudio){ curAudio.pause(); curAudio.currentTime = 0; }
+  curAudio = null;
   clearTimeout(queueTimer);
   document.querySelectorAll('.sent.playing').forEach(el => el.classList.remove('playing'));
 }
@@ -350,8 +1062,8 @@ function playFile(src, onEnd){
   stopAll();
   const a = new Audio(src);
   a.preload = 'auto';
-  currentAudio = a;
-  a.onended = () => { if (currentAudio === a) currentAudio = null; if (onEnd) onEnd(); };
+  curAudio = a;
+  a.onended = () => { if (curAudio === a) curAudio = null; if (onEnd) onEnd(); };
   a.onerror = () => { if (onEnd) onEnd(); };
   a.play().catch(() => { if (onEnd) onEnd(); });
   return a;
@@ -368,63 +1080,121 @@ function playQueue(items, i = 0){
   if (el) el.classList.add('playing');
 }
 
-/* ---------- 句子点击 ---------- */
-document.querySelectorAll('.card').forEach(card => {
-  const idx = +card.dataset.idx;
+/* ---------- 渲染 ---------- */
+function buildCards(){
+  deck.innerHTML = '';
+  DATA.forEach((d, idx) => {
+    const card = document.createElement('section');
+    card.className = 'card';
+    card.dataset.accent = d.accent;
+    card.dataset.idx = idx;
+
+    const sentHtml = d.sentences.map((s, i) => `
+      <div class="sent" data-i="${i}">
+        <div class="spk">${SPK}</div>
+        <div class="txt"><div class="en">${s.en}</div><div class="zh">${s.zh}</div></div>
+      </div>`).join('');
+
+    let play = '';
+    if (d.activity === 'count'){
+      play = `<div class="count-row">${[1,2,3,4,5].map(n =>
+        `<div class="cnt-item" data-n="${n}"><img src="${d.img}" alt=""></div>`).join('')}</div>`;
+    } else if (d.activity === 'pour'){
+      play = `<div class="cup-play">
+          <div class="cup-stage" data-cup>
+            <svg viewBox="0 0 200 220">
+              <defs><clipPath id="cupClip${idx}"><path d="M46 40 C46 34 50 30 56 30 L144 30 C150 30 154 34 154 40 L146 178 C145 190 136 198 124 198 L76 198 C64 198 55 190 54 178 Z"/></clipPath></defs>
+              <path d="M143 74 C190 70 208 96 208 120 C208 146 190 170 143 166" fill="none" stroke="#4A3A34" stroke-width="13" stroke-linecap="round"/>
+              <path d="M143 74 C190 70 208 96 208 120 C208 146 190 170 143 166" fill="none" stroke="#A8D4F5" stroke-width="4" stroke-linecap="round"/>
+              <path d="M46 40 C46 34 50 30 56 30 L144 30 C150 30 154 34 154 40 L146 178 C145 190 136 198 124 198 L76 198 C64 198 55 190 54 178 Z" fill="#DCEEFF" stroke="#4A3A34" stroke-width="7" stroke-linejoin="round"/>
+              <g clip-path="url(#cupClip${idx})">
+                <rect class="water-rect" x="30" y="200" width="140" height="180" fill="#A8D4F5" style="transition:y .55s cubic-bezier(.34,1.3,.64,1)"/>
+                <path class="wave" d="M30 200 C55 192 70 208 92 200 C114 192 130 208 152 200 C166 194 174 196 178 198" fill="none" stroke="#6FB6E8" stroke-width="5" stroke-linecap="round" opacity=".7" style="transition:transform .55s cubic-bezier(.34,1.3,.64,1)"/>
+              </g>
+              <ellipse cx="88" cy="120" rx="6" ry="8" fill="#4A3A34"/>
+              <ellipse cx="116" cy="120" rx="6" ry="8" fill="#4A3A34"/>
+              <path d="M96 140 C101 148 111 148 116 140" fill="none" stroke="#4A3A34" stroke-width="5" stroke-linecap="round"/>
+              <ellipse cx="72" cy="142" rx="9" ry="6" fill="#F9C9D1" opacity=".9"/>
+              <ellipse cx="132" cy="142" rx="9" ry="6" fill="#F9C9D1" opacity=".9"/>
+              <path d="M60 48 C60 44 63 41 67 41 L78 41" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".95"/>
+            </svg>
+          </div>
+          <div class="progress-dots">${[1,2,3,4].map(()=>'<i></i>').join('')}</div>
+        </div>`;
+    } else {
+      play = `<div class="tap-stage" data-tap><img src="${d.img}" alt=""></div>
+        <div class="tap-dots">${[1,2,3,4,5].map(()=>'<i></i>').join('')}</div>`;
+    }
+
+    card.innerHTML = `
+      <div class="hero" data-accent="${d.accent}">
+        <div class="blob"></div>
+        <span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
+        <img src="${d.img}" alt="${d.word}">
+      </div>
+
+      <div class="word-block" data-word="${idx}">
+        <div class="word-line"><span class="word">${d.word}</span><span class="word-snd">${SPK}</span></div>
+        <div class="cn-word"><b>${d.cn}</b> <span class="ipa">${d.ipa}</span></div>
+      </div>
+
+      <div class="sec-title"><span class="bar"></span><h2>说一说</h2>
+        <button class="all-btn" data-all="${idx}">▶ 连读</button></div>
+      <div class="sentences">${sentHtml}</div>
+
+      <div class="sec-title"><span class="bar"></span><h2>玩一玩</h2></div>
+      <div class="play-area" data-play="${idx}">${play}</div>
+    `;
+    deck.appendChild(card);
+    bindCard(card, d, idx);
+  });
+}
+
+/* ---------- 绑定 ---------- */
+function bindCard(card, d, idx){
   card.querySelectorAll('.sent').forEach(el => {
     el.addEventListener('click', () => {
       const i = +el.dataset.i;
-      playQueue([{el, a: DATA[idx].sentences[i].a}]);
+      playQueue([{el, a: d.sentences[i].a}]);
     });
   });
+
   const allBtn = card.querySelector('[data-all]');
-  if (allBtn){
-    allBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const items = [...card.querySelectorAll('.sent')].map((el, i) => ({el, a: DATA[idx].sentences[i].a}));
-      playQueue(items);
-    });
-  }
-});
-
-/* ---------- 词头点击 ---------- */
-document.querySelectorAll('[data-word]').forEach(block => {
-  block.addEventListener('click', () => {
-    const idx = +block.dataset.word;
-    playFile(`audio/${DATA[idx].id}-word.mp3`);
+  if (allBtn) allBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    const items = [...card.querySelectorAll('.sent')].map((el, i) => ({el, a: d.sentences[i].a}));
+    playQueue(items);
   });
-});
 
-/* ---------- 数鸡蛋 ---------- */
-document.querySelectorAll('[data-play]').forEach(area => {
-  const idx = +area.dataset.play;
-  const d = DATA[idx];
+  const wb = card.querySelector('[data-word]');
+  if (wb) wb.addEventListener('click', () => playFile(`audio/${d.id}-word.mp3`));
+
+  const area = card.querySelector('[data-play]');
+  if (!area) return;
 
   if (d.activity === 'count'){
-    const eggs = [...area.querySelectorAll('.egg-item')];
+    const items = [...area.querySelectorAll('.cnt-item')];
     let next = 1;
-    eggs.forEach(egg => {
-      egg.addEventListener('click', () => {
-        const n = +egg.dataset.n;
-        if (egg.classList.contains('done')) return;
-        if (n !== next){
-          egg.classList.add('shake');
-          setTimeout(() => egg.classList.remove('shake'), 420);
-          return;
-        }
-        egg.classList.add('done');
-        playFile(`audio/count-${n}.mp3`);
-        next++;
-        if (next > 5){
-          setTimeout(() => playFile('audio/great.mp3'), 900);
-          setTimeout(() => playFile('audio/clap.mp3'), 2000);
-          setTimeout(() => {
-            eggs.forEach(e => e.classList.remove('done'));
-            next = 1;
-          }, 3600);
-        }
-      });
-    });
+    items.forEach(it => it.addEventListener('click', () => {
+      const n = +it.dataset.n;
+      if (it.classList.contains('done')) return;
+      if (n !== next){
+        it.classList.add('shake');
+        setTimeout(() => it.classList.remove('shake'), 420);
+        return;
+      }
+      it.classList.add('done');
+      playFile(`audio/count-${n}.mp3`);
+      next++;
+      if (next > 5){
+        setTimeout(() => playFile('audio/great.mp3'), 900);
+        setTimeout(() => playFile('audio/clap.mp3'), 1900);
+        setTimeout(() => {
+          items.forEach(x => x.classList.remove('done'));
+          next = 1;
+        }, 3500);
+      }
+    }));
   }
 
   if (d.activity === 'pour'){
@@ -450,21 +1220,55 @@ document.querySelectorAll('[data-play]').forEach(area => {
           water.setAttribute('y', LEVELS[0]);
           wave.style.transform = 'translateY(0)';
           dots.forEach(x => x.classList.remove('on'));
+        }, 3300);
+      }
+    });
+  }
+
+  if (d.activity === 'tap'){
+    const stage = area.querySelector('[data-tap]');
+    const dots = [...area.querySelectorAll('.tap-dots i')];
+    let count = 0;
+    stage.addEventListener('click', () => {
+      if (count >= 5){
+        count = 0;
+        dots.forEach(x => x.classList.remove('on'));
+        return;
+      }
+      count++;
+      stage.classList.remove('pop');
+      void stage.offsetWidth;
+      stage.classList.add('pop');
+      dots[count - 1].classList.add('on');
+      playFile(`audio/${d.id}-word.mp3`);
+      if (count === 5){
+        setTimeout(() => playFile('audio/great.mp3'), 700);
+        setTimeout(() => playFile('audio/clap.mp3'), 1700);
+        setTimeout(() => {
+          count = 0;
+          dots.forEach(x => x.classList.remove('on'));
         }, 3400);
       }
     });
   }
+}
+
+/* ---------- 分类 ---------- */
+chips.addEventListener('click', e => {
+  const btn = e.target.closest('.chip');
+  if (!btn) return;
+  [...chips.children].forEach(c => c.classList.toggle('on', c === btn));
+  const cat = btn.dataset.cat;
+  DATA = cat === 'all' ? ALL.slice() : ALL.filter(t => t.cat === cat);
+  stopAll();
+  buildCards();
+  deck.scrollLeft = 0;
+  updatePager();
 });
 
-/* ---------- 中英切换 ---------- */
-document.getElementById('zhToggle').addEventListener('click', (e) => {
-  document.body.classList.toggle('zh-hide');
-  e.currentTarget.classList.toggle('on', !document.body.classList.contains('zh-hide'));
-});
-
-/* ---------- 翻页状态 ---------- */
+/* ---------- 翻页 ---------- */
 function updatePager(){
-  const w = deck.clientWidth;
+  const w = deck.clientWidth || 1;
   const i = Math.round(deck.scrollLeft / w);
   pager.textContent = `${Math.min(i + 1, DATA.length)} / ${DATA.length}`;
 }
@@ -481,13 +1285,15 @@ document.addEventListener('gesturestart', e => e.preventDefault());
 document.addEventListener('gesturechange', e => e.preventDefault());
 document.addEventListener('gestureend', e => e.preventDefault());
 let lastTouchEnd = 0;
-document.addEventListener('touchend', (e) => {
+document.addEventListener('touchend', e => {
   const now = Date.now();
-  if (now - lastTouchEnd < 300){
-    e.preventDefault();
-  }
+  if (now - lastTouchEnd < 300) e.preventDefault();
   lastTouchEnd = now;
 }, { passive: false });
+
+/* ---------- 启动 ---------- */
+buildCards();
+updatePager();
 </script>
 </body>
 </html>

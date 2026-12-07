@@ -1,23 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
-  <!-- 把手（画在杯身之前，被杯身遮挡左半部分） -->
-  <path d="M262 172 C330 166 356 200 356 230 C356 262 330 292 262 286"
-        fill="none" stroke="#4A3A34" stroke-width="22" stroke-linecap="round"/>
-  <path d="M262 172 C330 166 356 200 356 230 C356 262 330 292 262 286"
-        fill="none" stroke="#A8D4F5" stroke-width="7" stroke-linecap="round"/>
-  <!-- 杯身 -->
+  <path d="M262 172 C330 166 356 200 356 232 C356 264 330 294 262 288"
+        fill="none" stroke="#4A3A34" stroke-width="24" stroke-linecap="round"/>
+  <path d="M262 172 C330 166 356 200 356 232 C356 264 330 294 262 288"
+        fill="none" stroke="#A8D4F5" stroke-width="9" stroke-linecap="round"/>
   <path d="M120 128 C120 120 126 114 134 114 L266 114 C274 114 280 120 280 128 L268 294 C266 312 252 324 234 324 L166 324 C148 324 134 312 132 294 Z"
         fill="#DCEEFF" stroke="#4A3A34" stroke-width="9" stroke-linejoin="round"/>
-  <!-- 水 -->
   <path d="M130 176 C152 168 170 184 192 176 C214 168 234 184 256 176 C264 173 268 174 270 175 L260 292 C258 306 246 314 232 314 L166 314 C152 314 140 306 138 292 Z"
-        fill="#A8D4F5" opacity="0.9"/>
-  <path d="M132 188 C154 180 172 196 194 188 C216 180 236 196 258 188"
-        fill="none" stroke="#6FB6E8" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
-  <!-- 表情 -->
-  <ellipse cx="178" cy="238" rx="8" ry="10" fill="#4A3A34"/>
-  <ellipse cx="222" cy="238" rx="8" ry="10" fill="#4A3A34"/>
-  <path d="M188 260 C194 270 206 270 212 260" fill="none" stroke="#4A3A34" stroke-width="7" stroke-linecap="round"/>
-  <ellipse cx="158" cy="264" rx="13" ry="9" fill="#F9C9D1" opacity="0.9"/>
-  <ellipse cx="242" cy="264" rx="13" ry="9" fill="#F9C9D1" opacity="0.9"/>
-  <!-- 高光 -->
-  <path d="M142 146 C142 140 146 136 152 136 L168 136" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" opacity="0.95"/>
+        fill="#A8D4F5" opacity=".9"/>
+  <g transform="translate(200,232) scale(0.95)"><ellipse cx="-26" cy="0" rx="8" ry="10.5" fill="#4A3A34"/><ellipse cx="26" cy="0" rx="8" ry="10.5" fill="#4A3A34"/><circle cx="-23" cy="-3" r="3" fill="#FFFFFF" opacity=".85"/><circle cx="29" cy="-3" r="3" fill="#FFFFFF" opacity=".85"/><path d="M-12 20 Q0 32 12 20" fill="none" stroke="#4A3A34" stroke-width="6.5" stroke-linecap="round"/><ellipse cx="-52" cy="18" rx="13" ry="9" fill="#F9C9D1" opacity=".9"/><ellipse cx="52" cy="18" rx="13" ry="9" fill="#F9C9D1" opacity=".9"/></g>
 </svg>
