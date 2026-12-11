@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky14" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe0e8"/>
+      <stop offset=".38" stop-color="#dde8ec"/>
+      <stop offset=".7" stop-color="#e6e9e3"/>
+      <stop offset="1" stop-color="#dcdccf"/>
+    </linearGradient>
+    <linearGradient id="mt14" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a9a93"/>
+      <stop offset=".55" stop-color="#76867f"/>
+      <stop offset="1" stop-color="#5f6e68"/>
+    </linearGradient>
+    <linearGradient id="mt14b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a4b2ab" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#8b9a93" stop-opacity=".9"/>
+    </linearGradient>
+    <radialGradient id="cloud14" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="haze14" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2f5f2" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#f2f5f2" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#f2f5f2" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#sky14)"/>
+
+  <!-- 孤云独去闲 -->
+  <ellipse cx="96" cy="150" rx="56" ry="18" fill="url(#cloud14)"/>
+  <ellipse cx="82" cy="144" rx="30" ry="12" fill="#ffffff" opacity=".9"/>
+  <ellipse cx="112" cy="146" rx="22" ry="9" fill="#ffffff" opacity=".8"/>
+  <ellipse cx="76" cy="152" rx="14" ry="6" fill="#ffffff" opacity=".6"/>
+
+  <!-- 众鸟高飞尽 -->
+  <g stroke="#8a9a93" stroke-width="1.3" fill="none" opacity=".45" stroke-linecap="round">
+    <path d="M266 118 q4 -4 8 0 q4 -4 8 0"/>
+    <path d="M292 96 q3.4 -3.4 6.8 0 q3.4 -3.4 6.8 0"/>
+    <path d="M246 90 q3 -3 6 0 q3 -3 6 0"/>
+  </g>
+
+  <!-- 远山 -->
+  <path d="M0 320 Q60 292 120 314 Q180 284 240 312 Q300 286 360 310 Q382 302 400 306 L400 352 L0 352 Z" fill="url(#mt14b)" opacity=".7"/>
+  <rect x="0" y="330" width="400" height="70" fill="url(#haze14)"/>
+
+  <!-- 敬亭山（主峰） -->
+  <path d="M108 470 Q140 386 172 330 Q196 288 216 318 Q240 300 262 348 Q292 410 316 470 Z" fill="url(#mt14)"/>
+  <path d="M172 330 Q196 288 216 318" stroke="#a2b0aa" stroke-width="2" fill="none" opacity=".55"/>
+  <path d="M216 318 Q240 300 262 348" stroke="#93a29c" stroke-width="1.6" fill="none" opacity=".4"/>
+  <!-- 山体皴纹 -->
+  <g stroke="#55635d" stroke-width="1.3" fill="none" opacity=".35" stroke-linecap="round">
+    <path d="M176 372 Q196 396 190 428"/>
+    <path d="M222 356 Q232 392 226 424"/>
+    <path d="M256 392 Q266 420 262 448"/>
+    <path d="M148 424 Q166 442 162 466"/>
+  </g>
+
+  <!-- 相看两不厌：山前独坐的人 -->
+  <g transform="translate(196 508)">
+    <!-- 盘腿而坐的衣袍（明确下摆横向铺开） -->
+    <path d="M-26 16 Q-27 -8 -12 -18 Q0 -24 12 -18 Q27 -8 26 16 Q0 22 -26 16 Z" fill="#41453f"/>
+    <path d="M-26 16 Q-36 16 -38 20 Q-14 26 0 24 Q14 26 38 20 Q36 16 26 16 Z" fill="#33372f"/>
+    <!-- 盘起的双腿（明显的坐姿） -->
+    <path d="M-20 8 Q-8 16 10 10" stroke="#2e322c" stroke-width="3.6" fill="none" stroke-linecap="round" opacity=".85"/>
+    <path d="M-16 14 Q0 20 16 15" stroke="#2a2e28" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".6"/>
+    <!-- 交叠的膝 -->
+    <path d="M-20 6 Q-6 12 8 8" stroke="#2f322d" stroke-width="2" fill="none" opacity=".6"/>
+    <!-- 头 -->
+    <circle cx="0" cy="-26" r="9" fill="#41453f"/>
+    <!-- 发髻 -->
+    <circle cx="0" cy="-34.5" r="4.2" fill="#2f322d"/>
+    <!-- 抬望山的侧脸亮边 -->
+    <path d="M6 -31 Q9 -26 6 -22" stroke="#8a9590" stroke-width="1.3" fill="none" opacity=".55"/>
+    <!-- 搭在膝上的手 -->
+    <path d="M-11 -8 Q-4 -2 4 -6" stroke="#41453f" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+    <circle cx="5" cy="-6" r="2.6" fill="#41453f"/>
+    <!-- 衣袖 -->
+    <path d="M-16 -12 Q-22 -4 -20 4" stroke="#41453f" stroke-width="4.6" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- 坡地 -->
+  <path d="M0 500 Q100 484 200 502 Q300 520 400 500 L400 600 L0 600 Z" fill="#a8b0a0" opacity=".75"/>
+  <path d="M0 546 Q120 532 240 548 Q330 558 400 548 L400 600 L0 600 Z" fill="#98a291" opacity=".7"/>
+  <g stroke="#7f8c7c" stroke-width="1.6" fill="none" opacity=".55" stroke-linecap="round">
+    <path d="M62 560 q-2 -12 4 -18"/>
+    <path d="M70 560 q4 -12 -2 -18"/>
+    <path d="M320 576 q-2 -12 4 -18"/>
+    <path d="M328 576 q4 -12 -2 -18"/>
+  </g>
+</svg>

@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky20" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dfe8ee"/>
+      <stop offset=".3" stop-color="#e9eeea"/>
+      <stop offset=".6" stop-color="#eae8dd"/>
+      <stop offset="1" stop-color="#deddd0"/>
+    </linearGradient>
+    <linearGradient id="peak20" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#79898c"/>
+      <stop offset=".5" stop-color="#5f7076"/>
+      <stop offset="1" stop-color="#48575f"/>
+    </linearGradient>
+    <linearGradient id="peakFar20" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a3b1b4" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#8d9ca1" stop-opacity=".85"/>
+    </linearGradient>
+    <linearGradient id="fall20" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset=".45" stop-color="#f3f8fa" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#e2edf2" stop-opacity=".55"/>
+    </linearGradient>
+    <radialGradient id="purple20" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#c9b6d8" stop-opacity=".65"/>
+      <stop offset=".55" stop-color="#b3a2c6" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#b3a2c6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pool20" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c3d6dc"/>
+      <stop offset="1" stop-color="#a5bcc6"/>
+    </linearGradient>
+    <linearGradient id="galaxy20" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#ffffff" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#sky20)"/>
+
+  <!-- 日照香炉生紫烟 -->
+  <circle cx="330" cy="104" r="104" fill="#ffe7bf" opacity=".48"/>
+  <circle cx="330" cy="104" r="23" fill="#ffd79a" opacity=".8"/>
+  <ellipse cx="220" cy="222" rx="130" ry="66" fill="url(#purple20)"/>
+  <ellipse cx="150" cy="180" rx="72" ry="38" fill="url(#purple20)" opacity=".7"/>
+  <!-- 香烟袅袅 -->
+  <g stroke="#c4b3d2" stroke-width="2" fill="none" opacity=".4" stroke-linecap="round">
+    <path d="M188 240 q-10 -24 2 -44 q10 -18 0 -34"/>
+    <path d="M214 252 q-8 -22 2 -40"/>
+    <path d="M162 264 q-8 -20 2 -36"/>
+  </g>
+
+  <!-- 远峰 -->
+  <path d="M0 306 Q46 262 92 296 Q132 258 172 292 Q214 258 254 290 Q300 256 344 288 Q376 272 400 282 L400 330 L0 330 Z" fill="url(#peakFar20)" opacity=".65"/>
+
+  <!-- 山脚岩台（承接瀑布，明确山与潭的分界） -->
+  <path d="M108 344 Q140 330 178 338 Q214 330 252 340 Q288 332 312 344 L316 356 Q250 366 190 358 Q140 366 108 356 Z" fill="#4f5f66" opacity=".9"/>
+  <g stroke="#3e4d54" stroke-width="1.2" fill="none" opacity=".45" stroke-linecap="round">
+    <path d="M132 348 q10 6 8 12"/>
+    <path d="M196 344 q8 6 6 12"/>
+    <path d="M262 346 q10 6 8 12"/>
+  </g>
+
+  <!-- 香炉峰（主峰） -->
+  <g>
+    <path d="M112 340 Q140 246 178 190 Q196 162 212 186 Q234 172 252 214 Q286 288 306 340 Z" fill="url(#peak20)"/>
+    <!-- 峰顶云气 -->
+    <path d="M178 190 Q196 162 212 186" stroke="#b7c4c8" stroke-width="2" fill="none" opacity=".5"/>
+    <!-- 山石皴理 -->
+    <g stroke="#465560" stroke-width="1.2" fill="none" opacity=".22" stroke-linecap="round">
+      <path d="M156 278 Q168 292 165 310"/>
+      <path d="M198 240 Q210 260 205 282"/>
+      <path d="M242 254 Q252 274 249 296"/>
+      <path d="M136 316 Q146 327 143 338"/>
+    </g>
+    <!-- 峰下松 -->
+    <g stroke="#3c4a44" stroke-width="1.6" fill="none" opacity=".6">
+      <path d="M126 330 L126 316M126 322 L118 314M126 320 L134 312"/>
+      <path d="M292 334 L292 320M292 326 L284 318"/>
+    </g>
+  </g>
+
+  <!-- 瀑布：飞流直下三千尺（自山腰倾泻，直落入潭） -->
+  <g>
+    <!-- 瀑身：上窄下略阔，末端没入潭水 -->
+    <path d="M216 198 Q224 250 218 316 Q212 380 200 432 Q192 466 184 492 L232 492 Q242 462 250 428 Q260 376 256 316 Q252 252 240 200 Z" fill="url(#fall20)"/>
+    <!-- 水流丝缕 -->
+    <g stroke="#d6e7ee" stroke-width="1.3" fill="none" opacity=".8" stroke-linecap="round">
+      <path d="M222 212 Q228 266 222 324 Q214 384 204 438"/>
+      <path d="M230 216 Q236 270 230 328 Q224 386 214 436"/>
+      <path d="M238 222 Q244 276 238 332 Q232 390 224 440"/>
+      <path d="M216 216 Q220 270 212 330 Q204 388 196 442"/>
+    </g>
+    <!-- 主高光 -->
+    <g stroke="#ffffff" stroke-width="2.2" fill="none" opacity=".6" stroke-linecap="round">
+      <path d="M226 208 Q232 262 226 320"/>
+      <path d="M234 266 Q238 318 232 368"/>
+    </g>
+    <!-- 入潭处的飞沫与水花 -->
+    <ellipse cx="208" cy="494" rx="46" ry="10" fill="#f2f9fc" opacity=".7"/>
+    <g fill="#ffffff" opacity=".9">
+      <circle cx="188" cy="486" r="4.4"/>
+      <circle cx="204" cy="490" r="3.6"/>
+      <circle cx="220" cy="484" r="4"/>
+      <circle cx="236" cy="488" r="3.2"/>
+      <circle cx="180" cy="494" r="2.8"/>
+      <circle cx="244" cy="496" r="2.6"/>
+    </g>
+    <g stroke="#ffffff" stroke-width="1.4" fill="none" opacity=".65" stroke-linecap="round">
+      <path d="M176 476 q6 -8 2 -14"/>
+      <path d="M240 472 q-4 -9 1 -14"/>
+    </g>
+  </g>
+
+  <!-- 深潭 -->
+  <path d="M0 486 Q100 472 200 484 Q300 496 400 484 L400 600 L0 600 Z" fill="url(#pool20)" opacity=".92"/>
+  <ellipse cx="206" cy="496" rx="92" ry="14" fill="#f0f8fb" opacity=".5"/>
+  <g stroke="#e3f1f6" stroke-width="1.4" fill="none" opacity=".6" stroke-linecap="round">
+    <path d="M120 530 q20 -6 40 0 t40 0"/>
+    <path d="M204 552 q22 -6 44 0 t44 0"/>
+    <path d="M64 570 q20 -6 40 0 t40 0" opacity=".7"/>
+    <path d="M264 584 q18 -5 36 0 t36 0" opacity=".6"/>
+  </g>
+
+  <!-- 遥看瀑布挂前川：前景观瀑石与松 -->
+  <g>
+    <path d="M0 546 Q46 522 92 546 Q120 562 138 600 L0 600 Z" fill="#4b5a52" opacity=".72"/>
+    <path d="M400 556 Q358 536 318 558 Q292 572 278 600 L400 600 Z" fill="#4b5a52" opacity=".68"/>
+    <!-- 松枝 -->
+    <g stroke="#2f3a34" fill="none" stroke-linecap="round">
+      <path d="M62 600 L66 540" stroke-width="3.4"/>
+      <path d="M66 566 L44 550M66 578 L88 560M66 552 L84 538" stroke-width="2.4"/>
+    </g>
+    <g fill="#3d5145" opacity=".75">
+      <ellipse cx="42" cy="548" rx="16" ry="6" transform="rotate(-16 42 548)"/>
+      <ellipse cx="90" cy="558" rx="15" ry="5.6" transform="rotate(14 90 558)"/>
+      <ellipse cx="86" cy="534" rx="12" ry="4.8" transform="rotate(-8 86 534)"/>
+    </g>
+  </g>
+
+  <!-- 疑是银河落九天：顶部星河 -->
+  <path d="M126 0 Q196 54 246 108" stroke="url(#galaxy20)" stroke-width="18" fill="none" opacity=".45" stroke-linecap="round"/>
+  <g fill="#ffffff" opacity=".6">
+    <circle cx="150" cy="30" r="1.5"/>
+    <circle cx="182" cy="62" r="1.2"/>
+    <circle cx="212" cy="88" r="1.4"/>
+    <circle cx="240" cy="112" r="1.1"/>
+    <circle cx="118" cy="16" r="1.2"/>
+  </g>
+</svg>

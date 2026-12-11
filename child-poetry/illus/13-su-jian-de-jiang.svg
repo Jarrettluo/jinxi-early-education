@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="dusk13" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5d6c86"/>
+      <stop offset=".3" stop-color="#8f92a1"/>
+      <stop offset=".52" stop-color="#c2ac9e"/>
+      <stop offset=".7" stop-color="#e2c3a4"/>
+      <stop offset="1" stop-color="#d8b795"/>
+    </linearGradient>
+    <linearGradient id="water13" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9b0a8"/>
+      <stop offset=".4" stop-color="#9d9a9a"/>
+      <stop offset="1" stop-color="#7d8089"/>
+    </linearGradient>
+    <radialGradient id="sunset13" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffd9a0" stop-opacity=".85"/>
+      <stop offset=".55" stop-color="#f0a878" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#f0a878" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mist13" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eae2d6" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#eae2d6" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#eae2d6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#dusk13)"/>
+  <circle cx="120" cy="330" r="150" fill="url(#sunset13)"/>
+
+  <!-- 江面 -->
+  <path d="M0 366 L400 358 L400 600 L0 600 Z" fill="url(#water13)"/>
+
+  <!-- 烟渚（雾中小洲） -->
+  <path d="M0 388 Q46 372 92 384 Q60 398 20 396 Z" fill="#c0b4a6" opacity=".7"/>
+  <path d="M296 396 Q340 380 400 392 L400 404 Q344 398 300 404 Z" fill="#c0b4a6" opacity=".6"/>
+  <rect x="0" y="376" width="400" height="54" fill="url(#mist13)"/>
+
+  <!-- 野旷天低树 -->
+  <path d="M0 362 L0 300 Q30 292 46 306 Q30 322 0 326 Z" fill="#6a6354" opacity=".42"/>
+  <!-- 野旷天低树：远处岸上一棵完整高树 -->
+  <g>
+    <!-- 岸线 -->
+    <path d="M288 368 Q318 364 348 368 Q374 370 400 366 L400 374 Q372 378 348 376 Q316 376 288 374 Z" fill="#7d7a6a" opacity=".45"/>
+    <!-- 树冠（完整轮廓，高于岸线） -->
+    <g fill="#5c6851" opacity=".8">
+      <ellipse cx="336" cy="298" rx="40" ry="25"/>
+      <ellipse cx="312" cy="310" rx="24" ry="16"/>
+      <ellipse cx="360" cy="310" rx="22" ry="15"/>
+      <ellipse cx="336" cy="278" rx="25" ry="17"/>
+      <ellipse cx="318" cy="286" rx="16" ry="11"/>
+      <ellipse cx="354" cy="288" rx="16" ry="11"/>
+    </g>
+    <g fill="#6f7d64" opacity=".5">
+      <ellipse cx="328" cy="292" rx="17" ry="10"/>
+      <ellipse cx="350" cy="300" rx="14" ry="8.4"/>
+    </g>
+    <!-- 树干 -->
+    <path d="M335 336 L337 368" stroke="#4b463a" stroke-width="4.6" stroke-linecap="round"/>
+    <path d="M335 340 L322 328M337 348 L350 336" stroke="#4b463a" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- 树影落水 -->
+    <ellipse cx="336" cy="380" rx="26" ry="4.2" fill="#6a6f68" opacity=".18"/>
+  </g>
+
+  <!-- 月近人 -->
+  <circle cx="316" cy="300" r="20" fill="#fbf1d8" opacity=".92"/>
+  <circle cx="316" cy="300" r="34" fill="#fbf1d8" opacity=".12"/>
+
+  <!-- 江上小舟（客船） -->
+  <g transform="translate(170 470)">
+    <ellipse cx="0" cy="20" rx="70" ry="9" fill="#6b727e" opacity=".35"/>
+    <!-- 船身 -->
+    <path d="M-58 2 Q-46 18 -20 22 Q6 26 34 20 Q52 14 58 0 Q32 10 0 10 Q-30 10 -58 2 Z" fill="#5d4d3f"/>
+    <path d="M-58 2 Q-30 -6 0 -5 Q32 -4 58 0 Q30 -1 0 -1 Q-30 -1 -58 2 Z" fill="#7f6a54"/>
+    <!-- 篷 -->
+    <path d="M-26 -4 Q-10 -26 10 -4 Z" fill="#4e4438"/>
+    <path d="M-24 -4 Q-10 -22 8 -4" stroke="#6d6050" stroke-width="1.4" fill="none"/>
+    <!-- 船夫与客人 -->
+    <g fill="#312a23">
+      <circle cx="26" cy="-14" r="4.6"/>
+      <path d="M21 -9 Q26 -12 31 -9 L31 2 Q26 4 21 2 Z"/>
+      <path d="M40 -10 Q44 -12 47 -10 L47 -2 Q44 0 40 -2 Z" opacity=".8"/>
+    </g>
+    <!-- 篙 -->
+    <!-- 桨杆（手握处起） -->
+    <path d="M28 -12 L44 -30" stroke="#6a5a46" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- 桨叶 -->
+    <path d="M43 -30 Q50 -36 50 -26 Q50 -18 44 -22 Z" fill="#8a7052"/>
+    <path d="M44 -29 Q49 -34 49 -26" stroke="#6f5a42" stroke-width="1" fill="none" opacity=".7"/>
+    <!-- 手 -->
+    <circle cx="29" cy="-11" r="2.8" fill="#312a23"/>
+    <!-- 灯火 -->
+    <circle cx="-4" cy="-16" r="3" fill="#ffcf76"/>
+    <circle cx="-4" cy="-16" r="12" fill="#ffcf76" opacity=".16"/>
+  </g>
+
+  <!-- 水波 -->
+  <g stroke="#cfc7bb" stroke-width="1.3" fill="none" opacity=".5" stroke-linecap="round">
+    <path d="M24 430 q18 -5 36 0 t36 0"/>
+    <path d="M280 448 q16 -4 32 0 t32 0"/>
+    <path d="M64 520 q20 -6 40 0 t40 0" opacity=".7"/>
+    <path d="M258 556 q18 -5 36 0 t36 0" opacity=".65"/>
+  </g>
+</svg>

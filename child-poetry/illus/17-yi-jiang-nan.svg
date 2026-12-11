@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="dawn17" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7e6d6"/>
+      <stop offset=".3" stop-color="#fbe0cf"/>
+      <stop offset=".55" stop-color="#f9d3c1"/>
+      <stop offset=".78" stop-color="#f4c8b6"/>
+      <stop offset="1" stop-color="#e8b8a8"/>
+    </linearGradient>
+    <radialGradient id="sun17" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffd9a0" stop-opacity=".9"/>
+      <stop offset=".45" stop-color="#ffb98a" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#ffb98a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="river17" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9c9b8"/>
+      <stop offset=".35" stop-color="#b9cfce"/>
+      <stop offset=".7" stop-color="#9bbfc4"/>
+      <stop offset="1" stop-color="#7fa9b4"/>
+    </linearGradient>
+    <linearGradient id="hill17" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9aa9a4" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#89988f" stop-opacity=".75"/>
+    </linearGradient>
+    <radialGradient id="mist17" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff2e8" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#fff2e8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#dawn17)"/>
+  <circle cx="152" cy="238" r="130" fill="url(#sun17)"/>
+  <circle cx="152" cy="238" r="30" fill="#ffc887"/>
+  <circle cx="152" cy="238" r="30" fill="none" stroke="#f5ab6e" stroke-width="1.2" opacity=".55"/>
+
+  <!-- 远山（江南丘陵） -->
+  <path d="M0 320 Q56 292 112 314 Q168 286 224 312 Q286 288 344 310 Q378 300 400 306 L400 360 L0 360 Z" fill="url(#hill17)"/>
+  <ellipse cx="180" cy="352" rx="240" ry="20" fill="url(#mist17)"/>
+
+  <!-- 江面 -->
+  <path d="M0 356 L400 350 L400 600 L0 600 Z" fill="url(#river17)"/>
+
+  <!-- 日出江花红胜火：临水花簇 -->
+  <g>
+    <!-- 水面暖色反光（低饱和，不当"圆球"） -->
+    <ellipse cx="150" cy="404" rx="104" ry="13" fill="#f6a888" opacity=".28"/>
+    <ellipse cx="150" cy="416" rx="74" ry="8" fill="#f9c2a4" opacity=".22"/>
+
+    <!-- 花簇 1（较大，靠左） -->
+    <g transform="translate(104 386)">
+      <path d="M0 26 Q-2 12 0 4" stroke="#6f8f63" stroke-width="2" fill="none"/>
+      <g fill="#e2643f">
+        <ellipse cx="0" cy="-2" rx="7.4" ry="4.4" transform="rotate(-20 0 -2)"/>
+        <ellipse cx="0" cy="-2" rx="7.4" ry="4.4" transform="rotate(40 0 -2)"/>
+        <ellipse cx="0" cy="-2" rx="7.4" ry="4.4" transform="rotate(100 0 -2)"/>
+        <ellipse cx="0" cy="-2" rx="7.4" ry="4.4" transform="rotate(160 0 -2)"/>
+      </g>
+      <circle cx="0" cy="-2" r="2.6" fill="#f8d68e"/>
+    </g>
+    <!-- 花簇 2 -->
+    <g transform="translate(138 392) scale(.9)">
+      <path d="M0 24 Q-2 12 0 4" stroke="#6f8f63" stroke-width="1.8" fill="none"/>
+      <g fill="#d95536">
+        <ellipse cx="0" cy="-2" rx="6.6" ry="4" transform="rotate(-14 0 -2)"/>
+        <ellipse cx="0" cy="-2" rx="6.6" ry="4" transform="rotate(46 0 -2)"/>
+        <ellipse cx="0" cy="-2" rx="6.6" ry="4" transform="rotate(106 0 -2)"/>
+        <ellipse cx="0" cy="-2" rx="6.6" ry="4" transform="rotate(166 0 -2)"/>
+      </g>
+      <circle cx="0" cy="-2" r="2.3" fill="#f6d089"/>
+    </g>
+    <!-- 花簇 3 -->
+    <g transform="translate(170 388) scale(.82)">
+      <path d="M0 22 Q-2 10 0 3" stroke="#6f8f63" stroke-width="1.7" fill="none"/>
+      <g fill="#e76d45">
+        <ellipse cx="0" cy="-2" rx="6" ry="3.7" transform="rotate(-18 0 -2)"/>
+        <ellipse cx="0" cy="-2" rx="6" ry="3.7" transform="rotate(42 0 -2)"/>
+        <ellipse cx="0" cy="-2" rx="6" ry="3.7" transform="rotate(102 0 -2)"/>
+        <ellipse cx="0" cy="-2" rx="6" ry="3.7" transform="rotate(162 0 -2)"/>
+      </g>
+      <circle cx="0" cy="-2" r="2.1" fill="#f8d68e"/>
+    </g>
+    <!-- 花簇 4（小） -->
+    <g transform="translate(200 396) scale(.7)">
+      <path d="M0 20 Q-1 10 0 3" stroke="#6f8f63" stroke-width="1.6" fill="none"/>
+      <g fill="#dd5c3c">
+        <ellipse cx="0" cy="-2" rx="6" ry="3.6" transform="rotate(-12 0 -2)"/>
+        <ellipse cx="0" cy="-2" rx="6" ry="3.6" transform="rotate(48 0 -2)"/>
+        <ellipse cx="0" cy="-2" rx="6" ry="3.6" transform="rotate(108 0 -2)"/>
+        <ellipse cx="0" cy="-2" rx="6" ry="3.6" transform="rotate(168 0 -2)"/>
+      </g>
+      <circle cx="0" cy="-2" r="2" fill="#f6d089"/>
+    </g>
+    <!-- 花簇 5 -->
+    <g transform="translate(76 398) scale(.74)">
+      <path d="M0 20 Q-1 10 0 3" stroke="#6f8f63" stroke-width="1.6" fill="none"/>
+      <g fill="#ea7450">
+        <ellipse cx="0" cy="-2" rx="5.8" ry="3.4" transform="rotate(-16 0 -2)"/>
+        <ellipse cx="0" cy="-2" rx="5.8" ry="3.4" transform="rotate(44 0 -2)"/>
+        <ellipse cx="0" cy="-2" rx="5.8" ry="3.4" transform="rotate(104 0 -2)"/>
+        <ellipse cx="0" cy="-2" rx="5.8" ry="3.4" transform="rotate(164 0 -2)"/>
+      </g>
+      <circle cx="0" cy="-2" r="1.9" fill="#f6d089"/>
+    </g>
+
+    <!-- 水面倒影：柔和竖向色晕，不做圆点 -->
+    <g opacity=".35">
+      <ellipse cx="104" cy="418" rx="10" ry="16" fill="#e8785a"/>
+      <ellipse cx="138" cy="424" rx="8" ry="14" fill="#e36a4a"/>
+      <ellipse cx="170" cy="420" rx="7" ry="12" fill="#ea7a56"/>
+    </g>
+    <!-- 花的浮叶 -->
+    <g fill="#7fa387" opacity=".7">
+      <ellipse cx="88" cy="408" rx="7" ry="3" transform="rotate(-12 88 408)"/>
+      <ellipse cx="150" cy="412" rx="6" ry="2.6" transform="rotate(8 150 412)"/>
+      <ellipse cx="186" cy="410" rx="5" ry="2.2" transform="rotate(-6 186 410)"/>
+    </g>
+  </g>
+
+  <!-- 春来江水绿如蓝 -->
+  <g stroke="#d6ecec" stroke-width="1.4" fill="none" opacity=".55" stroke-linecap="round">
+    <path d="M12 452 q20 -6 40 0 t40 0"/>
+    <path d="M268 470 q18 -5 36 0 t36 0"/>
+    <path d="M60 516 q22 -6 44 0 t44 0" opacity=".7"/>
+    <path d="M252 548 q18 -5 36 0 t36 0" opacity=".65"/>
+    <path d="M20 578 q24 -6 48 0 t48 0" opacity=".55"/>
+  </g>
+  <g opacity=".5" fill="#8fb9c4">
+    <ellipse cx="196" cy="496" rx="46" ry="10"/>
+    <ellipse cx="228" cy="524" rx="30" ry="7"/>
+  </g>
+
+  <!-- 江南民居（白墙黛瓦）：立于岸边石基上 -->
+  <path d="M248 442 Q288 430 344 442 Q376 448 400 442 L400 460 Q364 466 330 460 Q290 452 248 460 Z" fill="#9aa892" opacity=".6"/>
+  <g transform="translate(300 396)">
+    <path d="M-46 46 L-46 6 L-4 -12 L38 6 L38 46 Z" fill="#f5efe6" opacity=".92"/>
+    <!-- 屋顶 -->
+    <path d="M-52 8 L-4 -18 L44 8 L38 4 L-4 -12 L-46 4 Z" fill="#4e5459"/>
+    <path d="M-4 -18 L44 8 L40 12 L-4 -12 L-48 12 L-52 8 Z" fill="#3f454a"/>
+    <!-- 窗 -->
+    <rect x="-30" y="14" width="16" height="14" rx="1" fill="#7d858a" opacity=".7"/>
+    <rect x="2" y="14" width="16" height="14" rx="1" fill="#7d858a" opacity=".7"/>
+    <!-- 门 -->
+    <rect x="-10" y="24" width="18" height="22" rx="1" fill="#6e5a48" opacity=".8"/>
+    <!-- 石基与墙脚阴影 -->
+    <rect x="-46" y="40" width="84" height="7" fill="#8d9a86" opacity=".55"/>
+    <path d="M-46 46 Q0 52 38 46" stroke="#7b8874" stroke-width="1.6" fill="none" opacity=".5"/>
+    <!-- 墙头柳影 -->
+    <g stroke="#87a578" stroke-width="1.8" fill="none" opacity=".7" stroke-linecap="round">
+      <path d="M-36 -2 q-6 14 -2 26"/>
+      <path d="M30 -2 q6 14 2 26"/>
+    </g>
+  </g>
+
+  <!-- 近岸水草 -->
+  <g stroke="#7fa387" stroke-width="2" fill="none" opacity=".65" stroke-linecap="round">
+    <path d="M36 600 C32 570 40 546 34 522"/>
+    <path d="M48 600 C50 572 42 552 48 528"/>
+    <path d="M362 600 C360 574 366 552 360 530"/>
+  </g>
+
+  <!-- 归燕 -->
+  <g fill="#6b5f5a" opacity=".5">
+    <g transform="translate(266 200) rotate(-12)">
+      <path d="M-9 0 Q-3 -2.4 0 0 Q3 -2.4 9 0 Q3 1.6 0 .6 Q-3 1.6 -9 0 Z"/>
+      <ellipse cx="0" cy=".2" rx="2.2" ry="1.1"/>
+    </g>
+    <g transform="translate(292 176) rotate(-14) scale(.86)">
+      <path d="M-9 0 Q-3 -2.4 0 0 Q3 -2.4 9 0 Q3 1.6 0 .6 Q-3 1.6 -9 0 Z"/>
+      <ellipse cx="0" cy=".2" rx="2.2" ry="1.1"/>
+    </g>
+  </g>
+</svg>

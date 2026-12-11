@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky11" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b7d4ec"/>
+      <stop offset=".4" stop-color="#d5e7f4"/>
+      <stop offset=".72" stop-color="#eaf2f7"/>
+      <stop offset="1" stop-color="#f3f6f4"/>
+    </linearGradient>
+    <linearGradient id="snowMt11" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c2d4e3"/>
+      <stop offset=".5" stop-color="#dae6ef"/>
+      <stop offset="1" stop-color="#eef4f7"/>
+    </linearGradient>
+    <linearGradient id="river11" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe0e8"/>
+      <stop offset="1" stop-color="#b2cad8"/>
+    </linearGradient>
+    <linearGradient id="trunk11" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a7053"/>
+      <stop offset="1" stop-color="#6a5440"/>
+    </linearGradient>
+    <radialGradient id="haze11" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#sky11)"/>
+
+  <!-- 西岭千秋雪（远景雪山，位于窗框范围内） -->
+  <g>
+    <path d="M198 348 Q232 282 262 322 Q288 276 316 320 Q344 292 376 340 L376 372 L198 372 Z" fill="#8fa6ba"/>
+    <!-- 积雪 -->
+    <g fill="#ffffff" opacity=".97">
+      <path d="M262 322 Q288 276 316 320 Q300 312 288 318 Q274 310 262 322 Z"/>
+      <path d="M316 320 Q344 292 376 340 Q358 324 342 330 Q328 320 316 320 Z"/>
+      <path d="M244 340 Q256 326 268 336 Q254 338 244 346 Z" opacity=".8"/>
+      <path d="M338 344 Q352 334 366 344 Q352 346 338 350 Z" opacity=".75"/>
+    </g>
+    <!-- 山体暗部，拉开对比 -->
+    <g fill="#7b91a6" opacity=".65">
+      <path d="M214 372 Q236 320 260 330 Q236 344 226 372 Z"/>
+      <path d="M300 372 Q318 330 340 338 Q320 348 312 372 Z"/>
+    </g>
+    <g stroke="#ffffff" stroke-width="1.4" fill="none" opacity=".6" stroke-linecap="round">
+      <path d="M240 344 Q258 334 278 346"/>
+      <path d="M326 340 Q344 332 362 344"/>
+    </g>
+  </g>
+  <!-- 窗框：把西岭"框"进画面（贴在右下，框内正是雪山） -->
+  <g fill="none" stroke="#a98f6e" stroke-width="3.4" opacity=".55" stroke-linecap="square">
+    <rect x="196" y="286" width="182" height="90"/>
+    <path d="M287 286v90M196 331h182"/>
+  </g>
+
+  <!-- 青天一行白鹭 -->
+  <g fill="#ffffff" stroke="#c9dcea" stroke-width=".9" stroke-linejoin="round">
+    <g transform="translate(246 128) rotate(-20)">
+      <path d="M-15 1 Q-7 -5 0 -1.4 Q7 -5 15 1 Q7 2.6 0 1 Q-7 2.6 -15 1 Z"/>
+      <circle cx="13" cy="-1" r="1.6"/>
+      <path d="M14.6 -1.6 L20 -3" stroke-width="1.2"/>
+    </g>
+    <g transform="translate(276 100) rotate(-20) scale(.95)">
+      <path d="M-15 1 Q-7 -5 0 -1.4 Q7 -5 15 1 Q7 2.6 0 1 Q-7 2.6 -15 1 Z"/>
+      <circle cx="13" cy="-1" r="1.6"/>
+      <path d="M14.6 -1.6 L20 -3" stroke-width="1.2"/>
+    </g>
+    <g transform="translate(306 72) rotate(-20) scale(.9)">
+      <path d="M-15 1 Q-7 -5 0 -1.4 Q7 -5 15 1 Q7 2.6 0 1 Q-7 2.6 -15 1 Z"/>
+      <circle cx="13" cy="-1" r="1.6"/>
+      <path d="M14.6 -1.6 L20 -3" stroke-width="1.2"/>
+    </g>
+    <g transform="translate(336 44) rotate(-20) scale(.82)">
+      <path d="M-15 1 Q-7 -5 0 -1.4 Q7 -5 15 1 Q7 2.6 0 1 Q-7 2.6 -15 1 Z"/>
+    </g>
+    <g transform="translate(214 156) rotate(-20) scale(.88)">
+      <path d="M-15 1 Q-7 -5 0 -1.4 Q7 -5 15 1 Q7 2.6 0 1 Q-7 2.6 -15 1 Z"/>
+    </g>
+  </g>
+
+  <!-- 翠柳：主干在左，垂丝茂密 -->
+  <g transform="translate(34 168)">
+    <path d="M0 0 C14 40 20 92 14 150" stroke="url(#trunk11)" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M8 26 C30 18 46 22 58 36" stroke="url(#trunk11)" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <!-- 垂丝 -->
+    <g stroke="#7fae63" fill="none" stroke-linecap="round">
+      <g stroke-width="1.7" opacity=".95">
+        <path d="M50 36 C48 62 42 88 44 116"/>
+        <path d="M34 30 C28 58 24 84 28 112"/>
+        <path d="M18 22 C10 50 6 78 10 108"/>
+        <path d="M6 34 C-2 62 -6 88 -2 116"/>
+      </g>
+      <g stroke-width="1.4" opacity=".8">
+        <path d="M58 40 C62 66 60 92 54 118"/>
+        <path d="M26 44 C20 70 18 96 22 122"/>
+        <path d="M12 56 C6 82 4 106 8 130"/>
+      </g>
+    </g>
+    <!-- 柳叶：成串 -->
+    <g fill="#8cbb6c">
+      <g opacity=".95">
+        <ellipse cx="46" cy="70" rx="2.6" ry="5" transform="rotate(-10 46 70)"/>
+        <ellipse cx="43" cy="88" rx="2.6" ry="5" transform="rotate(8 43 88)"/>
+        <ellipse cx="45" cy="106" rx="2.4" ry="4.6" transform="rotate(-6 45 106)"/>
+        <ellipse cx="30" cy="62" rx="2.6" ry="5" transform="rotate(-14 30 62)"/>
+        <ellipse cx="27" cy="82" rx="2.4" ry="4.6" transform="rotate(6 27 82)"/>
+        <ellipse cx="28" cy="100" rx="2.4" ry="4.6" transform="rotate(-4 28 100)"/>
+        <ellipse cx="12" cy="54" rx="2.6" ry="5" transform="rotate(-12 12 54)"/>
+        <ellipse cx="9" cy="76" rx="2.4" ry="4.6" transform="rotate(8 9 76)"/>
+        <ellipse cx="10" cy="96" rx="2.4" ry="4.6" transform="rotate(-6 10 96)"/>
+        <ellipse cx="1" cy="66" rx="2.4" ry="4.6" transform="rotate(-10 1 66)"/>
+        <ellipse cx="3" cy="88" rx="2.2" ry="4.2" transform="rotate(6 3 88)"/>
+        <ellipse cx="56" cy="72" rx="2.4" ry="4.6" transform="rotate(10 56 72)"/>
+        <ellipse cx="55" cy="94" rx="2.2" ry="4.2" transform="rotate(-8 55 94)"/>
+        <ellipse cx="20" cy="118" rx="2.2" ry="4.2" transform="rotate(-6 20 118)"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- 两个黄鹂（更明确的鸟形） -->
+  <g transform="translate(96 214)">
+    <!-- 身体 -->
+    <ellipse cx="0" cy="0" rx="16" ry="11.6" transform="rotate(-12)"/>
+    <ellipse cx="0" cy="0" rx="16" ry="11.6" fill="#e9b93c" transform="rotate(-12)"/>
+    <!-- 胸腹亮面 -->
+    <ellipse cx="-2" cy="3" rx="10.4" ry="7.6" fill="#f6d873" opacity=".85"/>
+    <!-- 头 -->
+    <circle cx="13" cy="-9" r="8" fill="#f0c445"/>
+    <!-- 眼纹 -->
+    <path d="M8 -12 Q13 -14 18 -11" stroke="#3f3324" stroke-width="1.6" fill="none"/>
+    <!-- 喙 -->
+    <path d="M20 -10 L28 -8 L20 -5.4 Z" fill="#d08a2e"/>
+    <!-- 眼 -->
+    <circle cx="15.4" cy="-10.6" r="1.7" fill="#2c241b"/>
+    <circle cx="16" cy="-11.2" r=".55" fill="#fff"/>
+    <!-- 翅 -->
+    <path d="M-6 -7 Q6 -13 14 -6 Q6 -1 -5 -3 Z" fill="#d9a531" opacity=".95"/>
+    <g stroke="#c08f26" stroke-width="1" fill="none" opacity=".65">
+      <path d="M-3 -6 Q5 -10 11 -6"/>
+    </g>
+    <!-- 尾 -->
+    <path d="M-14 2 L-30 8 L-26 -2 Z" fill="#dcab35"/>
+    <!-- 爪 -->
+    <g stroke="#a97e22" stroke-width="1.8" stroke-linecap="round" fill="none">
+      <path d="M-2 10 L-3 16"/><path d="M5 10 L6 16"/>
+    </g>
+    <!-- 栖枝 -->
+    <path d="M-22 17 L18 17" stroke="#7d6a4f" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(122 260) scale(.88)">
+    <ellipse cx="0" cy="0" rx="16" ry="11.6" fill="#e5b53c"/>
+    <ellipse cx="-2" cy="3" rx="10" ry="7.2" fill="#f3d370" opacity=".8"/>
+    <circle cx="12" cy="-9" r="7.6" fill="#eec24a"/>
+    <circle cx="14.4" cy="-10.6" r="1.7" fill="#2c241b"/>
+    <circle cx="15" cy="-11.2" r=".55" fill="#fff"/>
+    <path d="M19 -10 L27 -8 L19 -5.4 Z" fill="#d08a2e"/>
+    <path d="M-6 -7 Q6 -13 14 -6 Q6 -1 -5 -3 Z" fill="#d9a531" opacity=".9"/>
+    <path d="M-14 2 L-29 8 L-25 -2 Z" fill="#dcab35"/>
+    <g stroke="#a97e22" stroke-width="1.7" stroke-linecap="round" fill="none">
+      <path d="M-2 10 L-3 16"/><path d="M5 10 L6 16"/>
+    </g>
+    <path d="M-20 17 L17 17" stroke="#7d6a4f" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- 门泊东吴万里船 -->
+  <path d="M0 380 L400 374 L400 600 L0 600 Z" fill="url(#river11)"/>
+  <ellipse cx="180" cy="380" rx="220" ry="16" fill="url(#haze11)" opacity=".7"/>
+  <g transform="translate(288 486)">
+    <ellipse cx="0" cy="22" rx="56" ry="7" fill="#a2bccb" opacity=".4"/>
+    <path d="M-50 2 Q-40 16 -16 21 Q8 25 32 18 Q46 12 50 0 Q26 9 0 9 Q-26 9 -50 2 Z" fill="#6b5442"/>
+    <path d="M-50 2 Q-24 -6 0 -5 Q28 -4 50 0 Q24 -1 0 -1 Q-24 -1 -50 2 Z" fill="#8d7659"/>
+    <path d="M-16 -4 Q0 -24 16 -4 Z" fill="#a08968"/>
+    <path d="M-16 -4 Q0 -20 15 -4" stroke="#7d674e" stroke-width="1.3" fill="none"/>
+    <path d="M-2 -24 L-2 -44" stroke="#7d674e" stroke-width="1.8"/>
+    <path d="M-2 -44 Q8 -32 6 -22" fill="#f4ecdc" opacity=".9"/>
+    <path d="M18 -4 Q22 -6 25 -4 L25 6 Q22 8 18 6 Z" fill="#4e4136" opacity=".8"/>
+  </g>
+  <g stroke="#e8f1f6" stroke-width="1.3" fill="none" opacity=".6" stroke-linecap="round">
+    <path d="M24 414 q18 -5 36 0 t36 0"/>
+    <path d="M262 432 q16 -4 32 0 t32 0"/>
+    <path d="M88 508 q20 -6 40 0 t40 0" opacity=".75"/>
+    <path d="M226 552 q18 -5 36 0 t36 0" opacity=".65"/>
+  </g>
+</svg>

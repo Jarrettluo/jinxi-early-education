@@ -194,26 +194,15 @@
     .poem-card.bg-20 { background: var(--bg-20) url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iI2UzZjJmZCIvPgogIDwhLS0g6aaZ54KJ5bOwIC0tPgogIDxwYXRoIGQ9Ik04MCA1MDAgTDEzMCAzMDAgTDE4MCAyMDAgTDIyMCAxNTAgTDI2MCAyMDAgTDMxMCAzMDAgTDM2MCA1MDAgWiIgZmlsbD0iIzkwYTRhZSIgb3BhY2l0eT0iMC4zNSIvPgogIDxwYXRoIGQ9Ik0xNTAgMjIwIEwyMjAgMTAwIEwyOTAgMjIwIiBmaWxsPSIjYjBiZWM1IiBvcGFjaXR5PSIwLjI1Ii8+CiAgPCEtLSDngJHluIMgLS0+CiAgPHBhdGggZD0iTTE4MCAxNTAgUTE5MCAyMjAgMTg1IDMyMCBRMTgwIDQwMCAxOTAgNTAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM0MmE1ZjUiIHN0cm9rZS13aWR0aD0iMTgiIG9wYWNpdHk9IjAuNTUiLz4KICA8cGF0aCBkPSJNMjAwIDE1MCBRMjEwIDIzMCAyMDUgMzMwIFEyMDAgNDIwIDIxMCA1MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY0YjVmNiIgc3Ryb2tlLXdpZHRoPSIxNSIgb3BhY2l0eT0iMC41Ii8+CiAgPHBhdGggZD0iTTIyMCAxNTAgUTIzMCAyNDAgMjI1IDM0MCBRMjIwIDQ0MCAyMzAgNTAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM0MmE1ZjUiIHN0cm9rZS13aWR0aD0iMTIiIG9wYWNpdHk9IjAuNDUiLz4KICA8IS0tIOawtOiKsemjnua6hSAtLT4KICA8Y2lyY2xlIGN4PSIxNzAiIGN5PSIzODAiIHI9IjUiIGZpbGw9IiM5MGNhZjkiIG9wYWNpdHk9IjAuNSIvPgogIDxjaXJjbGUgY3g9IjE5NSIgY3k9IjM1MCIgcj0iNCIgZmlsbD0iIzkwY2FmOSIgb3BhY2l0eT0iMC40NSIvPgogIDxjaXJjbGUgY3g9IjIxMCIgY3k9IjQwMCIgcj0iMy41IiBmaWxsPSIjOTBjYWY5IiBvcGFjaXR5PSIwLjQiLz4KICA8Y2lyY2xlIGN4PSIyMzAiIGN5PSIzNzAiIHI9IjQiIGZpbGw9IiM5MGNhZjkiIG9wYWNpdHk9IjAuMzUiLz4KPC9zdmc+Cg==") center/cover no-repeat; }
     
 
-    /* ===== 前10首定制插画（2026-12-11）===== */
-    .poem-card.bg-1 { background: var(--bg-1) url("illus/01-deng-guan-que-lou.svg") center/cover no-repeat; }
-    .poem-card.bg-2 { background: var(--bg-2) url("illus/02-yong-e.svg") center/cover no-repeat; }
-    .poem-card.bg-3 { background: var(--bg-3) url("illus/03-jing-ye-si.svg") center/cover no-repeat; }
-    .poem-card.bg-4 { background: var(--bg-4) url("illus/04-chun-xiao.svg") center/cover no-repeat; }
-    .poem-card.bg-5 { background: var(--bg-5) url("illus/05-xiang-si.svg") center/cover no-repeat; }
-    .poem-card.bg-6 { background: var(--bg-6) url("illus/06-min-nong.svg") center/cover no-repeat; }
-    .poem-card.bg-7 { background: var(--bg-7) url("illus/07-jiang-xue.svg") center/cover no-repeat; }
-    .poem-card.bg-8 { background: var(--bg-8) url("illus/08-lu-zhai.svg") center/cover no-repeat; }
-    .poem-card.bg-9 { background: var(--bg-9) url("illus/09-you-zi-yin.svg") center/cover no-repeat; }
-    .poem-card.bg-10 { background: var(--bg-10) url("illus/10-zao-fa-bai-di-cheng.svg") center/cover no-repeat; }
+    /* 深色插画卡片：文字转浅色保证可读 */
+    .poem-card.dark-card .poem-title,
+    .poem-card.dark-card .poem-content {
+      color: #f7f0e3; text-shadow: 0 1px 12px rgba(0,0,0,.5);
+    }
+    .poem-card.dark-card .poem-author {
+      color: rgba(247,240,227,.85); text-shadow: 0 1px 8px rgba(0,0,0,.4);
+    }
 
-    /* 深色底卡片：文字转浅色（静夜思/游子吟） */
-    .poem-card.bg-3 .poem-title, .poem-card.bg-3 .poem-content,
-    .poem-card.bg-9 .poem-title, .poem-card.bg-9 .poem-content {
-      color: #f7f0e3; text-shadow: 0 1px 12px rgba(0,0,0,.45);
-    }
-    .poem-card.bg-3 .poem-author, .poem-card.bg-9 .poem-author {
-      color: rgba(247,240,227,.80); text-shadow: 0 1px 8px rgba(0,0,0,.35);
-    }
     .poem-title { font-size: 36px; font-weight: 700; letter-spacing: 4px; line-height: 1.3; text-align: center; }
     .poem-author { font-size: 14px; color: var(--text-secondary); font-style: italic; }
     .poem-content { font-size: 21px; line-height: 2.2; white-space: pre-wrap; text-align: center; letter-spacing: 2px; max-width: 90%; }
@@ -452,13 +441,42 @@
       }, 650);
     }
     
+    // ===== 插画映射（按诗词 id，逐批补齐）=====
+    const ILLUS = {
+      1: 'illus/01-deng-guan-que-lou.svg',
+      2: 'illus/02-yong-e.svg',
+      3: 'illus/03-jing-ye-si.svg',
+      4: 'illus/04-chun-xiao.svg',
+      5: 'illus/05-xiang-si.svg',
+      6: 'illus/06-min-nong.svg',
+      7: 'illus/07-jiang-xue.svg',
+      8: 'illus/08-lu-zhai.svg',
+      9: 'illus/09-you-zi-yin.svg',
+      10: 'illus/10-zao-fa-bai-di-cheng.svg',
+      11: 'illus/11-jue-ju-huang-li.svg',
+      12: 'illus/12-fu-de-gu-yuan-cao.svg',
+      13: 'illus/13-su-jian-de-jiang.svg',
+      14: 'illus/14-du-zuo-jing-ting-shan.svg',
+      15: 'illus/15-wen-liu-shi-jiu.svg',
+      16: 'illus/16-qiu-pu-ge.svg',
+      17: 'illus/17-yi-jiang-nan.svg',
+      18: 'illus/18-song-yuan-er-shi-an-xi.svg',
+      19: 'illus/19-feng-qiao-ye-bo.svg',
+      20: 'illus/20-wang-lu-shan-pu-bu.svg'
+    };
+    // 深色插画：文字用浅色
+    const DARK_ILLUS = new Set([3, 9, 15, 19]);
+
     function createCards() {
       cardsContainer.innerHTML = '';
       poems.forEach((poem, idx) => {
         const bgClass = 'bg-' + ((idx % 20) + 1);
         const card = document.createElement('div');
-        card.className = 'poem-card ' + bgClass;
+        card.className = 'poem-card ' + bgClass + (DARK_ILLUS.has(poem.id) ? ' dark-card' : '');
         card.id = 'card-' + idx;
+        if (ILLUS[poem.id]) {
+          card.style.background = 'var(--bg-' + ((idx % 20) + 1) + ') url("' + ILLUS[poem.id] + '") center/cover no-repeat';
+        }
         
         // 格式化显示内容
         let formattedContent = poem.content;

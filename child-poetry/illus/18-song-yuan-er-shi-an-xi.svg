@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky18" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfd9d6"/>
+      <stop offset=".35" stop-color="#dfe4dc"/>
+      <stop offset=".68" stop-color="#e9e6d8"/>
+      <stop offset="1" stop-color="#ddd7c4"/>
+    </linearGradient>
+    <linearGradient id="road18" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cdc3a8"/>
+      <stop offset="1" stop-color="#b3a888"/>
+    </linearGradient>
+    <linearGradient id="willow18" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a8c48d"/>
+      <stop offset="1" stop-color="#7fa066"/>
+    </linearGradient>
+    <radialGradient id="drizzle18" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wall18" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#efe8da"/>
+      <stop offset="1" stop-color="#ddd4c2"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#sky18)"/>
+  <ellipse cx="220" cy="280" rx="240" ry="120" fill="url(#drizzle18)" opacity=".6"/>
+
+  <!-- 客舍（瓦房） -->
+  <g transform="translate(268 250)">
+    <rect x="-84" y="26" width="168" height="70" fill="url(#wall18)"/>
+    <path d="M-96 30 L-4 -12 L88 30 L82 24 L-4 -18 L-90 24 Z" fill="#53585c"/>
+    <path d="M-4 -18 L88 30 L84 34 L-4 -14 L-92 34 L-96 30 Z" fill="#42474b"/>
+    <rect x="-64" y="48" width="30" height="22" rx="1" fill="#8d8477" opacity=".55"/>
+    <rect x="8" y="48" width="30" height="22" rx="1" fill="#8d8477" opacity=".55"/>
+    <rect x="-16" y="60" width="32" height="36" rx="1" fill="#6f5c48" opacity=".78"/>
+    <!-- 客栈门帘 -->
+    <path d="M56 32 L56 58 L70 55 L70 29 Z" fill="#e8dfcd" opacity=".85"/>
+    <path d="M56 32 L70 29" stroke="#c3b7a0" stroke-width="1.2"/>
+    <path d="M60 38 L60 54M65 37 L65 53" stroke="#c9bda6" stroke-width="1" opacity=".8"/>
+  </g>
+
+  <!-- 柳树：客舍青青柳色新 -->
+  <g transform="translate(56 268)">
+    <path d="M0 92 C3 56 9 22 24 2" stroke="#8a7659" stroke-width="6.4" fill="none" stroke-linecap="round"/>
+    <path d="M12 60 C8 48 6 38 8 26" stroke="#7d6a4f" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".7"/>
+    <g stroke="url(#willow18)" fill="none" stroke-linecap="round">
+      <path d="M20 0 C34 24 40 56 36 88" stroke-width="2.6"/>
+      <path d="M16 8 C-2 30 -8 60 -4 90" stroke-width="2"/>
+      <g stroke-width="1.5" opacity=".9">
+        <path d="M26 18 C14 42 10 68 14 94"/>
+        <path d="M34 34 C46 56 50 80 46 102"/>
+        <path d="M8 16 C-6 36 -10 60 -8 84"/>
+        <path d="M30 54 C20 76 18 96 22 116"/>
+      </g>
+    </g>
+    <g fill="#9abd80">
+      <g opacity=".95">
+        <ellipse cx="14" cy="72" rx="1.9" ry="5" transform="rotate(-8 14 72)"/>
+        <ellipse cx="13" cy="86" rx="1.9" ry="5" transform="rotate(-12 13 86)"/>
+        <ellipse cx="15" cy="100" rx="1.8" ry="4.6" transform="rotate(-6 15 100)"/>
+        <ellipse cx="46" cy="80" rx="1.9" ry="5" transform="rotate(10 46 80)"/>
+        <ellipse cx="47" cy="94" rx="1.9" ry="5" transform="rotate(14 47 94)"/>
+        <ellipse cx="45" cy="108" rx="1.8" ry="4.6" transform="rotate(8 45 108)"/>
+        <ellipse cx="-8" cy="64" rx="1.8" ry="4.8" transform="rotate(-14 -8 64)"/>
+        <ellipse cx="-7" cy="78" rx="1.8" ry="4.6" transform="rotate(-10 -7 78)"/>
+        <ellipse cx="-6" cy="90" rx="1.7" ry="4.4" transform="rotate(-6 -6 90)"/>
+        <ellipse cx="22" cy="94" rx="1.8" ry="4.8" transform="rotate(-4 22 94)"/>
+        <ellipse cx="23" cy="108" rx="1.7" ry="4.4" transform="rotate(-2 23 108)"/>
+        <ellipse cx="36" cy="60" rx="1.8" ry="4.6" transform="rotate(8 36 60)"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- 路（西出阳关） -->
+  <path d="M334 600 Q296 500 254 420 Q230 370 218 330 L246 330 Q254 372 278 422 Q318 502 358 600 Z" fill="url(#road18)" opacity=".55"/>
+  <path d="M330 600 Q292 500 250 420 Q228 372 216 330" stroke="#bdb294" stroke-width="2" fill="none" opacity=".45" stroke-linecap="round"/>
+  <path d="M356 600 Q316 502 278 422 Q254 372 246 330" stroke="#bdb294" stroke-width="2" fill="none" opacity=".45" stroke-linecap="round"/>
+  <g stroke="#9fae86" stroke-width="1.6" fill="none" opacity=".55" stroke-linecap="round">
+    <path d="M320 520 q-3 -10 2 -14"/>
+    <path d="M344 546 q-3 -10 2 -14"/>
+    <path d="M300 486 q-3 -10 2 -14"/>
+  </g>
+  <g stroke="#a89c7d" stroke-width="1.4" fill="none" opacity=".45" stroke-linecap="round">
+    <path d="M300 480 q14 -4 28 0"/>
+    <path d="M282 522 q16 -4 32 0"/>
+    <path d="M296 566 q18 -4 36 0"/>
+  </g>
+
+  <!-- 劝君更尽一杯酒 -->
+  <g transform="translate(176 400)">
+    <!-- 案几 -->
+    <rect x="-46" y="34" width="92" height="6" rx="2" fill="#6f5a42"/>
+    <rect x="-46" y="40" width="92" height="3" fill="#5d4a36"/>
+    <g stroke="#5d4a36" stroke-width="3.6" stroke-linecap="round">
+      <path d="M-34 43v25M32 43v25"/>
+    </g>
+    <ellipse cx="-34" cy="70" rx="6" ry="2" fill="#5d4a36" opacity=".5"/>
+    <ellipse cx="32" cy="70" rx="6" ry="2" fill="#5d4a36" opacity=".5"/>
+    <!-- 酒壶 -->
+    <g transform="translate(-14 18)">
+      <path d="M-10 16 Q-13 2 -7 -4 Q0 -8 7 -4 Q13 2 10 16 Z" fill="#8e9a58"/>
+      <path d="M-7 -4 Q0 -10 7 -4" stroke="#6f7a44" stroke-width="1.4" fill="none"/>
+      <path d="M10 2 Q17 -2 18 -8" stroke="#8e9a58" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="-7" rx="5.6" ry="2.2" fill="#7d8849"/>
+    </g>
+    <!-- 两只酒杯 -->
+    <g transform="translate(12 24)">
+      <path d="M-9 0 Q-8 8 0 8 Q8 8 9 0 Z" fill="#e6e1cf"/>
+      <ellipse cx="0" cy="0" rx="9" ry="2.8" fill="#f2eee0"/>
+      <path d="M-9 0 Q-8 3 0 3 Q8 3 9 0 Z" fill="#b8a86c" opacity=".7"/>
+    </g>
+    <g transform="translate(32 26) scale(.9)">
+      <path d="M-9 0 Q-8 8 0 8 Q8 8 9 0 Z" fill="#e6e1cf"/>
+      <ellipse cx="0" cy="0" rx="9" ry="2.8" fill="#f2eee0"/>
+    </g>
+    <!-- 执壶的手（敬酒） -->
+    <path d="M56 6 Q44 12 30 20" stroke="#c9a184" stroke-width="5.4" fill="none" stroke-linecap="round"/>
+    <path d="M-58 10 Q-48 6 -38 8" stroke="#c9a184" stroke-width="4.6" fill="none" stroke-linecap="round" opacity=".9"/>
+  </g>
+
+  <!-- 细雨柳色中朦胧远景 -->
+  <g stroke="#dfe6dc" stroke-width="1.2" fill="none" opacity=".55" stroke-linecap="round">
+    <path d="M20 340 q14 -4 28 0"/>
+    <path d="M330 340 q14 -4 28 0"/>
+    <path d="M120 320 q12 -3 24 0"/>
+  </g>
+  <ellipse cx="200" cy="470" rx="220" ry="26" fill="#eef0e6" opacity=".35"/>
+
+  <!-- 地面草色 -->
+  <path d="M0 500 Q100 488 200 500 Q300 512 400 500 L400 600 L0 600 Z" fill="#adb894" opacity=".55"/>
+  <g stroke="#8c9d76" stroke-width="1.6" fill="none" opacity=".6" stroke-linecap="round">
+    <path d="M52 540 q-2 -12 4 -18"/>
+    <path d="M60 540 q4 -12 -2 -18"/>
+    <path d="M324 570 q-2 -12 4 -18"/>
+    <path d="M332 570 q4 -12 -2 -18"/>
+  </g>
+</svg>

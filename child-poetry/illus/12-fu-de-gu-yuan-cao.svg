@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky12" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6ead2"/>
+      <stop offset=".35" stop-color="#f3dfc0"/>
+      <stop offset=".62" stop-color="#e9cfa8"/>
+      <stop offset="1" stop-color="#d9bd93"/>
+    </linearGradient>
+    <linearGradient id="hill12" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c4ae86" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#b09a74" stop-opacity=".7"/>
+    </linearGradient>
+    <linearGradient id="grass12" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfae7d"/>
+      <stop offset=".45" stop-color="#a89a6a"/>
+      <stop offset="1" stop-color="#8e8257"/>
+    </linearGradient>
+    <radialGradient id="fire12" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffb95c" stop-opacity=".9"/>
+      <stop offset=".4" stop-color="#f08b3a" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#e8722c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="haze12" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff6e2" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#fff6e2" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#sky12)"/>
+  <ellipse cx="120" cy="180" rx="120" ry="86" fill="#ffe9c2" opacity=".35"/>
+
+  <!-- 远山 -->
+  <path d="M0 330 Q56 306 112 326 Q168 300 224 324 Q286 298 342 322 Q374 312 400 318 L400 352 L0 352 Z" fill="url(#hill12)"/>
+  <ellipse cx="200" cy="340" rx="220" ry="16" fill="url(#haze12)"/>
+
+  <!-- 原上草原 -->
+  <path d="M0 344 L400 340 L400 600 L0 600 Z" fill="url(#grass12)"/>
+  <g stroke="#8d7f52" stroke-width="2" fill="none" opacity=".4">
+    <path d="M0 420 Q120 410 240 420 Q330 428 400 420"/>
+    <path d="M0 486 Q140 474 280 486 Q348 492 400 486"/>
+  </g>
+
+  <!-- 野火：成簇火苗（底宽顶尖，内焰更亮） -->
+  <ellipse cx="150" cy="404" rx="140" ry="26" fill="url(#fire12)" opacity=".6"/>
+  <g opacity=".85">
+    <!-- 火簇 1 -->
+    <g transform="translate(94 400)">
+      <path d="M-14 0 C-16 -8 -8 -12 -9 -22 C-4 -16 0 -20 1 -30 C5 -20 12 -18 12 -8 C12 -3 8 0 0 0 Z" fill="#ef7b32"/>
+      <path d="M-6 -2 C-7 -8 -2 -11 -2 -18 C2 -12 6 -12 6 -6 C6 -3 3 -1 0 -1 Z" fill="#ffd07a"/>
+    </g>
+    <!-- 火簇 2 -->
+    <g transform="translate(126 402)">
+      <path d="M-16 0 C-18 -9 -9 -14 -10 -26 C-4 -18 1 -24 2 -34 C7 -22 15 -18 15 -7 C15 -3 10 0 0 0 Z" fill="#f08536"/>
+      <path d="M-7 -2 C-8 -9 -2 -13 -2 -22 C3 -14 8 -13 8 -6 C8 -3 4 -1 0 -1 Z" fill="#ffd887"/>
+    </g>
+    <!-- 火簇 3 -->
+    <g transform="translate(160 401)">
+      <path d="M-13 0 C-15 -8 -7 -12 -8 -21 C-3 -15 1 -19 2 -27 C6 -17 12 -14 12 -6 C12 -2 8 0 0 0 Z" fill="#ea7130"/>
+      <path d="M-5 -2 C-6 -7 -1 -10 -1 -16 C3 -11 6 -10 6 -5 C6 -2 3 -1 0 -1 Z" fill="#ffca70"/>
+    </g>
+    <!-- 火簇 4 -->
+    <g transform="translate(190 403) scale(.8)">
+      <path d="M-14 0 C-16 -8 -8 -12 -9 -22 C-4 -16 0 -20 1 -30 C5 -20 12 -18 12 -8 C12 -3 8 0 0 0 Z" fill="#ee8038"/>
+      <path d="M-6 -2 C-7 -8 -2 -11 -2 -18 C2 -12 6 -12 6 -6 C6 -3 3 -1 0 -1 Z" fill="#ffd07a"/>
+    </g>
+    <g transform="translate(64 402) scale(.75)">
+      <path d="M-14 0 C-16 -8 -8 -12 -9 -22 C-4 -16 0 -20 1 -30 C5 -20 12 -18 12 -8 C12 -3 8 0 0 0 Z" fill="#f08a3c"/>
+    </g>
+  </g>
+  <!-- 青烟两道 -->
+  <g stroke="#8c8474" stroke-width="3" fill="none" opacity=".22" stroke-linecap="round">
+    <path d="M106 372 q-9 -22 4 -38 q11 -16 3 -32"/>
+    <path d="M146 362 q-8 -20 4 -34 q9 -13 2 -26"/>
+  </g>
+
+  <!-- 枯草（一岁一枯荣） -->
+  <g stroke="#b3a477" stroke-width="2" fill="none" stroke-linecap="round" opacity=".65">
+    <path d="M250 430 q-4 -22 2 -34"/>
+    <path d="M264 432 q4 -20 -2 -32"/>
+    <path d="M310 456 q-4 -24 3 -36"/>
+    <path d="M326 458 q4 -22 -3 -34"/>
+    <path d="M348 500 q-4 -26 3 -38"/>
+  </g>
+
+  <!-- 成片草原：层次色带 -->
+  <path d="M0 470 Q100 462 200 470 Q300 478 400 470 L400 512 Q300 520 200 512 Q100 504 0 512 Z" fill="#a9b477" opacity=".55"/>
+  <path d="M0 524 Q110 516 220 524 Q320 532 400 524 L400 566 Q300 574 200 566 Q100 558 0 566 Z" fill="#96a366" opacity=".6"/>
+  <path d="M0 578 Q120 570 240 578 Q330 584 400 578 L400 600 L0 600 Z" fill="#87935c" opacity=".65"/>
+  <!-- 大片草丛（横向成垄） -->
+  <g stroke="#8fa25e" stroke-width="2.2" fill="none" opacity=".8" stroke-linecap="round">
+    <g>
+      <path d="M12 492 q-3 -16 3 -24"/><path d="M22 494 q3 -14 -2 -22"/>
+      <path d="M46 490 q-3 -16 3 -24"/><path d="M56 492 q3 -14 -2 -22"/>
+      <path d="M84 494 q-3 -16 3 -24"/><path d="M94 496 q3 -14 -2 -22"/>
+      <path d="M122 492 q-3 -16 3 -24"/><path d="M132 494 q3 -14 -2 -22"/>
+      <path d="M162 496 q-3 -16 3 -24"/><path d="M172 498 q3 -14 -2 -22"/>
+      <path d="M204 494 q-3 -16 3 -24"/><path d="M214 496 q3 -14 -2 -22"/>
+      <path d="M246 498 q-3 -16 3 -24"/><path d="M256 500 q3 -14 -2 -22"/>
+      <path d="M288 496 q-3 -16 3 -24"/><path d="M298 498 q3 -14 -2 -22"/>
+      <path d="M330 500 q-3 -16 3 -24"/><path d="M340 502 q3 -14 -2 -22"/>
+      <path d="M372 498 q-3 -16 3 -24"/><path d="M382 500 q3 -14 -2 -22"/>
+    </g>
+    <g opacity=".85">
+      <path d="M30 546 q-3 -18 3 -26"/><path d="M42 548 q3 -16 -2 -24"/>
+      <path d="M72 542 q-3 -18 3 -26"/><path d="M84 544 q3 -16 -2 -24"/>
+      <path d="M116 550 q-3 -18 3 -26"/><path d="M128 552 q3 -16 -2 -24"/>
+      <path d="M160 544 q-3 -18 3 -26"/><path d="M172 546 q3 -16 -2 -24"/>
+      <path d="M206 552 q-3 -18 3 -26"/><path d="M218 554 q3 -16 -2 -24"/>
+      <path d="M250 546 q-3 -18 3 -26"/><path d="M262 548 q3 -16 -2 -24"/>
+      <path d="M296 554 q-3 -18 3 -26"/><path d="M308 556 q3 -16 -2 -24"/>
+      <path d="M342 548 q-3 -18 3 -26"/><path d="M354 550 q3 -16 -2 -24"/>
+    </g>
+  </g>
+  <!-- 春风吹又生：成片新草 -->
+  <g stroke="#7f9f52" stroke-linecap="round" fill="none">
+    <g stroke-width="2.3" opacity=".9">
+      <path d="M20 552 q-3 -20 4 -30"/><path d="M30 554 q4 -18 -2 -28"/>
+      <path d="M46 548 q-3 -22 4 -32"/><path d="M57 550 q4 -20 -2 -30"/>
+      <path d="M74 562 q-3 -20 4 -30"/><path d="M85 564 q4 -18 -2 -28"/>
+      <path d="M102 570 q-3 -22 4 -32"/><path d="M113 572 q4 -20 -2 -30"/>
+      <path d="M132 582 q-3 -20 4 -30"/><path d="M143 584 q4 -18 -2 -28"/>
+    </g>
+    <g stroke-width="2.2" opacity=".85">
+      <path d="M236 552 q-3 -22 4 -32"/><path d="M248 554 q4 -20 -2 -30"/>
+      <path d="M266 566 q-3 -20 4 -30"/><path d="M277 568 q4 -18 -2 -28"/>
+      <path d="M296 578 q-3 -22 4 -32"/><path d="M307 580 q4 -20 -2 -30"/>
+      <path d="M326 588 q-3 -20 4 -30"/><path d="M337 590 q4 -18 -2 -28"/>
+    </g>
+  </g>
+  <g fill="#8fae5b" opacity=".8">
+    <ellipse cx="24" cy="524" rx="2.6" ry="5" transform="rotate(-16 24 524)"/>
+    <ellipse cx="50" cy="518" rx="2.6" ry="5" transform="rotate(-10 50 518)"/>
+    <ellipse cx="78" cy="534" rx="2.6" ry="5" transform="rotate(-12 78 534)"/>
+    <ellipse cx="106" cy="540" rx="2.4" ry="4.6" transform="rotate(-14 106 540)"/>
+    <ellipse cx="136" cy="554" rx="2.4" ry="4.6" transform="rotate(-8 136 554)"/>
+    <ellipse cx="240" cy="522" rx="2.6" ry="5" transform="rotate(-12 240 522)"/>
+    <ellipse cx="270" cy="538" rx="2.6" ry="5" transform="rotate(-10 270 538)"/>
+    <ellipse cx="300" cy="550" rx="2.4" ry="4.6" transform="rotate(-12 300 550)"/>
+    <ellipse cx="330" cy="562" rx="2.4" ry="4.6" transform="rotate(-8 330 562)"/>
+  </g>
+
+  <!-- 送别：远处两人 -->
+  <g fill="#6d6353" opacity=".55">
+    <g transform="translate(196 404)">
+      <circle cx="0" cy="-20" r="5"/>
+      <path d="M-5 -14 Q0 -17 5 -14 L5 4 Q0 7 -5 4 Z"/>
+      <path d="M-4 4 L-5 16M4 4 L5 16" stroke="#6d6353" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(216 410) scale(.92)">
+      <circle cx="0" cy="-20" r="5"/>
+      <path d="M-5 -14 Q0 -17 5 -14 L5 4 Q0 7 -5 4 Z"/>
+      <path d="M-4 4 L-5 16M4 4 L5 16" stroke="#6d6353" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- 近景草浪 -->
+  <g stroke="#9a8c5c" stroke-width="2.2" fill="none" opacity=".5" stroke-linecap="round">
+    <path d="M0 560 Q60 544 120 558 Q180 570 240 556 Q310 542 400 558"/>
+    <path d="M0 592 Q80 576 160 590 Q240 602 320 588 Q364 580 400 586"/>
+  </g>
+</svg>
