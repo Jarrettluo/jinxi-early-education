@@ -398,7 +398,13 @@ searchEl.addEventListener('input', function(){
 
 /* ---------- 打开故事 ---------- */
 function loadStoryContent(entry){
-  var file = entry.f === 0 ? '../kids-encyclopedia/stories_0.json' : '../kids-encyclopedia/stories_' + entry.f + '.json';
+  // 百科条目没有 f 字段（都在 stories_0.json）；故事条目有 f=1..9
+  var file;
+  if (entry.f === undefined || entry.f === null || entry.f === 0){
+    file = '../kids-encyclopedia/stories_0.json';
+  } else {
+    file = '../kids-encyclopedia/stories_' + entry.f + '.json';
+  }
   return fetchJSON(file).then(function(data){
     var item = data[entry.i];
     if (!item || !item.content) throw new Error('内容缺失');
