@@ -149,6 +149,17 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
   position:absolute;right:16px;top:12px;display:flex;align-items:center;gap:6px;
   font-size:11.5px;color:#7A6857;
 }
+.voice-toggle{
+  position:absolute;left:50%;top:11px;transform:translateX(-50%);
+  display:none;align-items:center;gap:5px;
+  padding:3px 10px;border-radius:12px;
+  background:rgba(120,100,80,.08);border:1px solid rgba(120,100,80,.12);
+  font-size:11.5px;color:#7A6857;font-family:inherit;cursor:pointer;
+  transition:transform .16s cubic-bezier(.34,1.4,.64,1), background .16s;
+}
+.voice-toggle.show{display:inline-flex}
+.voice-toggle:active{transform:translateX(-50%) scale(.94);background:rgba(120,100,80,.16)}
+.voice-toggle svg{width:12px;height:12px;opacity:.6}
 .switch{width:38px;height:22px;border-radius:11px;background:rgba(120,100,80,.22);position:relative;transition:background .2s;cursor:pointer}
 .switch::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .switch.on{background:#A9855E}
@@ -197,6 +208,12 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
   </div>
   <div class="player">
     <div class="status-text" id="statusText"></div>
+    <button class="voice-toggle" id="voiceBtn" title="切换音色">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>
+      </svg>
+      <span id="voiceLabel">旁白女声</span>
+    </button>
     <div class="auto-toggle">连播<span class="switch" id="autoSwitch"></span></div>
     <div class="progress-track"><div class="progress-fill" id="progressFill"></div><div class="progress-dot" id="progressDot"></div></div>
     <div class="player-row">
@@ -244,6 +261,8 @@ var state = {
   playing: false,
   loading: false,
   autoNext: localStorage.getItem('storybook:autoNext') === '1',
+  voiceKey: localStorage.getItem('storybook:voice') || '',
+  voices: [],
   fontSize: parseInt(localStorage.getItem('storybook:fs') || '18', 10),
   prefetch: {},
   fileCache: {}
@@ -578,10 +597,12 @@ function getPlayer(){
 }
 
 function synthesize(text){
+  var payload = { text: text };
+  if (state.voiceKey) payload.voice_key = state.voiceKey;
   return fetch(TTS_API, {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({ text: text })
+    body: JSON.stringify(payload)
   }).then(function(res){
     if (!res.ok) throw new Error('合成失败 ' + res.status);
     return res.blob();
@@ -782,6 +803,60 @@ document.getElementById('fontBtn').addEventListener('click', function(){
   document.documentElement.style.setProperty('--reader-fs', state.fontSize + 'px');
   localStorage.setItem('storybook:fs', String(state.fontSize));
 });
+
+var voiceBtn = document.getElementById('voiceBtn');
+var voiceLabel = document.getElementById('voiceLabel');
+
+function currentVoiceLabel(){
+  if (!state.voices.length) return '旁白';
+  var hit = state.voices.filter(function(v){ return v.key === state.voiceKey; })[0];
+  return (hit && hit.label) || state.voices[0].label;
+}
+
+function renderVoice(){
+  if (!state.voices.length){
+    voiceBtn.classList.remove('show');
+    return;
+  }
+  if (!state.voiceKey || !state.voices.some(function(v){ return v.key === state.voiceKey; })){
+    state.voiceKey = state.voices[0].key;
+    localStorage.setItem('storybook:voice', state.voiceKey);
+  }
+  voiceLabel.textContent = currentVoiceLabel();
+  voiceBtn.classList.add('show');
+  voiceBtn.classList.toggle('show', state.voices.length > 1);
+}
+
+function switchVoice(){
+  if (state.voices.length < 2) return;
+  var idx = state.voices.findIndex(function(v){ return v.key === state.voiceKey; });
+  var next = state.voices[(idx + 1) % state.voices.length];
+  state.voiceKey = next.key;
+  localStorage.setItem('storybook:voice', state.voiceKey);
+  voiceLabel.textContent = next.label;
+
+  // 换音色后已缓存的预取音频作废，重新合成
+  var wasPlaying = state.playing;
+  var resumeAt = Math.max(state.chunkIdx, 0);
+  state.prefetch = {};
+  if (wasPlaying){
+    stopAudio();
+    errorCount = 0;
+    playChunk(resumeAt);
+  } else {
+    prefetchChunk(Math.max(state.chunkIdx, 0));
+  }
+}
+
+voiceBtn.addEventListener('click', switchVoice);
+
+fetch('/tts-api/voices-simple', { cache: 'no-store' })
+  .then(function(r){ return r.json(); })
+  .then(function(d){
+    state.voices = (d && d.voices) || [];
+    renderVoice();
+  })
+  .catch(function(){ /* 拿不到就保持单音色 */ });
 
 var autoSwitch = document.getElementById('autoSwitch');
 function renderAuto(){ autoSwitch.classList.toggle('on', state.autoNext); }
