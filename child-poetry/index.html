@@ -278,6 +278,7 @@
     
     function updatePageNum() {
       pageNum.textContent = (currentIndex + 1) + '/' + poems.length;
+      prefetchPoem(currentIndex);
     }
     
     function goToCard(index) {
@@ -297,45 +298,83 @@
 
     let currentAudio = null;
 
-    function speakPoem() {
+    // ===== 朗读：MOSS 旁白音色 + 停顿 + 预取缓存 =====
+    const POEM_VOICE = '35c95986-374d-4d5d-bf2a-ab8eb338cd18';
+    const pauseSec = 0.7;
+    const audioCache = new Map();      // idx -> Promise<blobURL>
+    const audioOrder = [];
+
+    function poemText(poem) {
+      return poem.title + '。[pause ' + pauseSec + 's]' + poem.author +
+             '。[pause ' + pauseSec + 's]' + poem.content;
+    }
+
+    function fetchPoemAudio(idx) {
+      if (audioCache.has(idx)) return audioCache.get(idx);
+      const poem = poems[idx];
+      const p = fetch('/tts-api/tts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: poemText(poem), voice: POEM_VOICE })
+      })
+      .then(res => {
+        if (!res.ok) throw new Error('TTS ' + res.status);
+        return res.blob();
+      })
+      .then(blob => URL.createObjectURL(blob));
+
+      audioCache.set(idx, p);
+      audioOrder.push(idx);
+      if (audioOrder.length > 8) {
+        const old = audioOrder.shift();
+        if (old !== idx && audioCache.has(old)) {
+          const oldP = audioCache.get(old);
+          audioCache.delete(old);
+          oldP.then(u => { try { URL.revokeObjectURL(u); } catch(e){} }).catch(()=>{});
+        }
+      }
+      p.catch(() => { audioCache.delete(idx); });
+      return p;
+    }
+
+    function prefetchPoem(idx) {
+      if (idx >= 0 && idx < poems.length) fetchPoemAudio(idx).catch(()=>{});
+    }
+
+    function stopPoem() {
       if (currentAudio) {
         currentAudio.pause();
-        URL.revokeObjectURL(currentAudio.src);
         currentAudio = null;
-        isAutoPlaying = false;
-        autoBtn.classList.remove('active');
-        autoBtn.textContent = '自动播放';
-        playBtn.disabled = false;
-        playBtn.textContent = '朗读';
-        return;
       }
+      isAutoPlaying = false;
+      autoBtn.classList.remove('active');
+      autoBtn.textContent = '自动播放';
+      playBtn.disabled = false;
+      playBtn.textContent = '朗读';
+    }
+
+    function speakPoem() {
+      if (currentAudio) { stopPoem(); return; }
 
       playBtn.disabled = true;
       playBtn.textContent = '请稍候';
 
-      const poem = poems[currentIndex];
-      const text = poem.title + '，' + poem.author + '。' + poem.content;
-
-      fetch('/tts-api/tts', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          text: text,
-          voice: 'zh-CN-XiaoxiaoNeural',
-          rate: '+0%',
-          pitch: '+0Hz'
-        })
-      })
-      .then(res => res.blob())
-      .then(blob => {
-        const audio = new Audio(URL.createObjectURL(blob));
-        audio.play();
+      const idx = currentIndex;
+      fetchPoemAudio(idx).then(url => {
+        if (currentIndex !== idx) {   // 等待期间滑走了
+          playBtn.disabled = false;
+          playBtn.textContent = '朗读';
+          return;
+        }
+        const audio = new Audio(url);
         currentAudio = audio;
         playBtn.disabled = false;
         playBtn.textContent = '停止';
+        audio.play();
+
+        prefetchPoem(idx + 1);   // 连播时下一篇已就绪
 
         audio.onended = () => {
-          URL.revokeObjectURL(audio.src);
           currentAudio = null;
           playBtn.textContent = '朗读';
 
@@ -350,13 +389,12 @@
             playBtn.disabled = false;
           }
         };
-      })
-      .catch(err => {
+      }).catch(err => {
         console.error('TTS error:', err);
         currentAudio = null;
         playBtn.disabled = false;
         playBtn.textContent = '朗读';
-        if (!isAutoPlaying) {
+        if (isAutoPlaying) {
           isAutoPlaying = false;
           autoBtn.classList.remove('active');
           autoBtn.textContent = '自动播放';
@@ -367,7 +405,6 @@
     function toggleAutoPlay() {
       if (currentAudio) {
         currentAudio.pause();
-        URL.revokeObjectURL(currentAudio.src);
         currentAudio = null;
       }
       isAutoPlaying = !isAutoPlaying;
