@@ -562,6 +562,21 @@ function highlightChunk(i){
   }
 }
 
+/* 单例播放器：iOS/微信 WebView 只允许被用户手势解锁过的音频元素继续播放，
+   每段都 new Audio() 会被自动播放策略拦截（表现为"连播到下一篇就不出声"）。 */
+var playerEl = null;
+var playToken = 0;
+
+function getPlayer(){
+  if (!playerEl){
+    playerEl = new Audio();
+    playerEl.preload = 'auto';
+    playerEl.setAttribute('playsinline', '');
+    playerEl.setAttribute('webkit-playsinline', '');
+  }
+  return playerEl;
+}
+
 function synthesize(text){
   return fetch(TTS_API, {
     method: 'POST',
@@ -601,31 +616,46 @@ function playChunk(i){
 
   var p = state.prefetch[i] || synthesize(state.chunks[i]);
   state.prefetch[i] = p;
+  var token = ++playToken;          // 本次播放的令牌，防止旧回调串台
   p.then(function(url){
     if (url == null) throw new Error('empty');
-    if (state.chunkIdx !== i) return; // 已被跳走
+    if (state.chunkIdx !== i || token !== playToken) return; // 已被跳走/新播放已开始
     delete state.prefetch[i];
-    stopAudio();
-    var audio = new Audio(url);
+
+    var audio = getPlayer();        // 复用同一个已解锁的音频元素
+    audio.onended = function(){
+      if (token !== playToken) return;
+      try { URL.revokeObjectURL(url); } catch(e){}
+      playChunk(i + 1);
+    };
+    audio.onerror = function(){
+      if (token !== playToken) return;
+      handleChunkError(i);
+    };
+    audio.src = url;
     state.audio = audio;
     state.playing = true;
     setPlayIcon('pause');
     setStatus('朗读中');
-    audio.onended = function(){
-      if (state.audio !== audio) return;
-      state.audio = null;
-      try { URL.revokeObjectURL(url); } catch(e){}
-      playChunk(i + 1);
-    };
-    audio.onerror = function(){ handleChunkError(i); };
+
     var playPromise = audio.play();
     if (playPromise && playPromise.catch){
-      playPromise.catch(function(){ handleChunkError(i); });
+      playPromise.catch(function(err){
+        if (token !== playToken) return;
+        // 自动播放被浏览器/微信拦截：不要当成网络错误重试，提示用户点一下
+        if (err && (err.name === 'NotAllowedError' || err.name === 'AbortError')){
+          state.playing = false;
+          setPlayIcon('play');
+          setStatus('点一下播放继续');
+        } else {
+          handleChunkError(i);
+        }
+      });
     }
     prefetchChunk(i + 1);
     prefetchChunk(i + 2);
   }).catch(function(err){
-    if (state.chunkIdx !== i) return;
+    if (state.chunkIdx !== i || token !== playToken) return;
     console.error('tts', err);
     handleChunkError(i);
   });
@@ -647,11 +677,14 @@ function handleChunkError(i){
 }
 
 function stopAudio(){
-  if (state.audio){
-    try { state.audio.pause(); } catch(e){}
-    state.audio.onended = null;
-    state.audio = null;
+  playToken++;                      // 作废所有在途的播放回调
+  if (playerEl){
+    playerEl.onended = null;
+    playerEl.onerror = null;
+    try { playerEl.pause(); } catch(e){}
+    try { playerEl.removeAttribute('src'); playerEl.load(); } catch(e){}
   }
+  state.audio = null;
 }
 
 function stopPlayback(){
