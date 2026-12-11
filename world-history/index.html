@@ -267,6 +267,7 @@
     ];
 
     let currentIndex = 0;
+    let restoringPos = false;
     let likedItems = new Set();
 
     const cardsContainer = document.getElementById('cardsContainer');
@@ -328,11 +329,37 @@
       const savedLikes = localStorage.getItem('likedHistoryWorld');
       if (savedLikes) likedItems = new Set(JSON.parse(savedLikes));
 
+      const savedIdx = parseInt(localStorage.getItem('historyWorldIndex') || '0', 10);
+      if (!isNaN(savedIdx) && savedIdx >= 0 && savedIdx < historyData.length) currentIndex = savedIdx;
+
       createCards();
       renderTimeline();
       updatePageNum();
       updateLikedUI();
       bindEvents();
+      restoreScroll();
+    }
+
+    // 恢复上次阅读位置（instant，不要动画；期间屏蔽位置写回）
+    function restoreScroll() {
+      restoringPos = true;
+      const prev = cardsContainer.style.scrollBehavior;
+      cardsContainer.style.scrollBehavior = 'auto';   // 关掉 smooth，避免动画期间读到旧值
+      const jump = () => {
+        const w = cardsContainer.offsetWidth;
+        if (w) cardsContainer.scrollLeft = currentIndex * w;
+      };
+      jump();
+      requestAnimationFrame(jump);
+      setTimeout(jump, 150);
+      setTimeout(() => {
+        jump();
+        cardsContainer.style.scrollBehavior = prev;
+        restoringPos = false;
+        updatePageNum();     // 用恢复后的真实位置刷新页码
+        updateLikedUI();
+        if (typeof updateTimeline === 'function') updateTimeline();
+      }, 650);
     }
 
     // 卡片索引 → 插图文件 + 插画天空顶部主色（用于背景渐变无缝衔接）
@@ -412,6 +439,7 @@
 
     function updatePageNum() {
       pageNum.textContent = (currentIndex + 1) + '/' + historyData.length;
+      localStorage.setItem('historyWorldIndex', String(currentIndex));
     }
 
     function goToCard(index) {
@@ -536,6 +564,7 @@
       cardsContainer.addEventListener('scroll', () => {
         clearTimeout(scrollTimeout);
         scrollTimeout = setTimeout(() => {
+          if (restoringPos) return;              // 恢复过程中不覆盖已存位置
           const width = cardsContainer.offsetWidth;
           const newIndex = Math.round(cardsContainer.scrollLeft / width);
           if (newIndex !== currentIndex) {

@@ -291,13 +291,60 @@ function renderChips(){
   });
 }
 
-function resetList(){
+function resetList(keepScroll){
   state.pool = currentPool();
   shown = 0;
   listEl.innerHTML = '';
   appendBatch();
-  state.savedScroll = 0;
-  listEl.scrollTop = 0;
+  if (!keepScroll){
+    state.savedScroll = 0;
+    listEl.scrollTop = 0;
+  }
+  saveListPos();
+}
+
+function saveReaderPos(title){
+  try {
+    localStorage.setItem('storybook:reader', JSON.stringify({tab: tab, t: title}));
+  } catch(e){}
+}
+
+function saveListPos(){
+  try {
+    localStorage.setItem('storybook:listPos', JSON.stringify({
+      tab: tab, q: filterText, cat: filterCat, scroll: listEl.scrollTop, shown: shown
+    }));
+  } catch(e){}
+}
+
+var listScrollTimer = null;
+listEl.addEventListener('scroll', function(){
+  clearTimeout(listScrollTimer);
+  listScrollTimer = setTimeout(saveListPos, 200);
+}, { passive: true });
+
+// 恢复列表位置：tab / 搜索词 / 分类 / 滚动量 / 已加载条数
+function restoreListPos(){
+  var pos = null;
+  try { pos = JSON.parse(localStorage.getItem('storybook:listPos') || 'null'); } catch(e){}
+  if (!pos) return false;
+  if (pos.tab === 'encyclopedia') tab = 'encyclopedia';
+  filterText = pos.q || '';
+  searchEl.value = filterText;
+  filterCat = pos.cat || '全部';
+  document.querySelectorAll('.tab').forEach(function(x){
+    x.classList.toggle('active', x.getAttribute('data-tab') === tab);
+  });
+  renderChips();
+  state.pool = currentPool();
+  shown = 0;
+  listEl.innerHTML = '';
+  appendBatch();
+  var target = Math.min(pos.shown || PAGE, state.pool.length);
+  while (shown < target){ var lm = document.getElementById('loadMore'); if (!lm) break; lm.remove(); appendBatch(); }
+  var jump = function(){ listEl.scrollTop = pos.scroll || 0; };
+  jump(); requestAnimationFrame(jump); setTimeout(jump, 150); setTimeout(jump, 500);
+  return true;
 }
 
 function appendBatch(){
@@ -377,7 +424,7 @@ function openStory(poolIdx, autoplay){
   readerScroll.scrollTop = 0;
   document.getElementById('progressFill').style.width = '0%';
   updateNavButtons();
-  localStorage.setItem('storybook:last', JSON.stringify({tab: tab, i: poolIdx}));
+  saveReaderPos(entry.t);
 
   loadStoryContent(entry).then(function(content){
     renderContent(content);
@@ -679,6 +726,14 @@ document.getElementById('closeReader').addEventListener('click', function(){
   stopPlayback();
   reader.classList.remove('show');
   state.mode = 'list';
+  try { localStorage.removeItem('storybook:reader'); } catch(e){}
+  // 回到列表原来的滚动位置
+  var pos = null;
+  try { pos = JSON.parse(localStorage.getItem('storybook:listPos') || 'null'); } catch(e){}
+  if (pos){
+    var jump = function(){ listEl.scrollTop = pos.scroll || 0; };
+    jump(); requestAnimationFrame(jump); setTimeout(jump, 120);
+  }
 });
 
 document.getElementById('fontBtn').addEventListener('click', function(){
@@ -704,8 +759,18 @@ renderAuto();
 fetchJSON('story-index.json').then(function(data){
   indexData = data;
   renderChips();
-  resetList();
-  // 恢复上次阅读位置提示（不自动打开）
+  var restored = restoreListPos();
+  if (!restored) resetList();
+  // 上次停在阅读页 → 自动回到那篇
+  var rp = null;
+  try { rp = JSON.parse(localStorage.getItem('storybook:reader') || 'null'); } catch(e){}
+  if (rp && rp.t){
+    var found = -1;
+    for (var i = 0; i < state.pool.length; i++){
+      if (state.pool[i].t === rp.t){ found = i; break; }
+    }
+    if (found >= 0){ setTimeout(function(){ openStory(found); }, 200); }
+  }
 }).catch(function(err){
   listEl.innerHTML = '<div class="empty">故事目录加载失败：' + escapeHTML(err.message) + '</div>';
 });

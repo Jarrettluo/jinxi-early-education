@@ -226,6 +226,7 @@
     ];
 
     let currentIndex = 0;
+    let restoringPos = false;
     let likedPoems = new Set();
 
     const cardsContainer = document.getElementById('cardsContainer');
@@ -250,10 +251,36 @@
       const savedLikes = localStorage.getItem('likedPoems');
       if (savedLikes) likedPoems = new Set(JSON.parse(savedLikes));
 
+      const savedIdx = parseInt(localStorage.getItem('poemIndex') || '0', 10);
+      if (!isNaN(savedIdx) && savedIdx >= 0 && savedIdx < poems.length) currentIndex = savedIdx;
+
       createCards();
       updatePageNum();
       updateLikedUI();
       bindEvents();
+      restoreScroll();
+    }
+
+    // 恢复上次阅读位置（instant，不要动画；期间屏蔽位置写回）
+    function restoreScroll() {
+      restoringPos = true;
+      const prev = cardsContainer.style.scrollBehavior;
+      cardsContainer.style.scrollBehavior = 'auto';   // 关掉 smooth，避免动画期间读到旧值
+      const jump = () => {
+        const w = cardsContainer.offsetWidth;
+        if (w) cardsContainer.scrollLeft = currentIndex * w;
+      };
+      jump();
+      requestAnimationFrame(jump);
+      setTimeout(jump, 150);
+      setTimeout(() => {
+        jump();
+        cardsContainer.style.scrollBehavior = prev;
+        restoringPos = false;
+        updatePageNum();     // 用恢复后的真实位置刷新页码
+        updateLikedUI();
+        if (typeof updateTimeline === 'function') updateTimeline();
+      }, 650);
     }
     
     function createCards() {
@@ -278,6 +305,7 @@
     
     function updatePageNum() {
       pageNum.textContent = (currentIndex + 1) + '/' + poems.length;
+      localStorage.setItem('poemIndex', String(currentIndex));
       prefetchPoem(currentIndex);
     }
     
@@ -443,8 +471,11 @@
       cardsContainer.addEventListener('scroll', () => {
         clearTimeout(scrollTimeout);
         scrollTimeout = setTimeout(() => {
+          if (restoringPos) return;              // 恢复过程中不覆盖已存位置
           const width = cardsContainer.offsetWidth;
-          currentIndex = Math.round(cardsContainer.scrollLeft / width);
+          const idx = Math.round(cardsContainer.scrollLeft / width);
+          if (idx === currentIndex) return;
+          currentIndex = idx;
           updatePageNum();
           updateLikedUI();
         }, 100);

@@ -106,6 +106,7 @@ z-index: 200; opacity: 0; visibility: hidden;
 var allData = [];
 var filteredData = [];
 var currentIndex = 0;
+var restoringPos = false;
 var currentCategory = '全部';
 var isPlaying = false;
 var likedStories = new Set();
@@ -128,13 +129,51 @@ cardsWrapper.innerHTML = '<div class="story-card"><div class="loading">加载失
 });
 }
 function init() {
-var saved = localStorage.getItem('lastPosition');
-if (saved) currentIndex = parseInt(saved) || 0;
 var savedLikes = localStorage.getItem('likedStories');
 if (savedLikes) likedStories = new Set(JSON.parse(savedLikes));
+var savedPos = null;
+try { savedPos = JSON.parse(localStorage.getItem('encPos') || 'null'); } catch (e) {}
 renderCategories();
-filterByCategory('全部');
 bindEvents();
+restoringPos = true;
+if (savedPos && savedPos.title) {
+// 按标题恢复（分类切换后也能准确回到同一篇）
+var foundCat = '全部';
+var foundIdx = -1;
+for (var i = 0; i < allData.length; i++) {
+if (allData[i].title === savedPos.title) { foundCat = allData[i].category; foundIdx = i; break; }
+}
+if (foundIdx >= 0) {
+filterByCategory(foundCat);
+var inFiltered = filteredData.findIndex(function(s) { return s.title === savedPos.title; });
+if (inFiltered >= 0) currentIndex = inFiltered;
+renderCards();
+restoreScroll();
+return;
+}
+}
+filterByCategory('全部');
+currentIndex = 0;
+restoreScroll();
+}
+
+// 恢复横向滚动位置（instant；期间屏蔽位置写回）
+function restoreScroll() {
+var prev = cardsWrapper.style.scrollBehavior;
+cardsWrapper.style.scrollBehavior = 'auto';   // 关掉 smooth，避免动画期间写入旧值
+var jump = function() {
+var cardWidth = cardsWrapper.offsetWidth;
+if (cardWidth) cardsWrapper.scrollLeft = currentIndex * cardWidth;
+};
+jump();
+requestAnimationFrame(jump);
+setTimeout(jump, 150);
+setTimeout(function() {
+jump();
+cardsWrapper.style.scrollBehavior = prev;
+restoringPos = false;
+updatePageNum();
+}, 650);
 }
 function renderCategories() {
 var cats = allData.map(function(s) { return s.category; });
@@ -172,14 +211,22 @@ return '<div class="story-card">' +
 '<div class="story-content">' + story.content + '</div>' +
 '</div>';
 }).join('');
+if (!restoringPos) {
 setTimeout(function() {
 var cardWidth = cardsWrapper.offsetWidth;
 cardsWrapper.scrollTo({ left: currentIndex * cardWidth, behavior: 'instant' });
 }, 100);
+}
 var globalIdx = allData.findIndex(function(s) { return s.title === filteredData[currentIndex].title; });
 pageNum.textContent = (currentIndex + 1) + '/' + filteredData.length;
 updateLikedUI(globalIdx);
-localStorage.setItem('lastPosition', globalIdx);
+savePos();
+}
+function savePos() {
+if (restoringPos) return;
+var cur = filteredData[currentIndex];
+if (!cur) return;
+localStorage.setItem('encPos', JSON.stringify({title: cur.title, cat: currentCategory}));
 }
 function renderTocList(filter) {
 var filterLower = (filter || '').toLowerCase();
@@ -209,7 +256,7 @@ function updatePageNum() {
 pageNum.textContent = (currentIndex + 1) + '/' + filteredData.length;
 var globalIdx = allData.findIndex(function(s) { return s.title === filteredData[currentIndex].title; });
 updateLikedUI(globalIdx);
-localStorage.setItem('lastPosition', globalIdx);
+savePos();
 }
 function updateLikedUI(idx) {
 if (likedStories.has(idx + 1)) {
@@ -342,6 +389,7 @@ var scrollTimer;
 cardsWrapper.addEventListener('scroll', function() {
 clearTimeout(scrollTimer);
 scrollTimer = setTimeout(function() {
+if (restoringPos) return;
 var cardWidth = cardsWrapper.offsetWidth;
 var newIndex = Math.round(cardsWrapper.scrollLeft / cardWidth);
 if (newIndex !== currentIndex && newIndex >= 0 && newIndex < filteredData.length) {

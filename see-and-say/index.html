@@ -1264,6 +1264,7 @@ chips.addEventListener('click', e => {
   buildCards();
   deck.scrollLeft = 0;
   updatePager();
+  try { localStorage.setItem('ss:cat', cat); localStorage.setItem('ss:idx', '0'); } catch(err){}
 });
 
 /* ---------- 翻页 ---------- */
@@ -1271,6 +1272,28 @@ function updatePager(){
   const w = deck.clientWidth || 1;
   const i = Math.round(deck.scrollLeft / w);
   pager.textContent = `${Math.min(i + 1, DATA.length)} / ${DATA.length}`;
+  try { localStorage.setItem('ss:idx', String(i)); } catch(err){}
+}
+
+// 恢复上次的分类与页码
+function restorePos(){
+  let cat = 'all', idx = 0;
+  try { cat = localStorage.getItem('ss:cat') || 'all'; idx = parseInt(localStorage.getItem('ss:idx') || '0', 10) || 0; } catch(err){}
+  const btn = chips.querySelector('.chip[data-cat="' + cat + '"]');
+  if (btn){
+    [...chips.children].forEach(c => c.classList.toggle('on', c === btn));
+    DATA = cat === 'all' ? ALL.slice() : ALL.filter(t => t.cat === cat);
+  }
+  buildCards();
+  const go = () => {
+    const w = deck.clientWidth || 1;
+    if (idx > 0 && idx < DATA.length) deck.scrollLeft = idx * w;
+    updatePager();
+  };
+  go();
+  requestAnimationFrame(go);
+  setTimeout(go, 150);
+  setTimeout(go, 600);
 }
 deck.addEventListener('scroll', () => {
   clearTimeout(deck._t);
@@ -1292,8 +1315,7 @@ document.addEventListener('touchend', e => {
 }, { passive: false });
 
 /* ---------- 启动 ---------- */
-buildCards();
-updatePager();
+restorePos();
 </script>
 </body>
 </html>
