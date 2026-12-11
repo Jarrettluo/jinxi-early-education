@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="night57" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c2638"/>
+      <stop offset=".3" stop-color="#273448"/>
+      <stop offset=".56" stop-color="#364458"/>
+      <stop offset="1" stop-color="#2b3444"/>
+    </linearGradient>
+    <linearGradient id="river57" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#334a5c"/>
+      <stop offset=".5" stop-color="#2a3d4e"/>
+      <stop offset="1" stop-color="#212f3e"/>
+    </linearGradient>
+    <linearGradient id="emei57" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d4c60"/>
+      <stop offset="1" stop-color="#2a3648"/>
+    </linearGradient>
+    <radialGradient id="moon57" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff4cf" stop-opacity=".58"/>
+      <stop offset=".4" stop-color="#e8dcb0" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#e8dcb0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#night57)"/>
+
+  <!-- 峨眉山月半轮秋：半轮月挂在峨眉山上 -->
+  <circle cx="128" cy="186" r="86" fill="url(#moon57)"/>
+  <!-- 半轮月：上半圆 -->
+  <path d="M96 186 A32 32 0 0 1 160 186 Z" fill="#fdf4d8" opacity=".95"/>
+  <path d="M96 186 A32 32 0 0 1 160 186" stroke="#f2e6c0" stroke-width="1.2" fill="none" opacity=".6"/>
+  <g fill="#eee2bd" opacity=".4">
+    <circle cx="118" cy="172" r="4.4"/>
+    <circle cx="140" cy="178" r="3"/>
+  </g>
+
+  <!-- 峨眉山（山形秀美如眉） -->
+  <path d="M0 320 Q36 268 62 296 Q86 240 112 282 Q132 250 152 288 Q176 262 198 296 Q222 274 246 300 Q276 276 306 302 Q336 282 366 304 Q386 296 400 300 L400 344 L0 344 Z" fill="url(#emei57)"/>
+  <g stroke="#4a5a6c" stroke-width="1.2" fill="none" opacity=".3" stroke-linecap="round">
+    <path d="M112 282 Q124 302 118 326"/>
+    <path d="M198 296 Q210 314 204 334"/>
+    <path d="M306 302 Q318 320 312 338"/>
+  </g>
+  <g fill="#5d6d80" opacity=".3">
+    <path d="M62 296 Q86 240 112 282 Q92 276 78 296 Z"/>
+    <path d="M246 300 Q276 276 306 302 Q278 294 262 306 Z"/>
+  </g>
+
+  <!-- 影入平羌江水流：月影入江 -->
+  <path d="M0 344 L400 338 L400 600 L0 600 Z" fill="url(#river57)"/>
+  <g stroke="#4a6072" stroke-width="1.2" fill="none" opacity=".45" stroke-linecap="round">
+    <path d="M24 372 q20 -5 40 0 t40 0"/>
+    <path d="M264 388 q18 -4 36 0 t36 0"/>
+    <path d="M76 420 q22 -6 44 0 t44 0" opacity=".66"/>
+    <path d="M244 452 q18 -5 36 0 t36 0" opacity=".6"/>
+  </g>
+  <!-- 月影（半轮，在水中拉长） -->
+  <ellipse cx="128" cy="360" rx="30" ry="7" fill="#fdf4d8" opacity=".38"/>
+  <ellipse cx="128" cy="378" rx="22" ry="5.4" fill="#fdf4d8" opacity=".26"/>
+  <ellipse cx="128" cy="400" rx="15" ry="4" fill="#fdf4d8" opacity=".18"/>
+  <ellipse cx="128" cy="424" rx="10" ry="3" fill="#fdf4d8" opacity=".12"/>
+
+  <!-- 夜发清溪向三峡：一叶夜行的舟 -->
+  <g transform="translate(276 486)">
+    <ellipse cx="0" cy="14" rx="42" ry="6" fill="#1c2734" opacity=".5"/>
+    <path d="M-36 2 Q-28 12 -10 15 Q8 17 24 12 Q34 8 38 0 Q18 7 0 7 Q-18 7 -36 2 Z" fill="#3f3428"/>
+    <path d="M-36 2 Q-18 -3 0 -2 Q18 -1 38 0 Q18 -1 0 -1 Q-18 -1 -36 2 Z" fill="#5a4b39"/>
+    <!-- 篷 -->
+    <path d="M-14 -2 Q-2 -16 10 -2 Z" fill="#2f261e"/>
+    <!-- 船头人（望月） -->
+    <g fill="#171d26">
+      <circle cx="24" cy="-9" r="3.2"/>
+      <path d="M21 -6 Q24 -8 27 -6 L27 1 Q24 3 21 1 Z"/>
+    </g>
+    <!-- 灯火 -->
+    <circle cx="-8" cy="-6" r="2.4" fill="#ffcf7a" opacity=".85"/>
+    <circle cx="-8" cy="-6" r="10" fill="#ffcf7a" opacity=".13"/>
+  </g>
+
+  <!-- 三峡方向：远处峡口（两山夹水） -->
+  <g opacity=".5">
+    <path d="M300 344 Q318 312 336 340 L336 356 L300 356 Z" fill="#26313f"/>
+    <path d="M360 344 Q376 318 400 342 L400 356 L360 356 Z" fill="#26313f"/>
+    <path d="M336 348 L360 348 L356 356 L340 356 Z" fill="#1c2632" opacity=".7"/>
+  </g>
+
+  <!-- 疏星 -->
+  <g fill="#e6eef7" opacity=".45">
+    <circle cx="52" cy="72" r="1.3"/>
+    <circle cx="238" cy="88" r="1.2"/>
+    <circle cx="330" cy="112" r="1.1"/>
+    <circle cx="88" cy="150" r="1"/>
+  </g>
+
+  <!-- 夜色暗角 -->
+  <path d="M0 0 L400 0 L400 46 L0 68 Z" fill="#141a24" opacity=".4"/>
+  <path d="M0 570 L400 556 L400 600 L0 600 Z" fill="#141a24" opacity=".45"/>
+</svg>

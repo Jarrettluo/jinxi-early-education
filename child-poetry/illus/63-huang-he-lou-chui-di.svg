@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky63" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8e2ea"/>
+      <stop offset=".3" stop-color="#e2e9e8"/>
+      <stop offset=".58" stop-color="#eee7d6"/>
+      <stop offset="1" stop-color="#ded6c2"/>
+    </linearGradient>
+    <linearGradient id="river63" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b3c9d0"/>
+      <stop offset=".5" stop-color="#9bb4c0"/>
+      <stop offset="1" stop-color="#82a0ae"/>
+    </linearGradient>
+    <linearGradient id="tower63" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8f7a5e"/>
+      <stop offset="1" stop-color="#6b5a46"/>
+    </linearGradient>
+    <radialGradient id="haze63" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="plum63" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f6e0e8" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#f6e0e8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#sky63)"/>
+
+  <!-- 五月落梅花：空中飘落的梅花（笛声所化） -->
+  <g fill="#f2c4cd" opacity=".8">
+    <g transform="translate(120 148) scale(.6)">
+      <circle cx="0" cy="-6" r="5.6"/><circle cx="5.8" cy="-2" r="5.6"/><circle cx="3.6" cy="5.2" r="5.6"/>
+      <circle cx="-3.6" cy="5.2" r="5.6"/><circle cx="-5.8" cy="-2" r="5.6"/>
+    </g>
+    <g transform="translate(176 116) scale(.5)">
+      <circle cx="0" cy="-6" r="5.6"/><circle cx="5.8" cy="-2" r="5.6"/><circle cx="3.6" cy="5.2" r="5.6"/>
+      <circle cx="-3.6" cy="5.2" r="5.6"/>
+    </g>
+    <g transform="translate(238 162) scale(.44)">
+      <circle cx="0" cy="-6" r="5.6"/><circle cx="5.8" cy="-2" r="5.6"/><circle cx="3.6" cy="5.2" r="5.6"/>
+    </g>
+    <g fill="#eeb8c6">
+      <ellipse cx="152" cy="206" rx="4" ry="2.6" transform="rotate(-24 152 206)"/>
+      <ellipse cx="204" cy="190" rx="3.6" ry="2.2" transform="rotate(18 204 190)"/>
+      <ellipse cx="98" cy="196" rx="3.4" ry="2.2" transform="rotate(-12 98 196)"/>
+      <ellipse cx="260" cy="222" rx="3.8" ry="2.4" transform="rotate(26 260 222)"/>
+    </g>
+  </g>
+
+  <!-- 江城（远处） -->
+  <path d="M0 320 Q60 306 120 316 Q180 304 240 314 Q300 304 360 314 Q382 310 400 312 L400 344 L0 344 Z" fill="#98a89c" opacity=".38"/>
+  <ellipse cx="200" cy="336" rx="240" ry="20" fill="url(#haze63)" opacity=".7"/>
+
+  <!-- 黄鹤楼（左侧，三层，比第一张更高） -->
+  <g transform="translate(92 286)">
+    <path d="M-52 78 L52 78 L58 88 L-58 88 Z" fill="#7d6a52"/>
+    <rect x="-44" y="56" width="88" height="22" fill="#8a7458"/>
+    <g stroke="#6d5a45" stroke-width="1.2" fill="none" opacity=".55">
+      <path d="M-44 66 h88"/>
+      <path d="M-28 56 v22M-8 56 v22M12 56 v22M30 56 v22"/>
+    </g>
+    <!-- 一层 -->
+    <rect x="-34" y="24" width="68" height="32" fill="url(#tower63)"/>
+    <path d="M-48 26 Q-38 12 0 2 Q38 12 48 26 L40 21 Q0 9 -40 21 Z" fill="#5d4c3a"/>
+    <path d="M-48 26 Q-54 22 -58 16" stroke="#5d4c3a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M48 26 Q54 22 58 16" stroke="#5d4c3a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <!-- 二层 -->
+    <rect x="-24" y="-8" width="48" height="32" fill="#8f7a5e"/>
+    <path d="M-38 -6 Q-28 -20 0 -28 Q28 -20 38 -6 L31 -10 Q0 -20 -31 -10 Z" fill="#574735"/>
+    <path d="M-38 -6 Q-44 -10 -47 -16" stroke="#574735" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M38 -6 Q44 -10 47 -16" stroke="#574735" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <!-- 三层 -->
+    <rect x="-14" y="-34" width="28" height="26" fill="#97815f"/>
+    <path d="M-28 -32 Q-18 -44 0 -52 Q18 -44 28 -32 L22 -35 Q0 -45 -22 -35 Z" fill="#4f4030"/>
+    <path d="M-28 -32 Q-34 -36 -36 -42" stroke="#4f4030" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M28 -32 Q34 -36 36 -42" stroke="#4f4030" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M0 -52 L0 -62 L3 -56" fill="#8a6a45"/>
+    <!-- 窗 -->
+    <g fill="#3f342a" opacity=".72">
+      <rect x="-24" y="32" width="12" height="14" rx="1"/>
+      <rect x="2" y="32" width="12" height="14" rx="1"/>
+      <rect x="-16" y="0" width="10" height="12" rx="1"/>
+      <rect x="8" y="0" width="10" height="12" rx="1"/>
+      <rect x="-7" y="-28" width="14" height="10" rx="1"/>
+    </g>
+    <!-- 栏杆 -->
+    <g stroke="#4f4030" stroke-width="1.6" opacity=".72">
+      <path d="M-48 26 h96"/>
+      <path d="M-42 26 v8M-26 26 v8M-10 26 v8M6 26 v8M22 26 v8M38 26 v8"/>
+    </g>
+  </g>
+
+  <!-- 江 -->
+  <path d="M0 366 L400 358 L400 600 L0 600 Z" fill="url(#river63)"/>
+  <g stroke="#e0eef2" stroke-width="1.4" fill="none" opacity=".5" stroke-linecap="round">
+    <path d="M28 392 q20 -5 40 0 t40 0"/>
+    <path d="M264 406 q18 -4 36 0 t36 0"/>
+    <path d="M76 440 q22 -6 44 0 t44 0" opacity=".72"/>
+    <path d="M244 472 q18 -5 36 0 t36 0" opacity=".66"/>
+    <path d="M28 526 q24 -6 48 0 t48 0" opacity=".52"/>
+  </g>
+
+  <!-- 吹笛的人：立于江上小舟（脚下有舟） -->
+  <g transform="translate(206 428)">
+    <!-- 小舟（先画，人物的脚落在舟上） -->
+    <g transform="translate(0 24)">
+      <ellipse cx="0" cy="12" rx="54" ry="7" fill="#7d98a4" opacity=".28"/>
+      <path d="M-46 2 Q-36 14 -12 17 Q12 20 32 14 Q44 9 48 0 Q24 8 0 8 Q-24 8 -46 2 Z" fill="#6b5442"/>
+      <path d="M-46 2 Q-22 -5 0 -4 Q26 -3 48 0 Q24 -1 0 -1 Q-24 -1 -46 2 Z" fill="#8d7659"/>
+      <path d="M-44 2 Q-18 8 2 8 Q26 8 46 1" stroke="#5d4a38" stroke-width="1.1" fill="none" opacity=".6"/>
+      <!-- 船尾小篷 -->
+      <path d="M-26 0 Q-16 -14 -4 0 Z" fill="#5c4c3a" opacity=".9"/>
+      <!-- 撑篙 -->
+      <path d="M30 -6 L40 16" stroke="#7d6749" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    <ellipse cx="-4" cy="38" rx="26" ry="4.2" fill="#5d7078" opacity=".2"/>
+    <path d="M-11 12 Q-15 -12 -6 -24 Q0 -30 6 -24 Q15 -12 11 12 Q0 16 -11 12 Z" fill="#7d8a96"/>
+    <path d="M-11 12 Q-13 22 -12 32 Q0 35 12 32 Q13 22 11 12 Z" fill="#6b7885"/>
+    <circle cx="0" cy="-32" r="7.6" fill="#d8b494"/>
+    <path d="M-7 -35 Q-8 -41 -1 -42 Q6 -42 8 -36 Q2 -39 -3 -38 Q-6 -37 -7 -35 Z" fill="#3f3a33"/>
+    <circle cx="0" cy="-43" r="3.6" fill="#3f3a33"/>
+    <!-- 横笛 -->
+    <g transform="translate(10 -26) rotate(-8)">
+      <rect x="-16" y="-2.4" width="40" height="4.8" rx="2.4" fill="#c9a06a"/>
+      <g fill="#8a6a45">
+        <circle cx="-8" cy="0" r="1.2"/><circle cx="0" cy="0" r="1.2"/>
+        <circle cx="8" cy="0" r="1.2"/><circle cx="16" cy="0" r="1.2"/>
+      </g>
+    </g>
+    <!-- 双手持笛 -->
+    <path d="M10 -22 Q14 -18 16 -14" stroke="#d8b494" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <path d="M8 -16 Q12 -12 14 -8" stroke="#d8b494" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- 笛声的波纹 -->
+  <g stroke="#e8eef0" fill="none" opacity=".3" stroke-linecap="round">
+    <path d="M234 386 q10 -5 20 0" stroke-width="1.5"/>
+    <path d="M240 374 q14 -7 28 0" stroke-width="1.2" opacity=".72"/>
+    <path d="M246 362 q18 -9 36 0" stroke-width="1" opacity=".5"/>
+  </g>
+
+  <!-- 岸边（右） -->
+  <path d="M0 560 Q100 548 200 560 Q300 572 400 560 L400 600 L0 600 Z" fill="#aab89a" opacity=".5"/>
+</svg>

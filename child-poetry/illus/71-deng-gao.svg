@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky71" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cdd8dc"/>
+      <stop offset=".28" stop-color="#d9dfda"/>
+      <stop offset=".56" stop-color="#e4e0cc"/>
+      <stop offset="1" stop-color="#cfc9b0"/>
+    </linearGradient>
+    <linearGradient id="river71" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a8bcc4"/>
+      <stop offset=".5" stop-color="#90a8b2"/>
+      <stop offset="1" stop-color="#78929e"/>
+    </linearGradient>
+    <linearGradient id="cliff71" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7d8a8a"/>
+      <stop offset="1" stop-color="#5d6a6a"/>
+    </linearGradient>
+    <radialGradient id="haze71" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#sky71)"/>
+  <!-- 风急天高 -->
+  <g stroke="#e8ece8" stroke-width="3" fill="none" opacity=".3" stroke-linecap="round">
+    <path d="M-10 96 Q90 78 180 94 Q260 106 340 90"/>
+    <path d="M-10 140 Q80 126 170 138 Q250 148 330 136" stroke-width="2.2" opacity=".7"/>
+  </g>
+  <!-- 渚清沙白：江中沙渚 -->
+  <path d="M0 336 L400 330 L400 392 L0 398 Z" fill="url(#river71)"/>
+  <g stroke="#e0edf0" stroke-width="1.3" fill="none" opacity=".5" stroke-linecap="round">
+    <path d="M24 360 q20 -5 40 0 t40 0"/><path d="M264 374 q18 -4 36 0 t36 0"/>
+    <path d="M76 386 q22 -5 44 0 t44 0" opacity=".7"/>
+  </g>
+  <!-- 鸟飞回（盘旋的鸟） -->
+  <g fill="#4a524c" opacity=".6">
+    <g transform="translate(150 250) rotate(-14) scale(.7)">
+      <path d="M-11 0 C-6 -6 -12 -8 -17 -6 C-12 -2 -6 1 0 1.4 Z"/>
+      <path d="M-11 0 C-6 -6 0 -8 5 -6 C0 -2 -6 1 -11 1.4 Z"/>
+    </g>
+    <g transform="translate(178 268) rotate(24) scale(.6)">
+      <path d="M-11 0 C-6 -6 -12 -8 -17 -6 C-12 -2 -6 1 0 1.4 Z"/>
+      <path d="M-11 0 C-6 -6 0 -8 5 -6 C0 -2 -6 1 -11 1.4 Z"/>
+    </g>
+    <g transform="translate(126 276) rotate(-32) scale(.5)">
+      <path d="M-11 0 C-6 -6 -12 -8 -17 -6 C-12 -2 -6 1 0 1.4 Z"/>
+      <path d="M-11 0 C-6 -6 0 -8 5 -6 C0 -2 -6 1 -11 1.4 Z"/>
+    </g>
+  </g>
+  <!-- 无边落木萧萧下：落叶（前景大片） -->
+  <g fill="#b3863f" opacity=".72">
+    <g transform="translate(88 300) rotate(-28)"><path d="M0 0 Q-6 -7 0 -17 Q6 -7 0 0 Z"/></g>
+    <g transform="translate(140 332) rotate(22) scale(.9)"><path d="M0 0 Q-6 -7 0 -17 Q6 -7 0 0 Z"/></g>
+    <g transform="translate(196 306) rotate(-12) scale(.8)"><path d="M0 0 Q-6 -7 0 -17 Q6 -7 0 0 Z"/></g>
+    <g transform="translate(252 344) rotate(34) scale(.75)"><path d="M0 0 Q-6 -7 0 -17 Q6 -7 0 0 Z"/></g>
+    <g transform="translate(310 316) rotate(-20) scale(.85)"><path d="M0 0 Q-6 -7 0 -17 Q6 -7 0 0 Z"/></g>
+    <g transform="translate(60 370) rotate(16) scale(.7)"><path d="M0 0 Q-6 -7 0 -17 Q6 -7 0 0 Z"/></g>
+    <g transform="translate(230 400) rotate(-36) scale(.66)"><path d="M0 0 Q-6 -7 0 -17 Q6 -7 0 0 Z"/></g>
+  </g>
+  <!-- 不尽长江滚滚来：江浪 -->
+  <path d="M0 404 Q120 392 240 404 Q320 412 400 404 L400 470 Q300 480 200 470 Q100 460 0 470 Z" fill="#8aa6b4" opacity=".8"/>
+  <g stroke="#dceaf0" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round">
+    <path d="M40 424 q24 -7 48 0"/>
+    <path d="M160 434 q26 -7 52 0" opacity=".8"/>
+    <path d="M280 428 q22 -6 44 0" opacity=".7"/>
+    <path d="M90 456 q26 -7 52 0" opacity=".6"/>
+    <path d="M240 462 q22 -6 44 0" opacity=".5"/>
+  </g>
+  <!-- 高崖（诗人登高处） -->
+  <path d="M-10 600 L-10 430 Q30 400 70 418 Q104 432 118 470 Q130 520 126 600 Z" fill="url(#cliff71)"/>
+  <g stroke="#4a5656" stroke-width="1.3" fill="none" opacity=".3" stroke-linecap="round">
+    <path d="M30 452 Q44 480 38 512"/>
+    <path d="M76 448 Q88 478 82 510"/>
+  </g>
+  <!-- 诗人（登高，望江，独影） -->
+  <g transform="translate(72 404)">
+    <path d="M-12 12 Q-16 -14 -6 -28 Q0 -34 6 -28 Q16 -14 12 12 Q0 16 -12 12 Z" fill="#5d6a72"/>
+    <path d="M-12 12 Q-15 22 -14 30 Q0 34 14 30 Q15 22 12 12 Z" fill="#4f5c64"/>
+    <circle cx="0" cy="-36" r="8.2" fill="#d8b494"/>
+    <path d="M-7 -40 Q-8 -47 -1 -48 Q7 -48 8 -41 Q2 -45 -3 -44 Q-6 -43 -7 -40 Z" fill="#d8d2c8" opacity=".85"/>
+    <circle cx="0" cy="-48" r="4" fill="#c9c4ba"/>
+    <circle cx="4" cy="-37" r="1" fill="#3a3230"/>
+    <path d="M2 -30 Q4 -26 2 -23" stroke="#e0dad0" stroke-width="1.4" fill="none" opacity=".75"/>
+    <path d="M-11 -12 Q-16 -4 -15 4" stroke="#d8b494" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M11 -12 Q16 -4 15 4" stroke="#d8b494" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- 潦倒新停浊酒杯：地上的酒杯（倾） -->
+  <g transform="translate(122 520) rotate(72)">
+    <path d="M-8 0 Q-7 6 0 6 Q7 6 8 0 Z" fill="#d8d4c4"/>
+    <ellipse cx="0" cy="0" rx="8" ry="2.2" fill="#e8e4d4"/>
+  </g>
+  <ellipse cx="126" cy="530" rx="14" ry="4" fill="#8a7a5e" opacity=".3"/>
+  <!-- 近景枯草 -->
+  <g stroke="#8a8460" stroke-width="1.7" fill="none" opacity=".6" stroke-linecap="round">
+    <path d="M160 578 q-2 -16 3 -22"/><path d="M174 580 q3 -14 -2 -20"/>
+    <path d="M340 586 q-2 -16 3 -22"/>
+  </g>
+</svg>

@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky53" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e0ebe6"/>
+      <stop offset=".32" stop-color="#e8eee5"/>
+      <stop offset=".62" stop-color="#eeeade"/>
+      <stop offset="1" stop-color="#ddd8c6"/>
+    </linearGradient>
+    <linearGradient id="pool53" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a8cdc8"/>
+      <stop offset=".45" stop-color="#8fbab8"/>
+      <stop offset="1" stop-color="#789fa2"/>
+    </linearGradient>
+    <linearGradient id="bank53" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b8c79a"/>
+      <stop offset="1" stop-color="#98aa7e"/>
+    </linearGradient>
+    <radialGradient id="petal53" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f6c8d4" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#f6c8d4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="peach53" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2bccb"/>
+      <stop offset="1" stop-color="#e69aae"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#sky53)"/>
+
+  <!-- 远岸（桃花林，粉色云霞） -->
+  <g opacity=".65">
+    <ellipse cx="70" cy="300" rx="42" ry="22" fill="url(#peach53)"/>
+    <ellipse cx="132" cy="292" rx="36" ry="19" fill="url(#peach53)"/>
+    <ellipse cx="196" cy="300" rx="30" ry="16" fill="#f0bcc8"/>
+    <ellipse cx="300" cy="296" rx="38" ry="20" fill="url(#peach53)"/>
+    <ellipse cx="362" cy="304" rx="32" ry="17" fill="#f0bcc8"/>
+  </g>
+  <!-- 桃树树干 -->
+  <g stroke="#7d6a52" stroke-width="2.4" fill="none" opacity=".5" stroke-linecap="round">
+    <path d="M70 316 Q68 330 66 342"/>
+    <path d="M132 308 Q130 326 128 340"/>
+    <path d="M300 312 Q298 328 296 342"/>
+  </g>
+
+  <!-- 潭水 -->
+  <path d="M0 344 L400 336 L400 600 L0 600 Z" fill="url(#pool53)"/>
+  <g stroke="#dcf0ec" stroke-width="1.4" fill="none" opacity=".5" stroke-linecap="round">
+    <path d="M24 368 q20 -5 40 0 t40 0"/>
+    <path d="M264 382 q18 -4 36 0 t36 0"/>
+    <path d="M72 416 q22 -6 44 0 t44 0" opacity=".72"/>
+    <path d="M244 446 q18 -5 36 0 t36 0" opacity=".66"/>
+    <path d="M28 506 q24 -6 48 0 t48 0" opacity=".55"/>
+  </g>
+
+  <!-- 桃花潭水深千尺：潭水深色（深处渐暗） -->
+  <ellipse cx="200" cy="470" rx="150" ry="80" fill="#4a7480" opacity=".22"/>
+  <ellipse cx="200" cy="486" rx="110" ry="52" fill="#3f6874" opacity=".16"/>
+
+  <!-- 岸边的桃花枝（近景右上） -->
+  <g transform="translate(330 300)">
+    <path d="M0 50 C6 26 14 6 26 -10" stroke="#7d6a52" stroke-width="4.6" fill="none" stroke-linecap="round"/>
+    <path d="M14 14 C24 8 34 4 44 2" stroke="#7d6a52" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <g fill="url(#peach53)">
+      <g transform="translate(44 0) scale(.82)">
+        <circle cx="0" cy="-6.4" r="6"/><circle cx="6.2" cy="-2" r="6"/><circle cx="4" cy="5.6" r="6"/>
+        <circle cx="-4" cy="5.6" r="6"/><circle cx="-6.2" cy="-2" r="6"/>
+      </g>
+      <g transform="translate(24 -12) scale(.72)">
+        <circle cx="0" cy="-6.4" r="6"/><circle cx="6.2" cy="-2" r="6"/><circle cx="4" cy="5.6" r="6"/>
+        <circle cx="-4" cy="5.6" r="6"/>
+      </g>
+      <g transform="translate(26 24) scale(.6)">
+        <circle cx="0" cy="-6.4" r="6"/><circle cx="6.2" cy="-2" r="6"/><circle cx="4" cy="5.6" r="6"/>
+      </g>
+    </g>
+    <g fill="#f8dae2" opacity=".8">
+      <circle cx="44" cy="0" r="2.2"/><circle cx="24" cy="-12" r="1.8"/>
+    </g>
+  </g>
+
+  <!-- 花瓣飘落水面 -->
+  <g fill="#f2bccb" opacity=".8">
+    <ellipse cx="252" cy="400" rx="4.4" ry="2.8" transform="rotate(-24 252 400)"/>
+    <ellipse cx="222" cy="432" rx="3.8" ry="2.4" transform="rotate(18 222 432)"/>
+    <ellipse cx="272" cy="466" rx="4" ry="2.6" transform="rotate(-12 272 466)"/>
+    <ellipse cx="186" cy="490" rx="3.6" ry="2.2" transform="rotate(26 186 490)"/>
+    <ellipse cx="240" cy="534" rx="3.4" ry="2.2" transform="rotate(-16 240 534)"/>
+  </g>
+
+  <!-- 岸（左） -->
+  <path d="M0 344 Q40 336 88 348 Q120 358 140 386 Q96 420 60 470 L0 470 Z" fill="url(#bank53)" opacity=".85"/>
+  <path d="M0 470 Q40 452 84 468 Q120 482 140 510 Q96 552 52 600 L0 600 Z" fill="url(#bank53)" opacity=".8"/>
+  <g stroke="#8a9c6c" stroke-width="1.8" fill="none" opacity=".65" stroke-linecap="round">
+    <path d="M34 470 q-2 -16 3 -22"/>
+    <path d="M48 474 q3 -14 -2 -20"/>
+    <path d="M84 520 q-2 -16 3 -22"/>
+    <path d="M98 524 q3 -14 -2 -20"/>
+  </g>
+
+  <!-- 汪伦踏歌相送：岸边踏歌的人（三四人，有动作） -->
+  <g transform="translate(88 400)">
+    <ellipse cx="0" cy="46" rx="42" ry="8" fill="#5d6b58" opacity=".22"/>
+    <!-- 人一（抬手，正在踏歌） -->
+    <g transform="translate(-22 0)">
+      <circle cx="0" cy="-22" r="7" fill="#d8b494"/>
+      <path d="M-7 -25 Q-8 -32 -1 -33 Q6 -33 8 -26 Q2 -29 -3 -28 Q-6 -27 -7 -25 Z" fill="#3f3a33"/>
+      <path d="M-8 -14 Q0 -18 8 -14 L9 12 Q0 16 -9 12 Z" fill="#7d8a96"/>
+      <path d="M-8 12 Q-10 24 -9 34 Q0 37 9 34 Q10 24 8 12 Z" fill="#6b7885"/>
+      <!-- 抬起的手 -->
+      <path d="M8 -10 Q14 -20 12 -28" stroke="#d8b494" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      <!-- 另一手 -->
+      <path d="M-8 -10 Q-14 -2 -13 4" stroke="#d8b494" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- 迈步的腿 -->
+      <path d="M-4 34 Q-10 38 -14 40" stroke="#5d5548" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M4 34 Q10 38 14 40" stroke="#5d5548" stroke-width="3.2" stroke-linecap="round"/>
+    </g>
+    <!-- 人二 -->
+    <g transform="translate(6 4) scale(.94)">
+      <circle cx="0" cy="-22" r="6.8" fill="#cfab88"/>
+      <path d="M-7 -25 Q-8 -32 -1 -33 Q6 -33 8 -26 Q2 -29 -3 -28 Q-6 -27 -7 -25 Z" fill="#3f3a33"/>
+      <path d="M-8 -14 Q0 -18 8 -14 L9 12 Q0 16 -9 12 Z" fill="#8a8272"/>
+      <path d="M-8 12 Q-10 24 -9 34 Q0 37 9 34 Q10 24 8 12 Z" fill="#787060"/>
+      <path d="M7 -10 Q13 -18 15 -24" stroke="#cfab88" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M-7 -10 Q-13 -2 -12 4" stroke="#cfab88" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- 人三（较远） -->
+    <g transform="translate(32 10) scale(.82)">
+      <circle cx="0" cy="-22" r="6.8" fill="#c9a184"/>
+      <path d="M-7 -25 Q-8 -32 -1 -33 Q6 -33 8 -26 Q2 -29 -3 -28 Q-6 -27 -7 -25 Z" fill="#3f3a33"/>
+      <path d="M-8 -14 Q0 -18 8 -14 L9 12 Q0 16 -9 12 Z" fill="#7d8a96"/>
+      <path d="M-8 12 Q-10 24 -9 34 Q0 37 9 34 Q10 24 8 12 Z" fill="#6b7885"/>
+    </g>
+    <!-- 踏歌的节奏线（脚下） -->
+    <g stroke="#cfd8c0" fill="none" opacity=".5" stroke-linecap="round">
+      <path d="M-34 46 q8 -3 16 0" stroke-width="1.6"/>
+      <path d="M-6 50 q8 -3 16 0" stroke-width="1.4" opacity=".7"/>
+      <path d="M22 54 q7 -3 14 0" stroke-width="1.2" opacity=".5"/>
+    </g>
+  </g>
+
+  <!-- 李白乘舟将欲行：舟（右上，即将离岸） -->
+  <g transform="translate(268 386)">
+    <ellipse cx="0" cy="16" rx="46" ry="7" fill="#7d9ba2" opacity=".28"/>
+    <path d="M-40 2 Q-32 14 -12 17 Q10 20 28 14 Q40 9 44 0 Q22 8 0 8 Q-22 8 -40 2 Z" fill="#6b5442"/>
+    <path d="M-40 2 Q-20 -4 0 -3 Q22 -2 44 0 Q20 -1 0 -1 Q-20 -1 -40 2 Z" fill="#8d7659"/>
+    <!-- 篷 -->
+    <path d="M-20 -3 Q-6 -20 10 -3 Z" fill="#5c4c3a"/>
+    <!-- 舟上人（李白，回首） -->
+    <g transform="translate(16 -6)">
+      <circle cx="0" cy="-16" r="6" fill="#d8b494"/>
+      <path d="M-6 -19 Q-7 -25 -1 -26 Q5 -26 7 -20 Q2 -23 -2 -22 Q-5 -21 -6 -19 Z" fill="#3f3a33"/>
+      <path d="M-7 -9 Q0 -13 7 -9 L7 8 Q0 11 -7 8 Z" fill="#e8e0cc"/>
+      <!-- 回首抬袖 -->
+      <path d="M6 -6 Q12 -12 10 -18" stroke="#d8b494" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- 水波连接舟与岸 -->
+  <g stroke="#e4f4f0" stroke-width="1.4" fill="none" opacity=".5" stroke-linecap="round">
+    <path d="M160 412 q22 -6 44 0"/>
+    <path d="M188 428 q20 -5 40 0" opacity=".75"/>
+  </g>
+</svg>

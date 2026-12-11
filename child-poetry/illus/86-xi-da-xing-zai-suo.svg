@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky86" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dfe0d0"/>
+      <stop offset=".28" stop-color="#e6e2cc"/>
+      <stop offset=".54" stop-color="#e8d8ac"/>
+      <stop offset=".74" stop-color="#e0c294"/>
+      <stop offset="1" stop-color="#c4a87c"/>
+    </linearGradient>
+    <radialGradient id="sun86" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff4cc" stop-opacity=".9"/>
+      <stop offset=".4" stop-color="#ffd28a" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#ffd28a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="road86" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cbbd9c"/>
+      <stop offset="1" stop-color="#ac9c78"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#sky86)"/>
+  <!-- 眼穿当落日：落日悬于天际 -->
+  <circle cx="196" cy="330" r="150" fill="url(#sun86)"/>
+  <circle cx="196" cy="330" r="30" fill="#ffd79a" opacity=".92"/>
+  <!-- 远山 -->
+  <path d="M0 336 Q52 316 104 330 Q156 312 208 328 Q260 312 312 328 Q352 320 400 322 L400 352 L0 352 Z" fill="#b0a084" opacity=".42"/>
+  <!-- 岐阳方向（远方的城郭，极淡） -->
+  <g opacity=".24">
+    <path d="M296 314 L344 314 L344 330 L296 330 Z" fill="#8a7a60"/>
+    <path d="M290 315 L320 302 L350 315 Z" fill="#6d5f4a"/>
+  </g>
+  <!-- 地面与道 -->
+  <path d="M0 352 L400 348 L400 600 L0 600 Z" fill="url(#road86)"/>
+  <path d="M178 600 Q196 500 208 400 Q214 372 212 352 L238 352 Q234 374 228 402 Q216 502 204 600 Z" fill="#dbcfb2" opacity=".42"/>
+  <!-- 诗人（仰望落日，等待音信） -->
+  <g transform="translate(160 442)">
+    <ellipse cx="0" cy="60" rx="30" ry="6.2" fill="#9a8f70" opacity=".24"/>
+    <path d="M-14 16 Q-19 -8 -6 -22 Q0 -27 6 -22 Q18 -8 13 16 Q0 20 -14 16 Z" fill="#8a8a76"/>
+    <path d="M-14 16 Q-17 30 -16 44 Q0 48 16 44 Q17 30 13 16 Z" fill="#7a7a66"/>
+    <!-- 头（仰） -->
+    <circle cx="2" cy="-30" r="8.4" fill="#d4b190"/>
+    <path d="M-6 -34 Q-7 -41 0 -42 Q8 -42 9 -35 Q2 -39 -3 -38 Q-6 -37 -6 -34 Z" fill="#3f3a33"/>
+    <circle cx="2" cy="-43" r="4" fill="#3f3a33"/>
+    <!-- 眼（望穿） -->
+    <circle cx="6" cy="-31" r="1.1" fill="#3a3230"/>
+    <!-- 抬手遮阳远望 -->
+    <path d="M11 -12 Q18 -22 20 -30" stroke="#d4b190" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <path d="M-11 -10 Q-15 -2 -14 6" stroke="#d4b190" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- 寒灰（心死如灰）：脚边一小堆冷灰 -->
+  <g transform="translate(224 502)">
+    <ellipse cx="0" cy="0" rx="26" ry="7" fill="#8a8478" opacity=".55"/>
+    <path d="M-20 -2 Q-10 -8 0 -6 Q12 -8 20 -2 Q10 4 0 3 Q-10 4 -20 -2 Z" fill="#6d6a62" opacity=".7"/>
+    <g fill="#9a958a" opacity=".5">
+      <circle cx="-8" cy="-2" r="1.8"/><circle cx="4" cy="-4" r="1.4"/><circle cx="12" cy="-1" r="1.2"/>
+    </g>
+  </g>
+  <!-- 近景枯草 -->
+  <g stroke="#9a8e68" stroke-width="1.7" fill="none" opacity=".55" stroke-linecap="round">
+    <path d="M40 570 q-2 -16 3 -22"/><path d="M56 572 q3 -14 -2 -20"/>
+    <path d="M350 584 q-2 -16 3 -22"/>
+  </g>
+</svg>

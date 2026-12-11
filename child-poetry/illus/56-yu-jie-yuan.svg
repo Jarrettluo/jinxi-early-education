@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="night56" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2436"/>
+      <stop offset=".28" stop-color="#26314a"/>
+      <stop offset=".54" stop-color="#38405a"/>
+      <stop offset=".76" stop-color="#4a4658"/>
+      <stop offset="1" stop-color="#2e2c3a"/>
+    </linearGradient>
+    <radialGradient id="moon56" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff4d2" stop-opacity=".58"/>
+      <stop offset=".4" stop-color="#e8dcb0" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#e8dcb0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="step56" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9aa0a8"/>
+      <stop offset="1" stop-color="#6b7280"/>
+    </linearGradient>
+    <linearGradient id="veil56" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dfe6ee" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#dfe6ee" stop-opacity=".08"/>
+    </linearGradient>
+    <radialGradient id="dew56" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#night56)"/>
+
+  <!-- 玲珑望秋月 -->
+  <circle cx="204" cy="128" r="104" fill="url(#moon56)"/>
+  <circle cx="204" cy="128" r="30" fill="#fdf4da" opacity=".95"/>
+  <g fill="#eee2bd" opacity=".35">
+    <circle cx="196" cy="120" r="5"/>
+    <circle cx="214" cy="138" r="3.4"/>
+  </g>
+  <g fill="#e6eef7" opacity=".45">
+    <circle cx="58" cy="66" r="1.4"/>
+    <circle cx="120" cy="102" r="1.2"/>
+    <circle cx="330" cy="78" r="1.2"/>
+    <circle cx="364" cy="152" r="1.3"/>
+  </g>
+
+  <!-- 玉阶（白石台阶，向前延伸到画面外） -->
+  <g>
+    <path d="M0 470 L400 462 L400 600 L0 600 Z" fill="#3a3f4c" opacity=".6"/>
+    <g fill="none" stroke="#7d8494" stroke-width="1.2" opacity=".45">
+      <path d="M-20 486 L420 478"/>
+      <path d="M-20 510 L420 502"/>
+      <path d="M-20 542 L420 534"/>
+      <path d="M-20 580 L420 572"/>
+      <path d="M60 478 L48 600M160 474 L152 600M260 470 L256 600M356 466 L360 600" opacity=".3"/>
+    </g>
+    <!-- 玉阶受月照的亮面（左段） -->
+    <path d="M-20 470 L200 466 L196 486 L-20 490 Z" fill="url(#step56)" opacity=".3"/>
+    <path d="M-20 490 L196 486 L192 510 L-20 514 Z" fill="url(#step56)" opacity=".24"/>
+  </g>
+
+  <!-- 玉阶生白露：阶上白露（点滴） -->
+  <g>
+    <g transform="translate(84 478)"><circle cx="0" cy="0" r="4" fill="url(#dew56)"/><circle cx="0" cy="0" r="2.4" fill="#eaf3fa" opacity=".9"/><circle cx="-0.7" cy="-0.7" r="0.7" fill="#fff"/></g>
+    <g transform="translate(142 482)"><circle cx="0" cy="0" r="3.2" fill="url(#dew56)"/><circle cx="0" cy="0" r="1.9" fill="#eaf3fa" opacity=".85"/></g>
+    <g transform="translate(52 502)"><circle cx="0" cy="0" r="3.6" fill="url(#dew56)"/><circle cx="0" cy="0" r="2.1" fill="#eaf3fa" opacity=".88"/></g>
+    <g transform="translate(112 506)"><circle cx="0" cy="0" r="2.8" fill="url(#dew56)"/></g>
+    <g transform="translate(28 524)"><circle cx="0" cy="0" r="3" fill="url(#dew56)"/></g>
+  </g>
+
+  <!-- 夜久侵罗袜：露湿的裙裾（下摆） -->
+  <g transform="translate(198 380)">
+    <!-- 长裙 -->
+    <path d="M-26 90 Q-30 30 -18 -6 Q-8 -24 4 -18 Q18 -8 20 20 Q24 56 20 90 Q0 98 -26 90 Z" fill="#6d5a70" opacity=".92"/>
+    <path d="M-26 90 Q-30 30 -18 -6 Q-12 -16 -6 -18 Q-14 20 -10 88 Z" fill="#7d6a80" opacity=".85"/>
+    <!-- 裙摆（拖在阶上，湿痕） -->
+    <path d="M-26 90 Q-4 100 20 90 Q10 104 -8 106 Q-22 104 -26 90 Z" fill="#5f4e62"/>
+    <!-- 湿痕（下摆颜色更深） -->
+    <path d="M-24 84 Q-2 94 18 84 Q14 98 -6 100 Q-20 96 -24 84 Z" fill="#4a3c50" opacity=".55"/>
+    <!-- 裙褶 -->
+    <g stroke="#5a4a5e" stroke-width="1.2" fill="none" opacity=".6">
+      <path d="M-14 10 Q-10 44 -12 84"/>
+      <path d="M2 0 Q4 40 2 86"/>
+      <path d="M14 12 Q16 46 14 84"/>
+    </g>
+    <!-- 腰带 -->
+    <path d="M-20 4 Q0 10 20 4" stroke="#8a6a55" stroke-width="3" fill="none"/>
+    <!-- 上身 -->
+    <path d="M-18 -6 Q-20 -40 -10 -58 Q0 -66 10 -58 Q20 -40 18 -6 Q0 2 -18 -6 Z" fill="#7d6a80"/>
+    <!-- 头（望月） -->
+    <circle cx="2" cy="-70" r="10" fill="#d8b89a"/>
+    <!-- 发髻 -->
+    <path d="M-8 -74 Q-9 -84 0 -86 Q10 -86 12 -76 Q4 -80 -2 -79 Q-6 -78 -8 -74 Z" fill="#2c2630"/>
+    <circle cx="2" cy="-88" r="5.4" fill="#2c2630"/>
+    <path d="M10 -86 Q16 -78 14 -68" stroke="#2c2630" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <!-- 仰望的眼 -->
+    <circle cx="7" cy="-71" r="1.1" fill="#3a3230"/>
+    <!-- 抬手（欲下帘 / 望月） -->
+    <path d="M16 -50 Q22 -58 20 -64" stroke="#d8b89a" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    <path d="M-16 -46 Q-20 -38 -19 -30" stroke="#d8b89a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- 却下水晶帘：水晶帘（半卷，垂在右侧） -->
+  <g transform="translate(316 132)">
+    <!-- 帘杆 -->
+    <path d="M-56 0 L56 0" stroke="#8a94a8" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M-58 0 Q-62 4 -62 10" stroke="#8a94a8" stroke-width="2.2" fill="none"/>
+    <!-- 帘珠串（水晶，透亮） -->
+    <g stroke="#cfe0ee" stroke-width="1.2" fill="none" opacity=".55">
+      <path d="M-48 2 V150"/><path d="M-36 2 V166"/><path d="M-24 2 V142"/>
+      <path d="M-12 2 V158"/><path d="M0 2 V176"/><path d="M12 2 V148"/>
+      <path d="M24 2 V164"/><path d="M36 2 V140"/><path d="M48 2 V152"/>
+    </g>
+    <!-- 珠粒 -->
+    <g fill="#dfeaf4" opacity=".75">
+      <circle cx="-48" cy="30" r="1.8"/><circle cx="-48" cy="62" r="1.8"/><circle cx="-48" cy="94" r="1.8"/><circle cx="-48" cy="126" r="1.8"/>
+      <circle cx="-36" cy="46" r="1.8"/><circle cx="-36" cy="78" r="1.8"/><circle cx="-36" cy="110" r="1.8"/><circle cx="-36" cy="142" r="1.8"/>
+      <circle cx="-24" cy="34" r="1.8"/><circle cx="-24" cy="66" r="1.8"/><circle cx="-24" cy="98" r="1.8"/><circle cx="-24" cy="130" r="1.8"/>
+      <circle cx="-12" cy="42" r="1.8"/><circle cx="-12" cy="74" r="1.8"/><circle cx="-12" cy="106" r="1.8"/><circle cx="-12" cy="138" r="1.8"/>
+      <circle cx="0" cy="38" r="1.8"/><circle cx="0" cy="70" r="1.8"/><circle cx="0" cy="102" r="1.8"/><circle cx="0" cy="134" r="1.8"/><circle cx="0" cy="166" r="1.8"/>
+      <circle cx="12" cy="48" r="1.8"/><circle cx="12" cy="80" r="1.8"/><circle cx="12" cy="112" r="1.8"/><circle cx="12" cy="144" r="1.8"/>
+      <circle cx="24" cy="40" r="1.8"/><circle cx="24" cy="72" r="1.8"/><circle cx="24" cy="104" r="1.8"/><circle cx="24" cy="136" r="1.8"/>
+      <circle cx="36" cy="36" r="1.8"/><circle cx="36" cy="68" r="1.8"/><circle cx="36" cy="100" r="1.8"/><circle cx="36" cy="132" r="1.8"/>
+      <circle cx="48" cy="44" r="1.8"/><circle cx="48" cy="76" r="1.8"/><circle cx="48" cy="108" r="1.8"/><circle cx="48" cy="140" r="1.8"/>
+    </g>
+    <!-- 帘的光泽 -->
+    <path d="M-40 10 Q-36 70 -38 130" stroke="#ffffff" stroke-width="3" fill="none" opacity=".16" stroke-linecap="round"/>
+    <path d="M14 12 Q18 76 16 140" stroke="#ffffff" stroke-width="2.4" fill="none" opacity=".12" stroke-linecap="round"/>
+  </g>
+
+  <!-- 夜色暗角 -->
+  <path d="M0 0 L400 0 L400 48 L0 70 Z" fill="#141a26" opacity=".42"/>
+  <path d="M0 574 L400 562 L400 600 L0 600 Z" fill="#141a26" opacity=".45"/>
+</svg>

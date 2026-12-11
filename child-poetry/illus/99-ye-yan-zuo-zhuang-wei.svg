@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="room99" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2e2a34"/>
+      <stop offset=".34" stop-color="#3d3640"/>
+      <stop offset=".66" stop-color="#4a3d3a"/>
+      <stop offset="1" stop-color="#2c2420"/>
+    </linearGradient>
+    <radialGradient id="lamp99" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffd68a" stop-opacity=".9"/>
+      <stop offset=".3" stop-color="#f2ac5e" stop-opacity=".4"/>
+      <stop offset=".66" stop-color="#e08c3c" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#e08c3c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="table99" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a5c3e"/>
+      <stop offset="1" stop-color="#523a27"/>
+    </linearGradient>
+    <linearGradient id="silk99" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9bcd0"/>
+      <stop offset="1" stop-color="#a89ab4"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#room99)"/>
+  <circle cx="200" cy="310" r="210" fill="url(#lamp99)"/>
+  <!-- 夜宴案 -->
+  <g>
+    <rect x="40" y="404" width="320" height="14" rx="3" fill="url(#table99)"/>
+    <rect x="40" y="418" width="320" height="9" fill="#3f2c1d"/>
+    <g stroke="#3a2919" stroke-width="9" stroke-linecap="round">
+      <path d="M76 427v84M324 427v84"/>
+    </g>
+    <path d="M46 405 L354 405" stroke="#9a7a52" stroke-width="1.4" opacity=".5"/>
+  </g>
+  <!-- 百重且解：解下的衣带/佩饰（挂在架） -->
+  <g transform="translate(66 356)">
+    <!-- 衣架 -->
+    <path d="M0 0 L0 44M0 0 L-16 8M0 0 L16 8" stroke="#6d5a45" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-16 8 Q0 12 16 8" stroke="#6d5a45" stroke-width="2.2" fill="none"/>
+    <!-- 挂着的衣带 -->
+    <path d="M-10 9 Q-14 22 -10 34" stroke="url(#silk99)" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M2 11 Q-2 24 2 36" stroke="#b8aec4" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    <!-- 玉佩 -->
+    <circle cx="-10" cy="38" r="4.4" fill="#c9dcd8" opacity=".85"/>
+    <circle cx="-10" cy="38" r="2" fill="#e8f2f0" opacity=".7"/>
+  </g>
+  <!-- 一杯相对无：对饮的两人 -->
+  <g>
+    <!-- 左客 -->
+    <g transform="translate(140 380)">
+      <circle cx="0" cy="-24" r="8" fill="#d8b494"/>
+      <path d="M-6 -28 Q-7 -35 0 -36 Q7 -36 8 -29 Q2 -33 -3 -32 Q-5 -31 -6 -28 Z" fill="#3f3a33"/>
+      <circle cx="0" cy="-37" r="3.6" fill="#3f3a33"/>
+      <path d="M-9 -16 Q0 -20 9 -16 L9 6 Q0 10 -9 6 Z" fill="#8a8090"/>
+      <path d="M-4 -16 Q0 -12 4 -16" stroke="#6d6474" stroke-width="1.6" fill="none"/>
+      <!-- 举杯 -->
+      <path d="M9 -8 Q16 -14 18 -22" stroke="#d8b494" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g transform="translate(19 -24)">
+        <path d="M-5 0 Q-4 5 0 5 Q4 5 5 0 Z" fill="#e8e0cc"/>
+        <ellipse cx="0" cy="0" rx="5" ry="1.6" fill="#f6ecd6"/>
+      </g>
+    </g>
+    <!-- 右客 -->
+    <g transform="translate(262 380) scale(.98)">
+      <circle cx="0" cy="-24" r="7.8" fill="#d0ac88"/>
+      <path d="M-6 -28 Q-7 -35 0 -36 Q7 -36 8 -29 Q2 -33 -3 -32 Q-5 -31 -6 -28 Z" fill="#3f3a33"/>
+      <circle cx="0" cy="-37" r="3.4" fill="#3f3a33"/>
+      <path d="M-9 -16 Q0 -20 9 -16 L9 6 Q0 10 -9 6 Z" fill="#7d8a96"/>
+      <!-- 举杯 -->
+      <path d="M-9 -8 Q-16 -14 -18 -22" stroke="#d0ac88" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g transform="translate(-19 -24)">
+        <path d="M-5 0 Q-4 5 0 5 Q4 5 5 0 Z" fill="#e8e0cc"/>
+        <ellipse cx="0" cy="0" rx="5" ry="1.6" fill="#f6ecd6"/>
+      </g>
+    </g>
+  </g>
+  <!-- 案上：酒壶、菜盘、烛 -->
+  <g>
+    <g transform="translate(200 380)">
+      <ellipse cx="0" cy="24" rx="20" ry="4.4" fill="#1a120a" opacity=".5"/>
+      <path d="M-14 20 C-17 10 -17 0 -7 -5 C-2 -7 2 -7 7 -5 C17 0 17 10 14 20 Z" fill="#9a8455"/>
+      <path d="M-14 20 C-16 11 -16 1 -7 -3 C-3 -5 0 -5 0 -5 L0 20 Z" fill="#b09a6a"/>
+      <path d="M-5 -4 L-5 -9 L5 -9 L5 -4 Z" fill="#9a8455"/>
+      <ellipse cx="0" cy="-9" rx="6" ry="2" fill="#7d6a45"/>
+      <path d="M14 6 C20 2 22 -4 22 -10 L18 -11 C18 -6 15 -2 10 1 Z" fill="#9a8455"/>
+    </g>
+    <g transform="translate(120 396)">
+      <ellipse cx="0" cy="0" rx="22" ry="6" fill="#c9bda0"/>
+      <ellipse cx="0" cy="-1" rx="17" ry="4.2" fill="#ddd2b8"/>
+      <g fill="#b8703c" opacity=".8">
+        <circle cx="-6" cy="-2" r="2.8"/>
+        <circle cx="1" cy="-3" r="3"/>
+        <circle cx="7" cy="-2" r="2.4"/>
+      </g>
+    </g>
+    <g transform="translate(280 396)">
+      <ellipse cx="0" cy="0" rx="22" ry="6" fill="#c9bda0"/>
+      <ellipse cx="0" cy="-1" rx="17" ry="4.2" fill="#ddd2b8"/>
+      <g fill="#8fa868" opacity=".8">
+        <ellipse cx="-5" cy="-2" rx="4.4" ry="3"/>
+        <ellipse cx="5" cy="-2" rx="4" ry="2.8"/>
+      </g>
+    </g>
+    <!-- 烛台 -->
+    <g transform="translate(338 374)">
+      <ellipse cx="0" cy="30" rx="14" ry="3.6" fill="#1a120a" opacity=".5"/>
+      <path d="M-9 28 Q-8 16 -4 10 L4 10 Q8 16 9 28 Z" fill="#b8935c"/>
+      <rect x="-2" y="0" width="4" height="11" fill="#f2e8cf"/>
+      <ellipse cx="0" cy="-2" rx="3.6" ry="5.6" fill="#ffd68a"/>
+      <ellipse cx="0" cy="-3" rx="1.8" ry="3" fill="#fff6d8"/>
+      <circle cx="0" cy="-2" r="32" fill="#ffd68a" opacity=".16"/>
+    </g>
+  </g>
+  <!-- 不作车中趋：窗外夜色（有星有月，车马远去） -->
+  <g>
+    <!-- 窗洞（夜空） -->
+    <rect x="272" y="96" width="112" height="132" fill="#2c3646"/>
+    <rect x="272" y="96" width="112" height="132" fill="#4a5468" opacity=".35"/>
+    <!-- 星 -->
+    <g fill="#e8eef7" opacity=".55">
+      <circle cx="292" cy="118" r="1.3"/>
+      <circle cx="322" cy="132" r="1.1"/>
+      <circle cx="356" cy="112" r="1.2"/>
+      <circle cx="302" cy="158" r="1"/>
+    </g>
+    <!-- 远山影 -->
+    <path d="M272 200 Q300 182 328 196 Q352 184 384 198 L384 220 L272 220 Z" fill="#3a4454" opacity=".7"/>
+    <!-- 窗棂 -->
+    <g fill="none" stroke="#1e1810" stroke-linecap="square">
+      <rect x="272" y="96" width="112" height="132" stroke-width="7"/>
+      <path d="M328 96v132M272 162h112" stroke-width="4"/>
+      <path d="M300 96v132M356 96v132M272 129h112M272 195h112" stroke-width="1.8" opacity=".75"/>
+    </g>
+    <!-- 窗外的车马（远去的小剪影，在地平线上） -->
+    <g transform="translate(338 208) scale(.7)" fill="#242c38" opacity=".75">
+      <path d="M-14 6 L14 6 L12 -6 L-12 -6 Z"/>
+      <path d="M-16 -6 Q0 -13 16 -6" fill="#2c3542"/>
+      <circle cx="-6" cy="9" r="4.4" fill="none" stroke="#242c38" stroke-width="1.8"/>
+      <circle cx="8" cy="9" r="4" fill="none" stroke="#242c38" stroke-width="1.6"/>
+    </g>
+  </g>
+  <!-- 屋内暗角 -->
+  <path d="M0 0 L400 0 L400 44 L0 66 Z" fill="#171218" opacity=".55"/>
+  <path d="M0 576 L400 560 L400 600 L0 600 Z" fill="#171218" opacity=".6"/>
+  <path d="M0 0 L0 600 L28 600 L22 0 Z" fill="#171218" opacity=".4"/>
+</svg>

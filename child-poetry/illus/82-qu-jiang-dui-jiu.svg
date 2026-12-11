@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky82" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dfe4e4"/>
+      <stop offset=".3" stop-color="#e6e6dc"/>
+      <stop offset=".6" stop-color="#eae2cc"/>
+      <stop offset="1" stop-color="#d4cbb0"/>
+    </linearGradient>
+    <linearGradient id="water82" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b3c8c8"/>
+      <stop offset="1" stop-color="#96b0b2"/>
+    </linearGradient>
+    <linearGradient id="palace82" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8cfba"/>
+      <stop offset="1" stop-color="#bcb29a"/>
+    </linearGradient>
+    <linearGradient id="peach82" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4c6d2"/>
+      <stop offset="1" stop-color="#e6a0b2"/>
+    </linearGradient>
+    <radialGradient id="haze82" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#sky82)"/>
+  <!-- 水精宫殿转霏微：远处宫殿（朦胧） -->
+  <g opacity=".42">
+    <rect x="34" y="262" width="86" height="42" fill="url(#palace82)"/>
+    <path d="M26 264 L77 240 L128 264 Z" fill="#6d7080"/>
+    <path d="M26 264 L77 240 L128 264 Z" fill="#6d7080"/>
+    <rect x="52" y="276" width="12" height="16" fill="#8a8f9a"/>
+    <rect x="88" y="276" width="12" height="16" fill="#8a8f9a"/>
+    <rect x="240" y="266" width="72" height="38" fill="url(#palace82)"/>
+    <path d="M234 268 L276 246 L318 268 Z" fill="#6d7080"/>
+  </g>
+  <ellipse cx="200" cy="300" rx="230" ry="26" fill="url(#haze82)"/>
+  <!-- 苑外江头坐不归：江 -->
+  <path d="M0 310 L400 304 L400 600 L0 600 Z" fill="url(#water82)"/>
+  <g stroke="#e0eeee" stroke-width="1.4" fill="none" opacity=".45" stroke-linecap="round">
+    <path d="M24 342 q20 -5 40 0 t40 0"/>
+    <path d="M264 356 q18 -4 36 0 t36 0"/>
+    <path d="M76 390 q22 -6 44 0 t44 0" opacity=".66"/>
+    <path d="M244 424 q18 -5 36 0 t36 0" opacity=".58"/>
+  </g>
+  <!-- 桃花细逐杨花落：桃花与杨花（柳絮）交错飘落 -->
+  <g fill="#eeb0c0" opacity=".82">
+    <ellipse cx="60" cy="152" rx="4.2" ry="2.8" transform="rotate(-24 60 152)"/>
+    <ellipse cx="128" cy="136" rx="3.8" ry="2.4" transform="rotate(16 128 136)"/>
+    <ellipse cx="196" cy="164" rx="4" ry="2.6" transform="rotate(-14 196 164)"/>
+    <ellipse cx="262" cy="142" rx="3.6" ry="2.2" transform="rotate(22 262 142)"/>
+    <ellipse cx="324" cy="170" rx="3.4" ry="2.2" transform="rotate(-18 324 170)"/>
+    <ellipse cx="98" cy="206" rx="3.2" ry="2" transform="rotate(12 98 206)"/>
+    <ellipse cx="238" cy="212" rx="3" ry="2" transform="rotate(-20 238 212)"/>
+  </g>
+  <g fill="#fafaf4" opacity=".8">
+    <circle cx="94" cy="140" r="4"/><circle cx="162" cy="122" r="3.4"/>
+    <circle cx="228" cy="150" r="3.8"/><circle cx="290" cy="128" r="3.2"/>
+    <circle cx="352" cy="158" r="3.6"/><circle cx="70" cy="182" r="3"/>
+    <circle cx="140" cy="190" r="3.2"/><circle cx="206" cy="200" r="2.8"/>
+    <circle cx="296" cy="204" r="2.6"/><circle cx="176" cy="250" r="2.8"/>
+    <circle cx="258" cy="244" r="2.6"/>
+  </g>
+  <!-- 黄鸟时兼白鸟飞：黄鸟与白鸟 -->
+  <g>
+    <!-- 黄鸟 -->
+    <g transform="translate(112 276)">
+      <ellipse cx="0" cy="0" rx="10" ry="6.8" transform="rotate(-10 0 0)" fill="#e7b93f"/>
+      <path d="M-5 2 L-18 8 L-15 0 Z" fill="#d3a235"/>
+      <circle cx="9" cy="-5" r="4.8" fill="#eec24a"/>
+      <path d="M13 -5.4 L19 -3.8 L13 -2.2 Z" fill="#c9882c"/>
+      <circle cx="11" cy="-5.6" r="1.1" fill="#2c241b"/>
+      <path d="M-4 -4 Q3 -9 9 -4 Q3 0 -3 -2 Z" fill="#cf9a30" opacity=".9"/>
+    </g>
+    <!-- 白鸟 -->
+    <g transform="translate(276 258) scale(.9)">
+      <path d="M-14 0 Q-6 -4 0 -1.2 Q6 -4 14 0 Q6 2 0 .8 Q-6 2 -14 0 Z" fill="#fbfdfd" stroke="#dfe8ea" stroke-width=".8"/>
+      <ellipse cx="0" cy=".8" rx="4.4" ry="2.4" fill="#fbfdfd"/>
+      <circle cx="0" cy="-1" r="1.8" fill="#fbfdfd"/>
+      <path d="M0 .8 L-3 7 M0 .8 L3 7" stroke="#e8f0f2" stroke-width="1"/>
+    </g>
+    <g transform="translate(320 292) scale(.72)">
+      <path d="M-14 0 Q-6 -4 0 -1.2 Q6 -4 14 0 Q6 2 0 .8 Q-6 2 -14 0 Z" fill="#fbfdfd" stroke="#dfe8ea" stroke-width=".8"/>
+    </g>
+  </g>
+  <!-- 近岸垂柳 -->
+  <g transform="translate(30 300)">
+    <path d="M0 60 C4 32 12 8 26 -10" stroke="#7d6a52" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+    <g stroke="#a8c47c" fill="none" stroke-linecap="round">
+      <path d="M24 -8 C36 14 40 40 36 64" stroke-width="1.7"/>
+      <path d="M16 -2 C6 18 2 44 5 66" stroke-width="1.5" opacity=".9"/>
+      <path d="M30 6 C40 24 42 44 38 62" stroke-width="1.3" opacity=".76"/>
+    </g>
+    <g fill="#b8d08c">
+      <ellipse cx="36" cy="66" rx="1.7" ry="4.2" transform="rotate(-4 36 66)"/>
+      <ellipse cx="5" cy="68" rx="1.6" ry="4" transform="rotate(-8 5 68)"/>
+    </g>
+  </g>
+  <!-- 诗人（江边独坐，对酒） -->
+  <g transform="translate(196 470)">
+    <ellipse cx="0" cy="52" rx="32" ry="6.4" fill="#8a8f70" opacity=".2"/>
+    <!-- 坐石 -->
+    <ellipse cx="0" cy="40" rx="34" ry="9" fill="#7d8474" opacity=".5"/>
+    <!-- 坐姿 -->
+    <path d="M-14 32 Q-18 6 -6 -8 Q0 -14 6 -8 Q18 6 14 32 Q0 36 -14 32 Z" fill="#7d8a96"/>
+    <path d="M-14 32 Q-18 38 -16 42 Q0 46 16 42 Q18 38 14 32 Z" fill="#6b7885"/>
+    <!-- 头（低垂） -->
+    <circle cx="0" cy="-16" r="8" fill="#d8b494"/>
+    <path d="M-7 -20 Q-8 -27 -1 -28 Q7 -28 8 -21 Q2 -25 -3 -24 Q-6 -23 -7 -20 Z" fill="#3f3a33"/>
+    <circle cx="0" cy="-28" r="3.8" fill="#3f3a33"/>
+    <!-- 持杯的手 -->
+    <path d="M11 0 Q18 -6 20 -12" stroke="#d8b494" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <g transform="translate(21 -15)">
+      <path d="M-4 0 Q-3 4 0 4 Q3 4 4 0 Z" fill="#e8eed4"/>
+      <ellipse cx="0" cy="0" rx="4" ry="1.4" fill="#f2f6e0"/>
+    </g>
+    <!-- 另一手支膝 -->
+    <path d="M-10 2 Q-14 10 -12 18" stroke="#d8b494" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- 酒壶在旁 -->
+    <g transform="translate(34 28) scale(.8)">
+      <path d="M-9 16 C-11 8 -11 -1 -4 -5 C-1 -7 1 -7 4 -5 C11 -1 11 8 9 16 Z" fill="#8e9a58"/>
+      <ellipse cx="0" cy="16" rx="9" ry="2.4" fill="#7d8849"/>
+      <path d="M4 -4 L4 -8 L-4 -8 L-4 -4 Z" fill="#8e9a58"/>
+      <ellipse cx="0" cy="-8" rx="4" ry="1.6" fill="#6f7a44"/>
+    </g>
+  </g>
+</svg>

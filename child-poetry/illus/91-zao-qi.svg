@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky91" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfd8dc"/>
+      <stop offset=".3" stop-color="#d9ddda"/>
+      <stop offset=".6" stop-color="#e0dcc8"/>
+      <stop offset="1" stop-color="#c8c2a8"/>
+    </linearGradient>
+    <linearGradient id="room91" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9c4b2"/>
+      <stop offset="1" stop-color="#a8a494"/>
+    </linearGradient>
+    <linearGradient id="bed91" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a7458"/>
+      <stop offset="1" stop-color="#6d5a45"/>
+    </linearGradient>
+    <radialGradient id="haze91" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#sky91)"/>
+  <!-- 欲晴又雨 非雾非云：窗外惨淡天 -->
+  <g>
+    <rect x="196" y="96" width="176" height="164" fill="#b8c2c2"/>
+    <rect x="196" y="96" width="176" height="164" fill="#a8b0a8" opacity=".35"/>
+    <!-- 远山淡淡 -->
+    <path d="M196 226 Q240 208 284 222 Q328 206 372 220 L372 250 L196 250 Z" fill="#9aa4a0" opacity=".45"/>
+    <!-- 细雨斜线 -->
+    <g stroke="#c8d4d4" stroke-width="1.1" fill="none" opacity=".45" stroke-linecap="round">
+      <path d="M216 110 L210 138"/><path d="M248 104 L242 132"/><path d="M280 114 L274 142"/>
+      <path d="M312 106 L306 134"/><path d="M344 116 L338 144"/>
+      <path d="M228 160 L222 188"/><path d="M264 154 L258 182"/><path d="M300 164 L294 192"/>
+      <path d="M336 156 L330 184"/>
+    </g>
+    <g fill="none" stroke="#2f2a24" stroke-linecap="square">
+      <rect x="196" y="96" width="176" height="164" stroke-width="7"/>
+      <path d="M284 96v164M196 178h176" stroke-width="4"/>
+      <path d="M240 96v164M328 96v164M196 137h176M196 219h176" stroke-width="1.8" opacity=".7"/>
+    </g>
+  </g>
+  <!-- 屋内 -->
+  <rect x="0" y="0" width="196" height="600" fill="url(#room91)" opacity=".9"/>
+  <rect x="0" y="0" width="400" height="96" fill="#b0aa98" opacity=".55"/>
+  <!-- 榻（高枕未起） -->
+  <g transform="translate(88 384)">
+    <rect x="-72" y="0" width="144" height="14" rx="3" fill="url(#bed91)"/>
+    <rect x="-72" y="14" width="144" height="60" fill="#5d4c3a"/>
+    <rect x="-66" y="18" width="132" height="12" fill="#d8cbb2" opacity=".85"/>
+    <!-- 被子（隆起，人还在睡） -->
+    <path d="M-56 4 Q-20 -28 24 -12 Q56 0 54 14 L-58 14 Q-64 8 -56 4 Z" fill="#a8b4bc"/>
+    <path d="M-52 4 Q-18 -22 22 -8" stroke="#bcc8d0" stroke-width="1.6" fill="none" opacity=".7"/>
+    <g stroke="#8f9aa4" stroke-width="1.2" fill="none" opacity=".5">
+      <path d="M-30 -6 Q-26 4 -28 14"/>
+      <path d="M0 -14 Q4 -4 2 14"/>
+    </g>
+    <!-- 高枕 -->
+    <ellipse cx="-52" cy="-4" rx="20" ry="10" fill="#e2d8c4"/>
+    <!-- 露出的头发（未起身） -->
+    <ellipse cx="-40" cy="-16" rx="12" ry="9" fill="#3a352e"/>
+    <!-- 床脚 -->
+    <g stroke="#3f3222" stroke-width="3">
+      <path d="M-64 74v16M56 74v16"/>
+    </g>
+  </g>
+  <!-- 春来睡足 日高犹眠：窗外的太阳（日高） -->
+  <circle cx="352" cy="76" r="30" fill="#ffe8b8" opacity=".35"/>
+  <!-- 桌上茶（放着） -->
+  <g transform="translate(150 490)">
+    <rect x="-30" y="0" width="60" height="5" rx="1.4" fill="#8a7355"/>
+    <g stroke="#6d5a45" stroke-width="3" stroke-linecap="round">
+      <path d="M-20 5v18M20 5v18"/>
+    </g>
+    <g transform="translate(0 -10)">
+      <path d="M-8 0 Q-10 8 0 8 Q10 8 8 0 Z" fill="#d8dfd0"/>
+      <ellipse cx="0" cy="0" rx="8" ry="2.4" fill="#e8eee0"/>
+    </g>
+  </g>
+  <!-- 近景：垂下的帐幔 -->
+  <path d="M0 0 Q26 60 20 140 L0 148 Z" fill="#b8b0a0" opacity=".55"/>
+</svg>

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky81" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eee4d0"/>
+      <stop offset=".3" stop-color="#f0e2c8"/>
+      <stop offset=".6" stop-color="#e8d9b8"/>
+      <stop offset="1" stop-color="#d2c098"/>
+    </linearGradient>
+    <linearGradient id="water81" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b0c4c0"/>
+      <stop offset="1" stop-color="#94aeae"/>
+    </linearGradient>
+    <linearGradient id="peach81" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6c8d4"/>
+      <stop offset="1" stop-color="#e6a0b2"/>
+    </linearGradient>
+    <radialGradient id="haze81" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff8e8" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#fff8e8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#sky81)"/>
+  <!-- 一片花飞减却春 -->
+  <g fill="url(#peach81)">
+    <g transform="translate(76 132) scale(.7)"><circle cx="0" cy="-6" r="5.6"/><circle cx="5.8" cy="-2" r="5.6"/><circle cx="3.6" cy="5.2" r="5.6"/><circle cx="-3.6" cy="5.2" r="5.6"/><circle cx="-5.8" cy="-2" r="5.6"/></g>
+    <g transform="translate(140 108) scale(.6)"><circle cx="0" cy="-6" r="5.6"/><circle cx="5.8" cy="-2" r="5.6"/><circle cx="3.6" cy="5.2" r="5.6"/><circle cx="-3.6" cy="5.2" r="5.6"/></g>
+    <g transform="translate(212 146) scale(.55)"><circle cx="0" cy="-6" r="5.6"/><circle cx="5.8" cy="-2" r="5.6"/><circle cx="3.6" cy="5.2" r="5.6"/></g>
+  </g>
+  <!-- 风飘万点正愁人：漫天落花 -->
+  <g fill="#eeb0c0" opacity=".8">
+    <ellipse cx="46" cy="190" rx="4.2" ry="2.8" transform="rotate(-26 46 190)"/>
+    <ellipse cx="110" cy="176" rx="3.8" ry="2.4" transform="rotate(18 110 176)"/>
+    <ellipse cx="170" cy="204" rx="4" ry="2.6" transform="rotate(-12 170 204)"/>
+    <ellipse cx="234" cy="184" rx="3.6" ry="2.2" transform="rotate(24 234 184)"/>
+    <ellipse cx="296" cy="212" rx="3.8" ry="2.4" transform="rotate(-18 296 212)"/>
+    <ellipse cx="352" cy="188" rx="3.2" ry="2" transform="rotate(16 352 188)"/>
+    <ellipse cx="78" cy="248" rx="3.4" ry="2.2" transform="rotate(-20 78 248)"/>
+    <ellipse cx="150" cy="264" rx="3.2" ry="2" transform="rotate(14 150 264)"/>
+    <ellipse cx="264" cy="256" rx="3" ry="2" transform="rotate(-24 264 256)"/>
+    <ellipse cx="330" cy="284" rx="3.2" ry="2" transform="rotate(20 330 284)"/>
+  </g>
+  <!-- 曲江（水） -->
+  <path d="M0 340 L400 334 L400 600 L0 600 Z" fill="url(#water81)"/>
+  <ellipse cx="200" cy="340" rx="230" ry="16" fill="url(#haze81)"/>
+  <g stroke="#dfecec" stroke-width="1.4" fill="none" opacity=".45" stroke-linecap="round">
+    <path d="M24 366 q20 -5 40 0 t40 0"/>
+    <path d="M264 380 q18 -4 36 0 t36 0"/>
+    <path d="M76 412 q22 -6 44 0 t44 0" opacity=".68"/>
+    <path d="M244 444 q18 -5 36 0 t36 0" opacity=".6"/>
+  </g>
+  <!-- 且看欲尽花经眼：残花的枝 -->
+  <g transform="translate(310 300)">
+    <path d="M0 60 C-2 34 2 12 12 -6" stroke="#7d6a52" stroke-width="4.4" fill="none" stroke-linecap="round"/>
+    <path d="M8 20 C-4 12 -14 6 -20 -2" stroke="#7d6a52" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <g fill="url(#peach81)">
+      <g transform="translate(-20 -4) scale(.64)"><circle cx="0" cy="-6" r="5.6"/><circle cx="5.8" cy="-2" r="5.6"/><circle cx="3.6" cy="5.2" r="5.6"/><circle cx="-3.6" cy="5.2" r="5.6"/></g>
+      <g transform="translate(12 -8) scale(.58)"><circle cx="0" cy="-6" r="5.6"/><circle cx="5.8" cy="-2" r="5.6"/><circle cx="3.6" cy="5.2" r="5.6"/></g>
+    </g>
+    <!-- 已落尽的花枝（光秃） -->
+    <g stroke="#8a7355" stroke-width="1.6" fill="none" opacity=".7" stroke-linecap="round">
+      <path d="M10 -2 C18 -10 26 -14 34 -18"/>
+      <path d="M14 6 C22 0 28 -2 36 -6"/>
+    </g>
+  </g>
+  <!-- 休厌伤多酒入唇：酒壶与杯 -->
+  <g transform="translate(120 452)">
+    <ellipse cx="0" cy="24" rx="20" ry="4.4" fill="#8a9878" opacity=".3"/>
+    <path d="M-13 20 C-16 10 -16 -2 -6 -7 C-2 -9 2 -9 6 -7 C16 -2 16 10 13 20 Z" fill="#8e9a58"/>
+    <path d="M-13 20 C-15 11 -15 1 -6 -5 C-3 -7 0 -7 0 -7 L0 20 Z" fill="#a3b06a"/>
+    <path d="M-5 -6 L-5 -11 L5 -11 L5 -6 Z" fill="#8e9a58"/>
+    <ellipse cx="0" cy="-11" rx="6" ry="2" fill="#6f7a44"/>
+    <circle cx="0" cy="-14" r="1.8" fill="#6f7a44"/>
+    <path d="M13 0 C19 -3 21 -8 21 -13 L17 -14 C17 -9 14 -5 10 -3 Z" fill="#8e9a58"/>
+    <path d="M-11 -4 C-18 -3 -20 6 -15 12" stroke="#8e9a58" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <!-- 杯 -->
+    <g transform="translate(30 -4)">
+      <path d="M-7 0 Q-6 6 0 6 Q6 6 7 0 Z" fill="#d8dfc0"/>
+      <ellipse cx="0" cy="0" rx="7" ry="2.2" fill="#e8eed4"/>
+      <path d="M-7 0 Q-6 3 0 3 Q6 3 7 0 Z" fill="#a5b06a" opacity=".6"/>
+    </g>
+  </g>
+  <!-- 诗人（独坐，伤春） -->
+  <g transform="translate(212 484)">
+    <ellipse cx="0" cy="40" rx="26" ry="5.2" fill="#8a8f70" opacity=".22"/>
+    <path d="M-12 10 Q-16 -14 -6 -28 Q0 -34 6 -28 Q16 -14 12 10 Q0 14 -12 10 Z" fill="#8a8f7a"/>
+    <path d="M-12 10 Q-15 22 -14 32 Q0 36 14 32 Q15 22 12 10 Z" fill="#787d6a"/>
+    <circle cx="0" cy="-36" r="8" fill="#d8b494"/>
+    <path d="M-7 -40 Q-8 -47 -1 -48 Q7 -48 8 -41 Q2 -45 -3 -44 Q-6 -43 -7 -40 Z" fill="#d8d2c8" opacity=".82"/>
+    <circle cx="0" cy="-48" r="3.8" fill="#cfc8bc"/>
+    <circle cx="4" cy="-37" r="1" fill="#3a3230"/>
+    <path d="M2 -30 Q4 -26 2 -23" stroke="#e0dad0" stroke-width="1.4" fill="none" opacity=".72"/>
+    <path d="M-10 -12 Q-15 -4 -14 4" stroke="#d8b494" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    <path d="M10 -12 Q15 -4 14 4" stroke="#d8b494" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

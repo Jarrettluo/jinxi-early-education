@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="night88" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2433"/>
+      <stop offset=".3" stop-color="#232e3e"/>
+      <stop offset=".58" stop-color="#2f3947"/>
+      <stop offset="1" stop-color="#242c38"/>
+    </linearGradient>
+    <linearGradient id="mt88" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d4a56"/>
+      <stop offset="1" stop-color="#2a3542"/>
+    </linearGradient>
+    <radialGradient id="moon88" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff4cf" stop-opacity=".55"/>
+      <stop offset=".4" stop-color="#e8dcb0" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#e8dcb0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water88" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#33465a"/>
+      <stop offset="1" stop-color="#24323f"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#night88)"/>
+  <!-- 月照白水山：月与山 -->
+  <circle cx="290" cy="118" r="92" fill="url(#moon88)"/>
+  <circle cx="290" cy="118" r="26" fill="#fdf5d9" opacity=".93"/>
+  <g fill="#e6eef7" opacity=".42">
+    <circle cx="54" cy="66" r="1.3"/><circle cx="128" cy="102" r="1.1"/>
+    <circle cx="196" cy="60" r="1.1"/><circle cx="352" cy="180" r="1"/>
+  </g>
+  <!-- 白水山（被月照亮的山） -->
+  <path d="M0 342 Q44 296 88 322 Q130 280 172 316 Q212 288 252 320 Q292 290 332 322 Q366 306 400 314 L400 358 L0 358 Z" fill="url(#mt88)"/>
+  <g fill="#8aa0b2" opacity=".26">
+    <path d="M88 322 Q130 280 172 316 Q128 306 108 324 Z"/>
+    <path d="M252 320 Q292 290 332 322 Q296 308 272 326 Z"/>
+  </g>
+  <!-- 山下的白水（溪/河，月照发白） -->
+  <path d="M0 356 L400 350 L400 430 L0 436 Z" fill="url(#water88)"/>
+  <g stroke="#a8c2d2" stroke-width="1.6" fill="none" opacity=".45" stroke-linecap="round">
+    <path d="M24 378 q20 -5 40 0 t40 0"/>
+    <path d="M264 392 q18 -4 36 0 t36 0"/>
+    <path d="M76 412 q22 -5 44 0 t44 0" opacity=".65"/>
+  </g>
+  <!-- 月光在水面的反光 -->
+  <ellipse cx="290" cy="372" rx="26" ry="5" fill="#fdf5d9" opacity=".24"/>
+  <!-- 夜深彭衙道：夜行的路 -->
+  <path d="M0 434 L400 428 L400 600 L0 600 Z" fill="#28313c"/>
+  <path d="M160 600 Q186 520 200 450 L232 450 Q222 520 206 600 Z" fill="#38424e" opacity=".55"/>
+  <g stroke="#3f4a56" stroke-width="1.3" fill="none" opacity=".4" stroke-dasharray="6 8" stroke-linecap="round">
+    <path d="M196 580 Q206 520 214 466"/>
+  </g>
+  <!-- 忆昔避贼初，北走经险艰：夜行的一家（牵着孩子，背着行囊） -->
+  <g transform="translate(190 484)">
+    <!-- 大人（背着行囊，弓身快走） -->
+    <g transform="translate(-16 0)">
+      <ellipse cx="0" cy="50" rx="22" ry="4.6" fill="#151c24" opacity=".5"/>
+      <path d="M-11 12 Q-17 -8 -6 -18 Q0 -22 6 -18 Q17 -8 11 12 Q0 16 -11 12 Z" fill="#5d6a76"/>
+      <path d="M-11 12 Q-16 26 -18 36 Q0 40 12 34 Q12 24 11 12 Z" fill="#4f5c68"/>
+      <!-- 头（低头赶路） -->
+      <circle cx="2" cy="-24" r="7" fill="#d0ac88"/>
+      <path d="M-5 -28 Q-6 -34 0 -35 Q7 -35 8 -29 Q2 -32 -3 -31 Q-5 -30 -5 -28 Z" fill="#3a352e"/>
+      <!-- 背上的行囊 -->
+      <path d="M-14 -8 Q-24 -4 -24 8 Q-20 14 -14 8 Z" fill="#8a7355"/>
+      <!-- 手牵孩子 -->
+      <path d="M11 -4 Q18 4 22 12" stroke="#d0ac88" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+      <!-- 另一手护着行囊 -->
+      <path d="M-11 -6 Q-16 0 -15 6" stroke="#d0ac88" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- 孩子（被牵着） -->
+    <g transform="translate(24 16) scale(.66)">
+      <circle cx="0" cy="-16" r="6.6"/>
+      <path d="M-5 -22 Q-6 -27 -3 -28 Q0 -25 -1 -22 Z" fill="#3f3a33"/>
+      <path d="M5 -22 Q6 -27 3 -28 Q0 -25 1 -22 Z" fill="#3f3a33"/>
+      <path d="M-8 -10 Q0 -14 8 -10 L8 8 Q0 11 -8 8 Z" fill="#6d7a86"/>
+      <path d="M-7 8 L-8 22M7 8 L8 22" stroke="#5d6a76" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+  </g>
+  <!-- 夜色暗角 -->
+  <path d="M0 0 L400 0 L400 44 L0 66 Z" fill="#131a22" opacity=".45"/>
+  <path d="M0 574 L400 562 L400 600 L0 600 Z" fill="#131a22" opacity=".48"/>
+</svg>

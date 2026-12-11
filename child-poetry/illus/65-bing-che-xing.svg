@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky65" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9c4b4"/>
+      <stop offset=".3" stop-color="#d4cbb6"/>
+      <stop offset=".6" stop-color="#d8c9a8"/>
+      <stop offset="1" stop-color="#bfae8e"/>
+    </linearGradient>
+    <linearGradient id="road65" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c4b795"/>
+      <stop offset="1" stop-color="#a3926f"/>
+    </linearGradient>
+    <radialGradient id="dust65" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#e8dcc0" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#e8dcc0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mt65" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a89a7c" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#94866a" stop-opacity=".65"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#sky65)"/>
+  <ellipse cx="200" cy="300" rx="240" ry="100" fill="url(#dust65)" opacity=".5"/>
+  <path d="M0 322 Q56 300 112 316 Q168 298 224 314 Q280 298 336 314 Q372 306 400 310 L400 344 L0 344 Z" fill="url(#mt65)"/>
+  <path d="M0 344 L400 338 L400 600 L0 600 Z" fill="url(#road65)"/>
+  <g stroke="#a89876" stroke-width="1.4" fill="none" opacity=".4" stroke-linecap="round">
+    <path d="M20 400 q24 -4 48 0"/><path d="M300 430 q22 -4 44 0"/>
+    <path d="M90 500 q26 -4 52 0"/><path d="M240 550 q22 -4 44 0"/>
+  </g>
+  <!-- 车辚辚 -->
+  <g transform="translate(150 380)">
+    <path d="M-34 6 L34 6 L32 -18 L-32 -18 Z" fill="#6d5a45"/>
+    <path d="M-36 -18 Q0 -32 36 -18" fill="#8a7355"/>
+    <path d="M32 -6 L60 4" stroke="#6d573f" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="-16" cy="20" r="15" fill="none" stroke="#4f4032" stroke-width="3.4"/>
+    <g stroke="#4f4032" stroke-width="1.8" stroke-linecap="round">
+      <path d="M-16 6 L-16 34M-30 20 L-2 20M-26 10 L-6 30M-26 30 L-6 10"/>
+    </g>
+    <circle cx="18" cy="22" r="12.4" fill="none" stroke="#4f4032" stroke-width="3"/>
+    <g stroke="#4f4032" stroke-width="1.6" stroke-linecap="round">
+      <path d="M18 11 L18 33M7 22 L29 22M11 14 L25 30M11 30 L25 14"/>
+    </g>
+  </g>
+  <!-- 马萧萧 -->
+  <g transform="translate(280 372)" fill="#5d4a38">
+    <ellipse cx="0" cy="0" rx="20" ry="10"/>
+    <path d="M-18 -4 Q-26 -20 -16 -24 L-12 -14 Z"/>
+    <path d="M16 -6 Q24 -18 28 -12 L22 -2 Z"/>
+    <g stroke="#5d4a38" stroke-width="3.4" stroke-linecap="round">
+      <path d="M-12 8 L-14 26M-4 9 L-4 27M8 9 L10 27M16 7 L20 25"/>
+    </g>
+    <path d="M-20 -2 Q-28 4 -26 12" stroke="#5d4a38" stroke-width="2.6" fill="none"/>
+  </g>
+  <!-- 行人弓箭各在腰 -->
+  <g fill="#3f3a33">
+    <g transform="translate(88 428)">
+      <circle cx="0" cy="-12" r="4.6"/>
+      <path d="M-5 -7 Q0 -9 5 -7 L5 8 Q0 10 -5 8 Z"/>
+      <path d="M-4 8 L-5 22M4 8 L5 22" stroke="#3f3a33" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M6 -2 L14 -10" stroke="#3f3a33" stroke-width="1.6"/>
+      <path d="M-6 -2 Q-12 2 -14 8" stroke="#3f3a33" stroke-width="1.4" fill="none"/>
+    </g>
+    <g transform="translate(112 436) scale(.94)">
+      <circle cx="0" cy="-12" r="4.4"/>
+      <path d="M-5 -7 Q0 -9 5 -7 L5 8 Q0 10 -5 8 Z"/>
+      <path d="M-4 8 L-5 22M4 8 L5 22" stroke="#3f3a33" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(330 448) scale(.9)">
+      <circle cx="0" cy="-12" r="4.4"/>
+      <path d="M-5 -7 Q0 -9 5 -7 L5 8 Q0 10 -5 8 Z"/>
+      <path d="M-4 8 L-5 22M4 8 L5 22" stroke="#3f3a33" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+  </g>
+  <!-- 尘埃不见咸阳桥：尘雾中的桥 -->
+  <g opacity=".35">
+    <path d="M0 500 Q100 480 200 496 Q300 512 400 496" stroke="#8a7a5e" stroke-width="6" fill="none"/>
+    <g stroke="#8a7a5e" stroke-width="3">
+      <path d="M60 490 v22M140 486 v24M220 494 v24M300 502 v22"/>
+    </g>
+  </g>
+  <ellipse cx="200" cy="470" rx="200" ry="40" fill="url(#dust65)" opacity=".55"/>
+  <!-- 近景尘土与草 -->
+  <g stroke="#9a8a64" stroke-width="1.6" fill="none" opacity=".55" stroke-linecap="round">
+    <path d="M36 570 q-2 -14 3 -20"/><path d="M50 572 q3 -12 -2 -18"/>
+    <path d="M352 580 q-2 -14 3 -20"/>
+  </g>
+</svg>

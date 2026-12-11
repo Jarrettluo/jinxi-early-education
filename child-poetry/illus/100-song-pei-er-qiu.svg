@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky100" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dfe8ec"/>
+      <stop offset=".3" stop-color="#e6ecea"/>
+      <stop offset=".58" stop-color="#eee8d8"/>
+      <stop offset="1" stop-color="#d8dcc8"/>
+    </linearGradient>
+    <linearGradient id="water100" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b3cdd4"/>
+      <stop offset=".45" stop-color="#9cbcc6"/>
+      <stop offset="1" stop-color="#84a6b2"/>
+    </linearGradient>
+    <linearGradient id="mt100" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a3b0a4" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#8c9a8e" stop-opacity=".65"/>
+    </linearGradient>
+    <radialGradient id="haze100" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sun100" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff2cc" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff2cc" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#sky100)"/>
+  <circle cx="308" cy="126" r="108" fill="url(#sun100)"/>
+  <!-- 泽国更沦涟：远山与泽国水乡 -->
+  <path d="M0 316 Q54 294 108 310 Q162 290 216 308 Q270 288 324 308 Q362 300 400 302 L400 340 L0 340 Z" fill="url(#mt100)"/>
+  <ellipse cx="200" cy="336" rx="240" ry="20" fill="url(#haze100)" opacity=".7"/>
+  <!-- 泽国：水网 -->
+  <path d="M0 340 L400 334 L400 600 L0 600 Z" fill="url(#water100)"/>
+  <g stroke="#e0eff2" stroke-width="1.4" fill="none" opacity=".5" stroke-linecap="round">
+    <path d="M24 364 q20 -5 40 0 t40 0"/>
+    <path d="M264 380 q18 -4 36 0 t36 0"/>
+    <path d="M76 412 q22 -6 44 0 t44 0" opacity=".7"/>
+    <path d="M244 444 q18 -5 36 0 t36 0" opacity=".62"/>
+    <path d="M28 506 q24 -6 48 0 t48 0" opacity=".5"/>
+  </g>
+  <!-- 水乡民居（远处，临水） -->
+  <g opacity=".55">
+    <rect x="44" y="326" width="60" height="24" fill="#ddd6c2"/>
+    <path d="M38 327 L74 314 L110 327 Z" fill="#4f5458"/>
+    <rect x="296" y="322" width="70" height="26" fill="#ddd6c2"/>
+    <path d="M290 323 L331 310 L372 323 Z" fill="#4f5458"/>
+  </g>
+  <!-- 扁舟（聊可泛） -->
+  <g transform="translate(180 470)">
+    <ellipse cx="0" cy="20" rx="64" ry="9" fill="#7d98a4" opacity=".28"/>
+    <!-- 船身（扁舟，轻小） -->
+    <path d="M-54 2 Q-44 16 -18 20 Q8 24 32 17 Q46 11 52 0 Q26 9 0 9 Q-28 9 -54 2 Z" fill="#6b5442"/>
+    <path d="M-54 2 Q-26 -6 0 -5 Q30 -4 52 0 Q26 -1 0 -1 Q-26 -1 -54 2 Z" fill="#8d7659"/>
+    <path d="M-52 2 Q-24 9 2 9 Q30 9 50 2" stroke="#5d4a38" stroke-width="1.1" fill="none" opacity=".6"/>
+    <!-- 小小的篷 -->
+    <path d="M-20 -4 Q-6 -22 10 -4 Z" fill="#5c4c3a"/>
+    <path d="M-18 -4 Q-6 -18 8 -4" stroke="#7d6752" stroke-width="1.2" fill="none"/>
+    <!-- 船头人（送别，望） -->
+    <g transform="translate(30 -4)">
+      <circle cx="0" cy="-16" r="6" fill="#cfab88"/>
+      <path d="M-5 -19 Q-6 -25 0 -26 Q6 -26 7 -20 Q2 -23 -2 -22 Z" fill="#3f3a33"/>
+      <circle cx="0" cy="-27" r="3.2" fill="#3f3a33"/>
+      <path d="M-7 -10 Q0 -14 7 -10 L7 4 Q0 7 -7 4 Z" fill="#e2dcc8"/>
+      <!-- 回望的手 -->
+      <path d="M7 -6 Q12 -12 11 -18" stroke="#cfab88" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- 桨 -->
+    <path d="M-40 -2 L-52 12" stroke="#7d6749" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M-54 10 Q-60 12 -58 18 Q-52 18 -50 14 Z" fill="#8f7a5c"/>
+  </g>
+  <!-- 水波（沦涟） -->
+  <g stroke="#dfeef2" stroke-width="1.6" fill="none" opacity=".45" stroke-linecap="round">
+    <path d="M92 502 q22 -6 44 0"/>
+    <path d="M82 528 q26 -7 52 0" opacity=".75"/>
+    <path d="M96 558 q24 -6 48 0" opacity=".6"/>
+    <path d="M262 546 q22 -6 44 0" opacity=".5"/>
+  </g>
+  <!-- 岸边（送别人物的立足处） -->
+  <path d="M44 524 Q84 514 132 522 Q160 528 180 540 Q140 556 96 560 Q64 552 44 540 Z" fill="#a0ae8c" opacity=".85"/>
+  <path d="M44 524 Q84 514 132 522" stroke="#b8c4a2" stroke-width="1.6" fill="none" opacity=".55"/>
+  <g stroke="#8a9a76" stroke-width="1.6" fill="none" opacity=".55" stroke-linecap="round">
+    <path d="M62 530 q-2 -12 3 -16"/>
+    <path d="M76 534 q3 -11 -2 -15"/>
+  </g>
+
+  <!-- 岸边送别的人（异才非复世：赞友之才） -->
+  <g transform="translate(104 486)">
+    <ellipse cx="0" cy="52" rx="26" ry="5.4" fill="#8a8f70" opacity=".22"/>
+    <path d="M-12 12 Q-16 -12 -6 -26 Q0 -31 6 -26 Q16 -12 12 12 Q0 16 -12 12 Z" fill="#7d8a96"/>
+    <path d="M-12 12 Q-15 24 -14 38 Q0 42 14 38 Q15 24 12 12 Z" fill="#6b7885"/>
+    <circle cx="0" cy="-32" r="8" fill="#d0ac88"/>
+    <path d="M-6 -36 Q-7 -42 0 -43 Q7 -43 8 -37 Q2 -40 -3 -39 Z" fill="#3f3a33"/>
+    <circle cx="0" cy="-43.5" r="3.6" fill="#3f3a33"/>
+    <circle cx="4" cy="-33" r="1" fill="#3a3230"/>
+    <!-- 拱手相送 -->
+    <path d="M-12 -8 Q-4 -14 4 -8" stroke="#d0ac88" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <path d="M13 -8 Q4 -14 -4 -8" stroke="#d0ac88" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- 近岸草 -->
+  <path d="M0 552 Q100 542 200 552 Q300 562 400 552 L400 600 L0 600 Z" fill="#a8b894" opacity=".42"/>
+  <g stroke="#93a272" stroke-width="1.7" fill="none" opacity=".55" stroke-linecap="round">
+    <path d="M40 584 q-2 -16 3 -22"/><path d="M56 586 q3 -14 -2 -20"/>
+    <path d="M350 592 q-2 -16 3 -22"/>
+  </g>
+</svg>

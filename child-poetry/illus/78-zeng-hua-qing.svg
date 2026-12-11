@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky78" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dde6ee"/>
+      <stop offset=".3" stop-color="#e6eae6"/>
+      <stop offset=".6" stop-color="#eee8d6"/>
+      <stop offset="1" stop-color="#ded6c0"/>
+    </linearGradient>
+    <linearGradient id="wall78" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8cfb8"/>
+      <stop offset="1" stop-color="#bdb39a"/>
+    </linearGradient>
+    <linearGradient id="roof78" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5d6468"/>
+      <stop offset="1" stop-color="#424749"/>
+    </linearGradient>
+    <radialGradient id="glow78" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff0cc" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#fff0cc" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="haze78" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#sky78)"/>
+  <!-- 锦城丝管日纷纷：锦官城（层叠屋宇，热闹） -->
+  <path d="M0 320 Q56 300 112 314 Q168 296 224 312 Q280 296 336 312 Q372 304 400 306 L400 340 L0 340 Z" fill="#a3b0a4" opacity=".35"/>
+  <ellipse cx="200" cy="332" rx="240" ry="18" fill="url(#haze78)" opacity=".7"/>
+  <g opacity=".8">
+    <g fill="url(#wall78)">
+      <path d="M20 372 L92 372 L92 400 L20 400 Z"/>
+      <path d="M108 368 L176 368 L176 398 L108 398 Z"/>
+      <path d="M228 372 L300 372 L300 400 L228 400 Z"/>
+      <path d="M312 366 L384 366 L384 398 L312 398 Z"/>
+    </g>
+    <g fill="url(#roof78)">
+      <path d="M14 373 L56 356 L98 373 Z"/>
+      <path d="M102 369 L142 350 L182 369 Z"/>
+      <path d="M222 373 L264 354 L306 373 Z"/>
+      <path d="M306 367 L348 348 L390 367 Z"/>
+    </g>
+    <!-- 窗灯 -->
+    <g fill="#ffd28c" opacity=".7">
+      <rect x="38" y="382" width="10" height="12"/><rect x="66" y="382" width="10" height="12"/>
+      <rect x="124" y="378" width="10" height="12"/><rect x="152" y="378" width="10" height="12"/>
+      <rect x="244" y="382" width="10" height="12"/><rect x="272" y="382" width="10" height="12"/>
+      <rect x="330" y="376" width="10" height="12"/><rect x="358" y="376" width="10" height="12"/>
+    </g>
+  </g>
+  <!-- 半入江风半入云：乐声随风入云（音符与气流） -->
+  <g opacity=".55">
+    <g fill="#cdbf9c">
+      <ellipse cx="128" cy="240" rx="4.4" ry="3.2" transform="rotate(-18 128 240)"/>
+      <rect x="131.4" y="220" width="1.7" height="20"/>
+      <path d="M131.4 220 q8 2 7 8" stroke="#cdbf9c" stroke-width="1.6" fill="none"/>
+    </g>
+    <g fill="#cdbf9c" opacity=".85">
+      <ellipse cx="176" cy="204" rx="4" ry="2.8" transform="rotate(-18 176 204)"/>
+      <rect x="179.2" y="186" width="1.6" height="18"/>
+    </g>
+    <g fill="#cdbf9c" opacity=".7">
+      <ellipse cx="222" cy="232" rx="3.6" ry="2.6" transform="rotate(-18 222 232)"/>
+      <rect x="225" y="216" width="1.5" height="16"/>
+    </g>
+    <g fill="#cdbf9c" opacity=".5">
+      <ellipse cx="270" cy="188" rx="3.2" ry="2.2" transform="rotate(-18 270 188)"/>
+      <rect x="272.4" y="174" width="1.4" height="14"/>
+    </g>
+  </g>
+  <g stroke="#e0dccc" fill="none" opacity=".32" stroke-linecap="round">
+    <path d="M112 272 Q160 256 208 264 Q256 272 300 258" stroke-width="2"/>
+    <path d="M124 292 Q168 278 212 286 Q254 294 296 282" stroke-width="1.5" opacity=".72"/>
+  </g>
+  <!-- 此曲只应天上有：云（天上） -->
+  <g fill="#f6f8f6" opacity=".78">
+    <ellipse cx="120" cy="150" rx="76" ry="22"/>
+    <ellipse cx="80" cy="156" rx="44" ry="15"/>
+    <ellipse cx="264" cy="136" rx="66" ry="20"/>
+    <ellipse cx="302" cy="146" rx="40" ry="13"/>
+  </g>
+  <!-- 江（锦江） -->
+  <path d="M0 400 L400 394 L400 600 L0 600 Z" fill="#b0c4c6" opacity=".72"/>
+  <g stroke="#e2eeee" stroke-width="1.4" fill="none" opacity=".48" stroke-linecap="round">
+    <path d="M24 426 q20 -5 40 0 t40 0"/>
+    <path d="M264 442 q18 -4 36 0 t36 0"/>
+    <path d="M76 478 q22 -6 44 0 t44 0" opacity=".68"/>
+    <path d="M244 510 q18 -5 36 0 t36 0" opacity=".6"/>
+  </g>
+  <!-- 宴乐：岸边宴席（席、酒器、乐人） -->
+  <g transform="translate(196 480)">
+    <ellipse cx="0" cy="46" rx="94" ry="12" fill="#8a8f70" opacity=".18"/>
+    <path d="M-88 20 Q0 8 88 20 L88 34 Q0 46 -88 34 Z" fill="#c9b89a"/>
+    <!-- 酒壶 -->
+    <g transform="translate(-42 4)">
+      <path d="M-9 16 C-11 8 -11 -1 -4 -5 C-1 -7 1 -7 4 -5 C11 -1 11 8 9 16 Z" fill="#8e9a58"/>
+      <ellipse cx="0" cy="16" rx="9" ry="2.4" fill="#7d8849"/>
+      <path d="M4 -4 L4 -8 L-4 -8 L-4 -4 Z" fill="#8e9a58"/>
+      <ellipse cx="0" cy="-8" rx="4" ry="1.6" fill="#6f7a44"/>
+    </g>
+    <!-- 杯 -->
+    <g transform="translate(-14 10)">
+      <path d="M-5 0 Q-4 5 0 5 Q4 5 5 0 Z" fill="#d8dfc0"/>
+      <ellipse cx="0" cy="0" rx="5" ry="1.6" fill="#e8eed4"/>
+    </g>
+    <g transform="translate(4 10) scale(.86)">
+      <path d="M-5 0 Q-4 5 0 5 Q4 5 5 0 Z" fill="#d8dfc0"/>
+      <ellipse cx="0" cy="0" rx="5" ry="1.6" fill="#e8eed4"/>
+    </g>
+    <!-- 琵琶乐人 -->
+    <g transform="translate(46 -2)">
+      <circle cx="0" cy="-18" r="6.4" fill="#d8b494"/>
+      <path d="M-6 -21 Q-7 -27 -1 -28 Q6 -28 7 -22 Q2 -25 -2 -24 Q-5 -23 -6 -21 Z" fill="#3f3a33"/>
+      <path d="M-7 -12 Q0 -16 7 -12 L7 6 Q0 9 -7 6 Z" fill="#a890a0"/>
+      <!-- 琵琶 -->
+      <ellipse cx="10" cy="0" rx="7" ry="9" transform="rotate(-24 10 0)" fill="#c9a06a"/>
+      <path d="M10 -8 L14 -22" stroke="#8a6a45" stroke-width="1.8"/>
+      <g stroke="#d8c8a8" stroke-width=".6" opacity=".7">
+        <path d="M8 -6 L12 -20M11 -6 L15 -20"/>
+      </g>
+      <path d="M-4 -8 Q4 -12 8 -6" stroke="#d8b494" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+  <!-- 近景草 -->
+  <path d="M0 556 Q100 546 200 556 Q300 566 400 556 L400 600 L0 600 Z" fill="#a8b894" opacity=".45"/>
+</svg>

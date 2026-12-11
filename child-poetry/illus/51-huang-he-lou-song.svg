@@ -116,7 +116,7 @@
   </g>
 
   <!-- 送别：两人在楼前（拱手） -->
-  <g transform="translate(178 452)">
+  <g transform="translate(96 424)">
     <ellipse cx="-14" cy="42" rx="22" ry="4.6" fill="#7d8a92" opacity=".26"/>
     <ellipse cx="18" cy="44" rx="22" ry="4.6" fill="#7d8a92" opacity=".22"/>
     <!-- 送者（拱手） -->
@@ -166,6 +166,12 @@
     </g>
   </g>
 
-  <!-- 近岸 -->
-  <path d="M0 560 Q100 548 200 560 Q300 572 400 560 L400 600 L0 600 Z" fill="#b0bb9e" opacity=".5"/>
+  <!-- 近岸（送别的码头） -->
+  <path d="M0 470 Q60 456 120 468 Q150 474 168 492 Q120 520 60 600 L0 600 Z" fill="#a8b894" opacity=".9"/>
+  <path d="M120 470 Q150 476 170 494 Q142 500 118 494 Z" fill="#8f9c7c" opacity=".85"/>
+  <g stroke="#7f8c6c" stroke-width="1.6" fill="none" opacity=".6" stroke-linecap="round">
+    <path d="M36 512 q-2 -14 3 -20"/><path d="M50 516 q3 -12 -2 -18"/>
+    <path d="M92 496 q-2 -12 3 -16"/>
+  </g>
+  <path d="M300 570 Q350 560 400 568 L400 600 L300 600 Z" fill="#a8b894" opacity=".45"/>
 </svg>

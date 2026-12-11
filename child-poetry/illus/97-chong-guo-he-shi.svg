@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky97" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dfe8e2"/>
+      <stop offset=".3" stop-color="#e6ece2"/>
+      <stop offset=".62" stop-color="#ebe8d6"/>
+      <stop offset="1" stop-color="#d4d8c2"/>
+    </linearGradient>
+    <linearGradient id="mt97" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#96a89a" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#7d9084" stop-opacity=".7"/>
+    </linearGradient>
+    <linearGradient id="wall97" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e0d8c4"/>
+      <stop offset="1" stop-color="#c6bda6"/>
+    </linearGradient>
+    <linearGradient id="roof97" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5d6367"/>
+      <stop offset="1" stop-color="#42474a"/>
+    </linearGradient>
+    <radialGradient id="haze97" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#sky97)"/>
+  <!-- 何将军山林：远山 -->
+  <path d="M0 320 Q56 292 112 312 Q168 288 224 310 Q280 288 336 310 Q372 302 400 304 L400 340 L0 340 Z" fill="url(#mt97)"/>
+  <ellipse cx="200" cy="336" rx="240" ry="18" fill="url(#haze97)" opacity=".68"/>
+  <!-- 山林长夏：茂密的树林（层叠） -->
+  <g>
+    <g fill="#6f8a66" opacity=".55">
+      <ellipse cx="40" cy="332" rx="46" ry="26"/>
+      <ellipse cx="110" cy="322" rx="40" ry="22"/>
+      <ellipse cx="300" cy="326" rx="44" ry="24"/>
+      <ellipse cx="364" cy="336" rx="38" ry="21"/>
+    </g>
+    <g fill="#5d7a56" opacity=".45">
+      <ellipse cx="70" cy="342" rx="34" ry="18"/>
+      <ellipse cx="330" cy="344" rx="32" ry="17"/>
+    </g>
+    <g stroke="#5d4c3a" stroke-width="2.6" fill="none" opacity=".5" stroke-linecap="round">
+      <path d="M40 350 L40 372"/>
+      <path d="M110 342 L110 368"/>
+      <path d="M300 346 L300 372"/>
+      <path d="M364 354 L364 376"/>
+    </g>
+  </g>
+  <!-- 何氏园林（亭台） -->
+  <g transform="translate(200 340)">
+    <!-- 台基 -->
+    <path d="M-58 50 L58 50 L64 62 L-64 62 Z" fill="#a89c84"/>
+    <rect x="-52" y="36" width="104" height="14" fill="#bdb29a"/>
+    <!-- 亭身（开敞，柱） -->
+    <g stroke="#8a7a60" stroke-width="3.4" stroke-linecap="round">
+      <path d="M-44 36 V6M-16 36 V6M16 36 V6M44 36 V6"/>
+    </g>
+    <!-- 屋顶（歇山顶） -->
+    <path d="M-62 8 Q-46 -10 0 -22 Q46 -10 62 8 L54 2 Q0 -14 -54 2 Z" fill="url(#roof97)"/>
+    <path d="M-62 8 Q-70 4 -74 -2" stroke="#42474a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M62 8 Q70 4 74 -2" stroke="#42474a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M0 -22 L0 -30 L3 -25" fill="#8a6a45"/>
+    <!-- 匾额 -->
+    <rect x="-16" y="0" width="32" height="8" rx="1" fill="#7d6a52" opacity=".85"/>
+    <!-- 栏凳 -->
+    <path d="M-44 26 h88" stroke="#8a7a60" stroke-width="2.4" opacity=".8"/>
+  </g>
+  <!-- 地面（园林小径） -->
+  <path d="M0 400 L400 392 L400 600 L0 600 Z" fill="#b8c0a2" opacity=".7"/>
+  <path d="M0 462 Q110 452 220 462 Q320 472 400 462 L400 600 L0 600 Z" fill="#a8b292" opacity=".65"/>
+  <path d="M140 600 Q170 510 196 404 L224 404 Q214 510 196 600 Z" fill="#d2cdb0" opacity=".42"/>
+  <!-- 石径踏步 -->
+  <g fill="#b3ad94" opacity=".55">
+    <ellipse cx="208" cy="430" rx="22" ry="6"/>
+    <ellipse cx="204" cy="466" rx="24" ry="6.4"/>
+    <ellipse cx="198" cy="506" rx="26" ry="7"/>
+    <ellipse cx="192" cy="550" rx="28" ry="7.4"/>
+  </g>
+  <!-- 荷池（园林一角） -->
+  <path d="M300 470 Q348 458 400 468 L400 520 Q346 530 302 518 Q292 494 300 470 Z" fill="#a8c8c0" opacity=".6"/>
+  <g fill="#93bd78" opacity=".75">
+    <ellipse cx="330" cy="490" rx="22" ry="8"/>
+    <ellipse cx="368" cy="502" rx="18" ry="6.6"/>
+  </g>
+  <!-- 闲看稚子亦倾杯：池边幼童（举杯玩耍） -->
+  <g transform="translate(146 470)">
+    <ellipse cx="0" cy="34" rx="18" ry="4" fill="#8a8f70" opacity=".26"/>
+    <circle cx="0" cy="-14" r="7.6" fill="#e0b88e"/>
+    <!-- 双髻 -->
+    <path d="M-6 -20 Q-7 -25 -4.4 -26 Q-2.2 -23.4 -3 -20 Z" fill="#3f3a33"/>
+    <path d="M6 -20 Q7 -25 4.4 -26 Q2.2 -23.4 3 -20 Z" fill="#3f3a33"/>
+    <path d="M-7.6 -16 Q0 -19 7.6 -16" stroke="#3f3a33" stroke-width="1.2" fill="none" opacity=".9"/>
+    <circle cx="-2.4" cy="-14.6" r="1" fill="#3a3230"/>
+    <circle cx="2.4" cy="-14.6" r="1" fill="#3a3230"/>
+    <path d="M-1.4 -10.6 Q0 -9 1.4 -10.6" stroke="#a8724c" stroke-width="1.1" fill="none"/>
+    <!-- 短衣 -->
+    <path d="M-8 -6 Q0 -9 8 -6 L8 12 Q0 15 -8 12 Z" fill="#d89a68"/>
+    <!-- 举着小杯 -->
+    <path d="M7 -2 Q12 -8 12 -14" stroke="#e0b88e" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    <ellipse cx="12.4" cy="-15.2" rx="2.8" ry="3.6" fill="#e8e0cc"/>
+    <!-- 腿 -->
+    <path d="M-3 12 L-4 30M3 12 L4 30" stroke="#8a6a55" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+  <!-- 何将军（主人，端坐/立，含笑看稚子） -->
+  <g transform="translate(258 456)">
+    <ellipse cx="0" cy="52" rx="28" ry="5.6" fill="#8a8f70" opacity=".24"/>
+    <path d="M-13 12 Q-17 -14 -6 -28 Q0 -33 6 -28 Q16 -14 12 12 Q0 16 -13 12 Z" fill="#7d8a96"/>
+    <path d="M-13 12 Q-16 26 -15 40 Q0 44 15 40 Q16 26 12 12 Z" fill="#6b7885"/>
+    <circle cx="0" cy="-34" r="8" fill="#d0ac88"/>
+    <path d="M-6 -38 Q-7 -44 0 -45 Q7 -45 8 -39 Q2 -42 -3 -41 Z" fill="#3f3a33"/>
+    <circle cx="0" cy="-45.5" r="3.8" fill="#3f3a33"/>
+    <circle cx="4" cy="-35" r="1" fill="#3a3230"/>
+    <path d="M2 -28 Q4 -24 2 -21" stroke="#d8d2c8" stroke-width="1.3" fill="none" opacity=".7"/>
+    <path d="M-11 -10 Q-15 -2 -14 6" stroke="#d0ac88" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    <path d="M11 -10 Q14 -4 13 2" stroke="#d0ac88" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- 近景草 -->
+  <g stroke="#93a272" stroke-width="1.7" fill="none" opacity=".6" stroke-linecap="round">
+    <path d="M40 578 q-2 -16 3 -22"/><path d="M56 580 q3 -14 -2 -20"/>
+    <path d="M350 590 q-2 -16 3 -22"/>
+  </g>
+</svg>

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky80" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d4dcd8"/>
+      <stop offset=".3" stop-color="#dee2d8"/>
+      <stop offset=".62" stop-color="#e6e2cc"/>
+      <stop offset="1" stop-color="#d0cbb2"/>
+    </linearGradient>
+    <linearGradient id="river80" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a3b8bc"/>
+      <stop offset=".5" stop-color="#8ba4a8"/>
+      <stop offset="1" stop-color="#749090"/>
+    </linearGradient>
+    <linearGradient id="stone80" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a9490"/>
+      <stop offset="1" stop-color="#6b7672"/>
+    </linearGradient>
+    <radialGradient id="haze80" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#sky80)"/>
+  <!-- 功盖三分国：远山与江 -->
+  <path d="M0 318 Q50 296 100 312 Q150 292 200 310 Q250 290 300 308 Q350 294 400 304 L400 338 L0 338 Z" fill="#a3b0a8" opacity=".4"/>
+  <ellipse cx="200" cy="330" rx="240" ry="18" fill="url(#haze80)" opacity=".68"/>
+  <path d="M0 338 L400 332 L400 600 L0 600 Z" fill="url(#river80)"/>
+  <g stroke="#dceeee" stroke-width="1.4" fill="none" opacity=".46" stroke-linecap="round">
+    <path d="M24 362 q20 -5 40 0 t40 0"/>
+    <path d="M264 376 q18 -4 36 0 t36 0"/>
+    <path d="M76 408 q22 -6 44 0 t44 0" opacity=".66"/>
+  </g>
+  <!-- 江流石不转：江中八阵图石堆 -->
+  <g>
+    <!-- 石阵（八组石块，排列有序） -->
+    <g fill="url(#stone80)">
+      <!-- 第一排 -->
+      <g transform="translate(92 428)">
+        <path d="M-14 8 Q-16 -2 -6 -6 L8 -5 Q16 0 13 8 Z"/>
+        <path d="M-12 6 Q-10 0 -4 -1 L4 0 Q10 3 9 6 Z" fill="#9aa4a0" opacity=".6"/>
+      </g>
+      <g transform="translate(150 420)">
+        <path d="M-12 8 Q-14 -1 -5 -5 L7 -4 Q14 1 11 8 Z"/>
+      </g>
+      <g transform="translate(208 428)">
+        <path d="M-13 8 Q-15 -2 -5 -6 L8 -5 Q15 0 12 8 Z"/>
+      </g>
+      <g transform="translate(266 420)">
+        <path d="M-11 8 Q-13 -1 -4 -5 L7 -4 Q13 1 10 8 Z"/>
+      </g>
+      <!-- 第二排 -->
+      <g transform="translate(120 462)">
+        <path d="M-13 8 Q-15 -2 -5 -6 L8 -5 Q15 0 12 8 Z"/>
+      </g>
+      <g transform="translate(178 456)">
+        <path d="M-12 8 Q-14 -1 -5 -5 L7 -4 Q14 1 11 8 Z"/>
+      </g>
+      <g transform="translate(236 462)">
+        <path d="M-13 8 Q-15 -2 -5 -6 L8 -5 Q15 0 12 8 Z"/>
+      </g>
+      <g transform="translate(292 456)">
+        <path d="M-11 8 Q-13 -1 -4 -5 L7 -4 Q13 1 10 8 Z"/>
+      </g>
+    </g>
+    <!-- 石块在水中的倒影 -->
+    <g fill="#5d7276" opacity=".2">
+      <ellipse cx="92" cy="444" rx="14" ry="4"/>
+      <ellipse cx="150" cy="436" rx="12" ry="3.4"/>
+      <ellipse cx="208" cy="444" rx="13" ry="3.8"/>
+      <ellipse cx="266" cy="436" rx="11" ry="3.2"/>
+      <ellipse cx="120" cy="478" rx="13" ry="3.6"/>
+      <ellipse cx="178" cy="472" rx="12" ry="3.4"/>
+      <ellipse cx="236" cy="478" rx="13" ry="3.6"/>
+      <ellipse cx="292" cy="472" rx="11" ry="3.2"/>
+    </g>
+    <!-- 石上苔痕 -->
+    <g fill="#7d9470" opacity=".5">
+      <ellipse cx="88" cy="424" rx="5" ry="2.2"/>
+      <ellipse cx="204" cy="424" rx="4.4" ry="2"/>
+      <ellipse cx="232" cy="458" rx="4" ry="1.8"/>
+    </g>
+  </g>
+  <!-- 遗恨失吞吴：远处的营垒（淡淡的） -->
+  <g opacity=".2" fill="#5d6a66">
+    <path d="M332 340 L352 340 L352 352 L332 352 Z"/>
+    <path d="M326 341 L342 332 L358 341 Z"/>
+    <path d="M364 344 L382 344 L382 354 L364 354 Z"/>
+  </g>
+  <!-- 流水绕过石阵（江流石不转） -->
+  <g stroke="#d8ecec" stroke-width="1.8" fill="none" opacity=".42" stroke-linecap="round">
+    <path d="M40 444 q26 -8 52 0"/>
+    <path d="M300 448 q22 -7 44 0"/>
+    <path d="M60 500 q28 -8 56 0"/>
+    <path d="M270 520 q24 -7 48 0"/>
+  </g>
+  <!-- 近岸 -->
+  <path d="M0 540 Q60 522 130 540 Q90 570 40 600 L0 600 Z" fill="#5b6a62" opacity=".45"/>
+  <g stroke="#8a9a7c" stroke-width="1.7" fill="none" opacity=".55" stroke-linecap="round">
+    <path d="M36 570 q-2 -14 3 -20"/><path d="M50 572 q3 -12 -2 -18"/>
+  </g>
+  <g stroke="#8a9a7c" stroke-width="1.7" fill="none" opacity=".5" stroke-linecap="round">
+    <path d="M352 586 q-2 -14 3 -20"/>
+  </g>
+</svg>

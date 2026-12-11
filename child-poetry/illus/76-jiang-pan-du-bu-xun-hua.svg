@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky76" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6e8e4"/>
+      <stop offset=".3" stop-color="#f8e6de"/>
+      <stop offset=".62" stop-color="#f2dfd2"/>
+      <stop offset="1" stop-color="#e0d0be"/>
+    </linearGradient>
+    <linearGradient id="path76" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9c0a4"/>
+      <stop offset="1" stop-color="#b0a88a"/>
+    </linearGradient>
+    <linearGradient id="peach76" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6c8d4"/>
+      <stop offset="1" stop-color="#e8a4b6"/>
+    </linearGradient>
+    <radialGradient id="sun76" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff2d8" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#fff2d8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#sky76)"/>
+  <circle cx="88" cy="140" r="112" fill="url(#sun76)"/>
+  <!-- 花满蹊（花树成排，压低枝） -->
+  <g>
+    <g transform="translate(60 300)">
+      <path d="M0 80 C-2 50 2 24 12 4" stroke="#7d6a52" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <g fill="url(#peach76)">
+        <g transform="translate(10 2) scale(.9)"><circle cx="0" cy="-6" r="6"/><circle cx="6.2" cy="-2" r="6"/><circle cx="4" cy="5.6" r="6"/><circle cx="-4" cy="5.6" r="6"/><circle cx="-6.2" cy="-2" r="6"/></g>
+        <g transform="translate(-12 16) scale(.8)"><circle cx="0" cy="-6" r="6"/><circle cx="6.2" cy="-2" r="6"/><circle cx="4" cy="5.6" r="6"/><circle cx="-4" cy="5.6" r="6"/></g>
+        <g transform="translate(28 20) scale(.72)"><circle cx="0" cy="-6" r="6"/><circle cx="6.2" cy="-2" r="6"/><circle cx="4" cy="5.6" r="6"/></g>
+      </g>
+    </g>
+    <g transform="translate(330 316) scale(.94)">
+      <path d="M0 76 C2 48 -2 22 -12 2" stroke="#7d6a52" stroke-width="4.6" fill="none" stroke-linecap="round"/>
+      <g fill="url(#peach76)">
+        <g transform="translate(-10 0) scale(.86)"><circle cx="0" cy="-6" r="6"/><circle cx="6.2" cy="-2" r="6"/><circle cx="4" cy="5.6" r="6"/><circle cx="-4" cy="5.6" r="6"/></g>
+        <g transform="translate(12 14) scale(.76)"><circle cx="0" cy="-6" r="6"/><circle cx="6.2" cy="-2" r="6"/><circle cx="4" cy="5.6" r="6"/></g>
+      </g>
+    </g>
+  </g>
+  <!-- 千朵万朵压枝低：低垂的花枝 -->
+  <g>
+    <path d="M0 316 Q60 296 120 314 Q180 330 240 316 Q300 300 360 316" stroke="#7d6a52" stroke-width="3.4" fill="none" opacity=".7"/>
+    <g fill="url(#peach76)">
+      <g transform="translate(52 320) scale(.62)"><circle cx="0" cy="-6" r="6"/><circle cx="6.2" cy="-2" r="6"/><circle cx="4" cy="5.6" r="6"/><circle cx="-4" cy="5.6" r="6"/><circle cx="-6.2" cy="-2" r="6"/></g>
+      <g transform="translate(96 328) scale(.56)"><circle cx="0" cy="-6" r="6"/><circle cx="6.2" cy="-2" r="6"/><circle cx="4" cy="5.6" r="6"/></g>
+      <g transform="translate(148 322) scale(.6)"><circle cx="0" cy="-6" r="6"/><circle cx="6.2" cy="-2" r="6"/><circle cx="4" cy="5.6" r="6"/><circle cx="-4" cy="5.6" r="6"/></g>
+      <g transform="translate(206 326) scale(.54)"><circle cx="0" cy="-6" r="6"/><circle cx="6.2" cy="-2" r="6"/><circle cx="4" cy="5.6" r="6"/></g>
+      <g transform="translate(258 320) scale(.58)"><circle cx="0" cy="-6" r="6"/><circle cx="6.2" cy="-2" r="6"/><circle cx="4" cy="5.6" r="6"/></g>
+      <g transform="translate(308 322) scale(.5)"><circle cx="0" cy="-6" r="6"/><circle cx="6.2" cy="-2" r="6"/></g>
+    </g>
+  </g>
+  <!-- 花径 -->
+  <path d="M0 348 L400 340 L400 600 L0 600 Z" fill="url(#path76)" opacity=".85"/>
+  <path d="M150 600 Q170 500 186 344 L214 344 Q226 500 250 600 Z" fill="#d8d0b4" opacity=".5"/>
+  <!-- 留连戏蝶时时舞：蝴蝶 -->
+  <g>
+    <g transform="translate(140 400) rotate(-14)">
+      <path d="M0 0 Q-12 -10 -14 -2 Q-13 6 -2 4 Z" fill="#e8a860" opacity=".85"/>
+      <path d="M0 0 Q12 -10 14 -2 Q13 6 2 4 Z" fill="#f2bc74" opacity=".85"/>
+      <path d="M0 -2 L0 6" stroke="#7d6a52" stroke-width="1.2"/>
+    </g>
+    <g transform="translate(232 372) rotate(18) scale(.9)">
+      <path d="M0 0 Q-12 -10 -14 -2 Q-13 6 -2 4 Z" fill="#e8a860" opacity=".8"/>
+      <path d="M0 0 Q12 -10 14 -2 Q13 6 2 4 Z" fill="#f2bc74" opacity=".8"/>
+      <path d="M0 -2 L0 6" stroke="#7d6a52" stroke-width="1.1"/>
+    </g>
+    <g transform="translate(186 452) rotate(-30) scale(.76)">
+      <path d="M0 0 Q-12 -10 -14 -2 Q-13 6 -2 4 Z" fill="#e8a860" opacity=".72"/>
+      <path d="M0 0 Q12 -10 14 -2 Q13 6 2 4 Z" fill="#f2bc74" opacity=".72"/>
+    </g>
+    <g transform="translate(292 420) rotate(28) scale(.66)">
+      <path d="M0 0 Q-12 -10 -14 -2 Q-13 6 -2 4 Z" fill="#e8a860" opacity=".62"/>
+      <path d="M0 0 Q12 -10 14 -2 Q13 6 2 4 Z" fill="#f2bc74" opacity=".62"/>
+    </g>
+  </g>
+  <!-- 自在娇莺恰恰啼：黄莺 -->
+  <g transform="translate(276 350)">
+    <path d="M-6 2 L-22 9 L-18 0 Z" fill="#d3a235"/>
+    <ellipse cx="0" cy="0" rx="12" ry="8" transform="rotate(-8 0 0)" fill="#e7b93f"/>
+    <ellipse cx="-1" cy="2" rx="8" ry="5" fill="#f6d97e" opacity=".8"/>
+    <circle cx="11" cy="-6" r="5.6" fill="#eec24a"/>
+    <path d="M16 -6.4 L23 -4.6 L16 -2.8 Z" fill="#c9882c"/>
+    <circle cx="13.4" cy="-6.6" r="1.3" fill="#2c241b"/>
+    <path d="M-5 -5 Q3 -10 10 -5 Q3 -1 -4 -3 Z" fill="#cf9a30" opacity=".9"/>
+    <g stroke="#a97e22" stroke-width="1.4" stroke-linecap="round" fill="none">
+      <path d="M-2 7 L-3 11"/><path d="M4 7 L5 11"/>
+    </g>
+  </g>
+  <!-- 诗人（杖藜徐步） -->
+  <g transform="translate(196 476)">
+    <ellipse cx="0" cy="52" rx="26" ry="5.4" fill="#8a8570" opacity=".22"/>
+    <path d="M-12 12 Q-16 -14 -6 -28 Q0 -34 6 -28 Q16 -14 12 12 Q0 16 -12 12 Z" fill="#8a8f7a"/>
+    <path d="M-12 12 Q-15 24 -14 34 Q0 38 14 34 Q15 24 12 12 Z" fill="#787d6a"/>
+    <circle cx="0" cy="-36" r="8.2" fill="#d8b494"/>
+    <path d="M-7 -40 Q-8 -47 -1 -48 Q7 -48 8 -41 Q2 -45 -3 -44 Q-6 -43 -7 -40 Z" fill="#d8d2c8" opacity=".8"/>
+    <circle cx="0" cy="-48" r="4" fill="#cfc8bc"/>
+    <circle cx="4" cy="-37" r="1" fill="#3a3230"/>
+    <path d="M2 -30 Q4 -26 2 -23" stroke="#e0dad0" stroke-width="1.4" fill="none" opacity=".75"/>
+    <!-- 杖藜 -->
+    <path d="M16 -10 L24 50" stroke="#8a6a45" stroke-width="2.8" stroke-linecap="round"/>
+    <circle cx="16" cy="-11" r="2.4" fill="#d8b494"/>
+    <path d="M12 -12 Q16 -18 20 -12" stroke="#d8b494" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M-10 -12 Q-15 -4 -14 4" stroke="#d8b494" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- 落花 -->
+  <g fill="#f2bccb" opacity=".7">
+    <ellipse cx="120" cy="518" rx="4" ry="2.6" transform="rotate(-24 120 518)"/>
+    <ellipse cx="272" cy="540" rx="3.6" ry="2.2" transform="rotate(18 272 540)"/>
+    <ellipse cx="164" cy="568" rx="3.4" ry="2.2" transform="rotate(-12 164 568)"/>
+  </g>
+</svg>

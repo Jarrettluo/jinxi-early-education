@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky64" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dfe9ea"/>
+      <stop offset=".3" stop-color="#e8ecdf"/>
+      <stop offset=".6" stop-color="#eee9d4"/>
+      <stop offset="1" stop-color="#ddd8c0"/>
+    </linearGradient>
+    <linearGradient id="taishan64" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7d8a86"/>
+      <stop offset=".5" stop-color="#63706d"/>
+      <stop offset="1" stop-color="#4a5754"/>
+    </linearGradient>
+    <linearGradient id="far64" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b3bdb6" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#a0aaa4" stop-opacity=".7"/>
+    </linearGradient>
+    <radialGradient id="haze64" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cloud64" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f6f2" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#f4f6f2" stop-opacity=".2"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#sky64)"/>
+
+  <!-- 齐鲁青未了：远山连绵（青未了） -->
+  <path d="M0 328 Q40 300 80 318 Q120 292 160 314 Q200 290 240 312 Q280 288 320 310 Q356 296 400 306 L400 348 L0 348 Z" fill="url(#far64)" opacity=".62"/>
+  <ellipse cx="200" cy="344" rx="240" ry="20" fill="url(#haze64)" opacity=".7"/>
+
+  <!-- 岱宗（泰山主峰，巍峨） -->
+  <g>
+    <path d="M46 520 Q86 400 130 330 Q160 284 190 320 Q220 292 248 336 Q292 404 330 520 Z" fill="url(#taishan64)"/>
+    <!-- 峰顶与山脊 -->
+    <path d="M130 330 Q160 284 190 320" stroke="#a8b4ae" stroke-width="2" fill="none" opacity=".45"/>
+    <path d="M190 320 Q220 292 248 336" stroke="#9aa6a0" stroke-width="1.7" fill="none" opacity=".38"/>
+    <!-- 皴纹 -->
+    <g stroke="#3f4d49" stroke-width="1.3" fill="none" opacity=".28" stroke-linecap="round">
+      <path d="M136 356 Q150 386 144 414"/>
+      <path d="M190 336 Q204 368 198 398"/>
+      <path d="M244 356 Q256 386 250 412"/>
+      <path d="M104 428 Q118 450 114 474"/>
+      <path d="M280 434 Q292 456 288 476"/>
+    </g>
+    <!-- 半山云（荡胸生曾云） -->
+    <g fill="url(#cloud64)">
+      <ellipse cx="150" cy="416" rx="86" ry="22"/>
+      <ellipse cx="120" cy="424" rx="52" ry="15"/>
+      <ellipse cx="262" cy="430" rx="70" ry="18"/>
+    </g>
+    <!-- 层云缠绕 -->
+    <g fill="none" stroke="#f4f6f2" stroke-width="6" opacity=".38" stroke-linecap="round">
+      <path d="M92 444 Q140 434 196 446 Q238 454 282 444"/>
+      <path d="M104 462 Q156 452 210 462"/>
+    </g>
+  </g>
+
+  <!-- 决眦入归鸟：归鸟（极小，飞入眼中） -->
+  <g fill="#4a524c" opacity=".7">
+    <g transform="translate(214 280) rotate(-16) scale(.7)">
+      <path d="M-11 0 C-6 -6 -12 -8 -17 -6 C-12 -2 -6 1 0 1.4 Z"/>
+      <path d="M-11 0 C-6 -6 0 -8 5 -6 C0 -2 -6 1 -11 1.4 Z"/>
+      <ellipse cx="-11" cy="1.4" rx="3.6" ry="2.4"/>
+    </g>
+    <g transform="translate(238 264) rotate(-22) scale(.6)">
+      <path d="M-11 0 C-6 -6 -12 -8 -17 -6 C-12 -2 -6 1 0 1.4 Z"/>
+      <path d="M-11 0 C-6 -6 0 -8 5 -6 C0 -2 -6 1 -11 1.4 Z"/>
+    </g>
+    <g transform="translate(196 262) rotate(-12) scale(.5)">
+      <path d="M-11 0 C-6 -6 -12 -8 -17 -6 C-12 -2 -6 1 0 1.4 Z"/>
+      <path d="M-11 0 C-6 -6 0 -8 5 -6 C0 -2 -6 1 -11 1.4 Z"/>
+    </g>
+  </g>
+
+  <!-- 地面与山路 -->
+  <path d="M0 512 Q100 500 200 512 Q300 524 400 512 L400 600 L0 600 Z" fill="#a8b090" opacity=".62"/>
+  <path d="M168 520 Q176 556 170 600 L206 600 Q200 556 208 520 Z" fill="#c0b89c" opacity=".5"/>
+  <g stroke="#b0a88c" stroke-width="1.3" fill="none" opacity=".4" stroke-dasharray="6 8" stroke-linecap="round">
+    <path d="M186 532 L184 570"/>
+  </g>
+
+  <!-- 会当凌绝顶：山巅上的人（极小，仰望/俯瞰） -->
+  <g transform="translate(190 316)" fill="#2f3a36">
+    <!-- 人（背影，立于峰顶） -->
+    <circle cx="0" cy="-9" r="3.4"/>
+    <path d="M-4 -5 Q0 -7 4 -5 L4 4 Q0 5.4 -4 4 Z"/>
+    <path d="M-3 4 L-4 10M3 4 L4 10" stroke="#2f3a36" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- 抬手指向远处 -->
+    <path d="M4 -3 Q8 -7 10 -11" stroke="#2f3a36" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- 一览众山小：远处矮山（对比） -->
+  <g fill="#a8b4ac" opacity=".45">
+    <path d="M320 500 Q336 470 352 498 Q368 476 384 500 Z"/>
+    <path d="M0 502 Q18 474 36 500 Q54 480 70 504 Z"/>
+  </g>
+
+  <!-- 近景草 -->
+  <g stroke="#8f9c72" stroke-width="1.7" fill="none" opacity=".62" stroke-linecap="round">
+    <path d="M42 580 q-2 -16 3 -22"/>
+    <path d="M56 582 q3 -14 -2 -20"/>
+    <path d="M350 588 q-2 -16 3 -22"/>
+  </g>
+</svg>

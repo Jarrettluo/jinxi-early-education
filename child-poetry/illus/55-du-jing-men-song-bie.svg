@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky55" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#28384e"/>
+      <stop offset=".26" stop-color="#3a4c62"/>
+      <stop offset=".5" stop-color="#6b7180"/>
+      <stop offset=".7" stop-color="#b8937e"/>
+      <stop offset=".86" stop-color="#d9b08c"/>
+      <stop offset="1" stop-color="#8a7a72"/>
+    </linearGradient>
+    <linearGradient id="river55" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a92a0"/>
+      <stop offset=".45" stop-color="#6b7788"/>
+      <stop offset="1" stop-color="#4a5666"/>
+    </linearGradient>
+    <linearGradient id="plain55" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7d8a8c"/>
+      <stop offset="1" stop-color="#6b7878"/>
+    </linearGradient>
+    <radialGradient id="moon55" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff2cc" stop-opacity=".75"/>
+      <stop offset=".42" stop-color="#e8d9ae" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#e8d9ae" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mirror55" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cloud55" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#e8e4da" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#e8e4da" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#sky55)"/>
+
+  <!-- 月下飞天镜 -->
+  <circle cx="288" cy="112" r="96" fill="url(#moon55)"/>
+  <circle cx="288" cy="112" r="28" fill="#fdf3d8" opacity=".92"/>
+  <g fill="#eee0b8" opacity=".35">
+    <circle cx="280" cy="104" r="4.6"/>
+    <circle cx="296" cy="120" r="3.2"/>
+  </g>
+
+  <!-- 云生结海楼 -->
+  <g fill="url(#cloud55)">
+    <ellipse cx="120" cy="176" rx="82" ry="28"/>
+    <ellipse cx="84" cy="186" rx="46" ry="17"/>
+    <ellipse cx="164" cy="188" rx="50" ry="19"/>
+    <ellipse cx="250" cy="222" rx="66" ry="22" opacity=".8"/>
+  </g>
+  <!-- 海市蜃楼：云中楼阁剪影（更淡） -->
+  <g opacity=".18" fill="#2f3a48">
+    <path d="M104 172 L104 148 L146 148 L146 172 Z"/>
+    <path d="M98 150 L125 132 L152 150 Z"/>
+    <path d="M112 148 L112 128 L138 128 L138 148 Z"/>
+    <path d="M106 130 L125 116 L144 130 Z"/>
+    <path d="M160 178 L160 160 L188 160 L188 178 Z"/>
+    <path d="M155 162 L174 150 L193 162 Z"/>
+  </g>
+
+  <!-- 山随平野尽：远山渐没入平原 -->
+  <path d="M0 330 Q40 296 80 318 Q120 288 160 312 Q200 292 240 314 Q280 300 320 316 Q360 304 400 312 L400 348 L0 348 Z" fill="#5d6a72" opacity=".6"/>
+
+  <!-- 江入大荒流：长江流入广阔原野 -->
+  <path d="M0 348 L400 342 L400 470 L0 478 Z" fill="url(#river55)"/>
+  <g stroke="#c9d8e0" stroke-width="1.3" fill="none" opacity=".4" stroke-linecap="round">
+    <path d="M24 370 q20 -5 40 0 t40 0"/>
+    <path d="M262 384 q18 -4 36 0 t36 0"/>
+    <path d="M76 412 q22 -6 44 0 t44 0" opacity=".7"/>
+    <path d="M244 440 q18 -5 36 0 t36 0" opacity=".6"/>
+  </g>
+  <!-- 江中月影：柔和光斑（不做竖直水柱） -->
+  <ellipse cx="282" cy="356" rx="26" ry="6" fill="#fdf3d8" opacity=".3"/>
+  <ellipse cx="282" cy="374" rx="18" ry="4.6" fill="#fdf3d8" opacity=".2"/>
+  <ellipse cx="282" cy="396" rx="12" ry="3.6" fill="#fdf3d8" opacity=".13"/>
+  <ellipse cx="282" cy="420" rx="8" ry="2.8" fill="#fdf3d8" opacity=".09"/>
+
+  <!-- 平野（大荒） -->
+  <path d="M0 470 Q100 458 200 470 Q300 482 400 470 L400 600 L0 600 Z" fill="url(#plain55)"/>
+  <path d="M0 522 Q110 512 220 522 Q320 532 400 522 L400 600 L0 600 Z" fill="#5f6c6c" opacity=".9"/>
+  <!-- 原野上的野草 -->
+  <g stroke="#7d8a70" stroke-width="1.6" fill="none" opacity=".55" stroke-linecap="round">
+    <path d="M40 500 q-3 -14 2 -20"/>
+    <path d="M52 502 q3 -12 -1 -18"/>
+    <path d="M330 508 q-3 -14 2 -20"/>
+    <path d="M342 510 q3 -12 -1 -18"/>
+  </g>
+
+  <!-- 仍怜故乡水：舟（远行） -->
+  <g transform="translate(196 496)">
+    <ellipse cx="0" cy="16" rx="50" ry="7" fill="#3f4a56" opacity=".4"/>
+    <path d="M-42 2 Q-34 14 -12 17 Q10 20 28 14 Q40 9 44 0 Q22 8 0 8 Q-22 8 -42 2 Z" fill="#5d4a38"/>
+    <path d="M-42 2 Q-20 -4 0 -3 Q22 -2 44 0 Q20 -1 0 -1 Q-20 -1 -42 2 Z" fill="#7d6752"/>
+    <path d="M-16 -3 Q-2 -18 12 -3 Z" fill="#4a3c2c"/>
+    <g fill="#241d16">
+      <circle cx="24" cy="-10" r="3.2"/>
+      <path d="M21 -7 Q24 -9 27 -7 L27 1 Q24 3 21 1 Z"/>
+    </g>
+  </g>
+
+  <!-- 万里送行舟：水波一路延伸 -->
+  <g stroke="#cfdde6" stroke-width="1.3" fill="none" opacity=".4" stroke-linecap="round">
+    <path d="M120 530 q22 -5 44 0"/>
+    <path d="M240 548 q20 -5 40 0" opacity=".8"/>
+    <path d="M140 574 q22 -5 44 0" opacity=".6"/>
+  </g>
+
+  <!-- 夜色暗角 -->
+  <path d="M0 0 L400 0 L400 44 L0 66 Z" fill="#171f2a" opacity=".4"/>
+</svg>

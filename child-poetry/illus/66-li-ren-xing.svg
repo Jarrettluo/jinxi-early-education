@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky66" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2e6d4"/>
+      <stop offset=".32" stop-color="#f6e8d2"/>
+      <stop offset=".62" stop-color="#f2e0c6"/>
+      <stop offset="1" stop-color="#e2cead"/>
+    </linearGradient>
+    <linearGradient id="water66" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9dde0"/>
+      <stop offset=".5" stop-color="#b0cbd0"/>
+      <stop offset="1" stop-color="#96b4bc"/>
+    </linearGradient>
+    <radialGradient id="sun66" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff4d0" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#fff4d0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="silk66" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2d0d8"/>
+      <stop offset="1" stop-color="#e2a8b8"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#sky66)"/>
+  <circle cx="312" cy="140" r="120" fill="url(#sun66)"/>
+  <!-- 三月三日的柳岸 -->
+  <g stroke="#9ab87c" fill="none" stroke-linecap="round" opacity=".6">
+    <path d="M30 0 C36 50 34 110 28 160" stroke-width="2.4"/>
+    <path d="M22 20 C8 56 4 104 8 152" stroke-width="1.6" opacity=".85"/>
+    <path d="M40 34 C56 66 60 112 54 158" stroke-width="1.5" opacity=".8"/>
+  </g>
+  <g fill="#a8c484" opacity=".65">
+    <ellipse cx="8" cy="156" rx="2" ry="4.4" transform="rotate(-8 8 156)"/>
+    <ellipse cx="54" cy="162" rx="2" ry="4.4" transform="rotate(6 54 162)"/>
+    <ellipse cx="28" cy="164" rx="1.8" ry="4" transform="rotate(-2 28 164)"/>
+  </g>
+  <!-- 远山 -->
+  <path d="M0 330 Q56 306 112 324 Q168 302 224 322 Q280 302 336 322 Q372 314 400 316 L400 350 L0 350 Z" fill="#a8b8a0" opacity=".4"/>
+  <!-- 曲江水面 -->
+  <path d="M0 352 L400 344 L400 600 L0 600 Z" fill="url(#water66)"/>
+  <g stroke="#e4f0f2" stroke-width="1.4" fill="none" opacity=".5" stroke-linecap="round">
+    <path d="M24 378 q20 -5 40 0 t40 0"/><path d="M264 394 q18 -4 36 0 t36 0"/>
+    <path d="M76 428 q22 -6 44 0 t44 0" opacity=".72"/><path d="M244 462 q18 -5 36 0 t36 0" opacity=".66"/>
+  </g>
+  <!-- 长安水边多丽人：三位仕女（襦裙、高髻） -->
+  <g>
+    <!-- 丽人一 -->
+    <g transform="translate(120 428)">
+      <ellipse cx="0" cy="66" rx="26" ry="5.4" fill="#8fa8ac" opacity=".2"/>
+      <!-- 裙 -->
+      <path d="M-16 26 Q-22 50 -18 66 Q0 72 18 66 Q22 50 16 26 Z" fill="url(#silk66)"/>
+      <path d="M-16 26 Q-20 46 -17 62 Q0 68 17 62 Q20 46 16 26 Z" fill="#eabcc8" opacity=".55"/>
+      <!-- 披帛 -->
+      <path d="M-14 4 Q-24 20 -20 40 Q-12 34 -8 16 Z" fill="#f6e4ea" opacity=".8"/>
+      <!-- 上衣 -->
+      <path d="M-11 -8 Q0 -12 11 -8 L12 28 Q0 32 -12 28 Z" fill="#e8d8e8"/>
+      <!-- 头 -->
+      <circle cx="0" cy="-20" r="8" fill="#f0d2b4"/>
+      <!-- 高髻 -->
+      <path d="M-8 -24 Q-10 -40 0 -42 Q10 -40 8 -24 Q0 -28 -8 -24 Z" fill="#2c2630"/>
+      <circle cx="0" cy="-44" r="5.4" fill="#2c2630"/>
+      <!-- 眼与唇 -->
+      <circle cx="-2.8" cy="-20" r="1" fill="#3a3230"/>
+      <circle cx="3" cy="-20" r="1" fill="#3a3230"/>
+      <path d="M-1.6 -15.6 Q0 -14.4 1.6 -15.6" stroke="#c9666e" stroke-width="1.2" fill="none"/>
+      <!-- 衣袖 -->
+      <path d="M-11 -2 Q-16 6 -15 14" stroke="#f0d2b4" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M11 -2 Q16 6 15 14" stroke="#f0d2b4" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- 丽人二（居中稍前） -->
+    <g transform="translate(178 412) scale(1.06)">
+      <ellipse cx="0" cy="66" rx="26" ry="5.4" fill="#8fa8ac" opacity=".22"/>
+      <path d="M-16 26 Q-22 50 -18 66 Q0 72 18 66 Q22 50 16 26 Z" fill="#e4c8dc"/>
+      <path d="M-16 26 Q-20 46 -17 62 Q0 68 17 62 Q20 46 16 26 Z" fill="#eec6d8" opacity=".5"/>
+      <path d="M-14 4 Q-24 20 -20 40 Q-12 34 -8 16 Z" fill="#f6e4ea" opacity=".85"/>
+      <path d="M-11 -8 Q0 -12 11 -8 L12 28 Q0 32 -12 28 Z" fill="#ecdae8"/>
+      <circle cx="0" cy="-20" r="8" fill="#f0d2b4"/>
+      <path d="M-8 -24 Q-10 -40 0 -42 Q10 -40 8 -24 Q0 -28 -8 -24 Z" fill="#2c2630"/>
+      <circle cx="0" cy="-44" r="5.6" fill="#2c2630"/>
+      <!-- 花钿 -->
+      <circle cx="0" cy="-26" r="1.2" fill="#d96a7a"/>
+      <circle cx="-2.8" cy="-20" r="1" fill="#3a3230"/>
+      <circle cx="3" cy="-20" r="1" fill="#3a3230"/>
+      <path d="M-1.6 -15.6 Q0 -14.4 1.6 -15.6" stroke="#c9666e" stroke-width="1.2" fill="none"/>
+      <path d="M-11 -2 Q-16 6 -15 14" stroke="#f0d2b4" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M11 -2 Q16 6 15 14" stroke="#f0d2b4" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- 丽人三 -->
+    <g transform="translate(236 432) scale(.98)">
+      <ellipse cx="0" cy="66" rx="24" ry="5" fill="#8fa8ac" opacity=".18"/>
+      <path d="M-16 26 Q-22 50 -18 66 Q0 72 18 66 Q22 50 16 26 Z" fill="#d8c4e0"/>
+      <path d="M-14 4 Q-24 20 -20 40 Q-12 34 -8 16 Z" fill="#f6e4ea" opacity=".78"/>
+      <path d="M-11 -8 Q0 -12 11 -8 L12 28 Q0 32 -12 28 Z" fill="#e8dae8"/>
+      <circle cx="0" cy="-20" r="7.8" fill="#f0d2b4"/>
+      <path d="M-8 -24 Q-10 -38 0 -40 Q10 -38 8 -24 Q0 -28 -8 -24 Z" fill="#2c2630"/>
+      <circle cx="0" cy="-42" r="5" fill="#2c2630"/>
+      <circle cx="-2.8" cy="-20" r="1" fill="#3a3230"/>
+      <circle cx="3" cy="-20" r="1" fill="#3a3230"/>
+    </g>
+  </g>
+  <!-- 态浓意远：淡淡的脂粉气（柔光点） -->
+  <g fill="#f6e8ec" opacity=".5">
+    <circle cx="96" cy="392" r="2"/>
+    <circle cx="146" cy="376" r="1.6"/>
+    <circle cx="214" cy="382" r="1.8"/>
+    <circle cx="262" cy="400" r="1.5"/>
+  </g>
+  <!-- 近岸草 -->
+  <path d="M0 552 Q100 542 200 552 Q300 562 400 552 L400 600 L0 600 Z" fill="#b0bc9a" opacity=".45"/>
+  <g stroke="#93a076" stroke-width="1.6" fill="none" opacity=".55" stroke-linecap="round">
+    <path d="M40 578 q-2 -14 3 -20"/><path d="M54 580 q3 -12 -2 -18"/>
+  </g>
+</svg>

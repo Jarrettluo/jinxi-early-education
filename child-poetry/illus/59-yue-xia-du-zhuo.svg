@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="night59" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d2839"/>
+      <stop offset=".3" stop-color="#28364a"/>
+      <stop offset=".58" stop-color="#364456"/>
+      <stop offset="1" stop-color="#2a3444"/>
+    </linearGradient>
+    <radialGradient id="moon59" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff4cf" stop-opacity=".55"/>
+      <stop offset=".4" stop-color="#e8dcb0" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#e8dcb0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ground59" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d4a52"/>
+      <stop offset="1" stop-color="#2c3740"/>
+    </linearGradient>
+    <radialGradient id="lamp59" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffcf8a" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#night59)"/>
+
+  <!-- 明月 -->
+  <circle cx="272" cy="126" r="104" fill="url(#moon59)"/>
+  <circle cx="272" cy="126" r="30" fill="#fdf5d9" opacity=".95"/>
+  <g fill="#eee2bd" opacity=".35">
+    <circle cx="264" cy="118" r="4.8"/>
+    <circle cx="282" cy="136" r="3.2"/>
+  </g>
+  <g fill="#e6eef7" opacity=".45">
+    <circle cx="56" cy="66" r="1.3"/><circle cx="130" cy="98" r="1.1"/>
+    <circle cx="340" cy="82" r="1.2"/><circle cx="86" cy="156" r="1"/>
+  </g>
+
+  <!-- 花间（花丛，前景） -->
+  <g opacity=".85">
+    <g stroke="#5d7a4a" stroke-width="2" fill="none" stroke-linecap="round">
+      <path d="M36 600 q-3 -40 4 -56"/><path d="M54 600 q3 -36 -2 -52"/>
+      <path d="M340 600 q-3 -40 4 -56"/><path d="M358 600 q3 -36 -2 -52"/>
+    </g>
+    <g fill="#c9b6d2">
+      <g transform="translate(38 538) scale(.9)">
+        <circle cx="0" cy="-6" r="5.6"/><circle cx="5.8" cy="-2" r="5.6"/><circle cx="3.6" cy="5.2" r="5.6"/>
+        <circle cx="-3.6" cy="5.2" r="5.6"/><circle cx="-5.8" cy="-2" r="5.6"/>
+      </g>
+      <g transform="translate(56 544) scale(.8)">
+        <circle cx="0" cy="-6" r="5.6"/><circle cx="5.8" cy="-2" r="5.6"/><circle cx="3.6" cy="5.2" r="5.6"/>
+        <circle cx="-3.6" cy="5.2" r="5.6"/>
+      </g>
+      <g transform="translate(342 540) scale(.86)">
+        <circle cx="0" cy="-6" r="5.6"/><circle cx="5.8" cy="-2" r="5.6"/><circle cx="3.6" cy="5.2" r="5.6"/>
+        <circle cx="-3.6" cy="5.2" r="5.6"/>
+      </g>
+      <g transform="translate(360 548) scale(.7)">
+        <circle cx="0" cy="-6" r="5.6"/><circle cx="5.8" cy="-2" r="5.6"/>
+      </g>
+    </g>
+    <g fill="#e0cfe6" opacity=".7">
+      <circle cx="38" cy="538" r="2"/><circle cx="342" cy="540" r="1.9"/>
+    </g>
+  </g>
+
+  <!-- 地面 -->
+  <path d="M0 470 Q100 458 200 470 Q300 482 400 470 L400 600 L0 600 Z" fill="url(#ground59)"/>
+  <path d="M0 530 Q110 520 220 530 Q320 540 400 530 L400 600 L0 600 Z" fill="#26313a" opacity=".9"/>
+
+  <!-- 石案 + 酒壶 + 杯 -->
+  <g transform="translate(196 442)">
+    <rect x="-46" y="0" width="92" height="6" rx="2" fill="#6b5a45"/>
+    <rect x="-46" y="6" width="92" height="4" fill="#4f4132"/>
+    <g stroke="#4a3c2c" stroke-width="4" stroke-linecap="round">
+      <path d="M-34 10v18M34 10v18"/>
+    </g>
+    <!-- 酒壶 -->
+    <g transform="translate(-14 -18)">
+      <ellipse cx="0" cy="18" rx="14" ry="3" fill="#141c24" opacity=".5"/>
+      <path d="M-9 16 C-12 8 -12 -2 -5 -6 C-2 -8 2 -8 5 -6 C12 -2 12 8 9 16 Z" fill="#8e9a58"/>
+      <path d="M-9 16 C-11 9 -11 0 -5 -5 C-3 -6 0 -7 0 -7 L0 16 Z" fill="#a3b06a"/>
+      <path d="M-4 -6 L-4 -10 L4 -10 L4 -6 Z" fill="#8e9a58"/>
+      <ellipse cx="0" cy="-10" rx="5" ry="1.8" fill="#6f7a44"/>
+      <circle cx="0" cy="-12.4" r="1.6" fill="#6f7a44"/>
+      <path d="M9 0 C14 -3 16 -7 16 -11 L12 -12 C12 -8 10 -5 7 -3 Z" fill="#8e9a58"/>
+      <path d="M-8 -3 C-14 -2 -16 5 -12 10" stroke="#8e9a58" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- 杯 -->
+    <g transform="translate(22 -8)">
+      <path d="M-7 0 Q-6 7 0 7 Q6 7 7 0 Z" fill="#d8dfc0"/>
+      <ellipse cx="0" cy="0" rx="7" ry="2.2" fill="#e8eed4"/>
+      <path d="M-7 0 Q-6 3 0 3 Q6 3 7 0 Z" fill="#a5b06a" opacity=".6"/>
+    </g>
+  </g>
+
+  <!-- 诗人（举杯邀明月） -->
+  <g transform="translate(112 452)">
+    <ellipse cx="-6" cy="58" rx="30" ry="6" fill="#141c24" opacity=".5"/>
+    <!-- 长袍 -->
+    <path d="M-14 14 Q-19 -14 -8 -28 Q0 -35 8 -28 Q19 -14 13 14 Q0 19 -14 14 Z" fill="#e2dcc8"/>
+    <path d="M-14 14 Q-17 26 -16 36 Q0 40 16 36 Q17 26 13 14 Z" fill="#d3ccb6"/>
+    <!-- 腰带 -->
+    <path d="M-13 -1 Q0 3 13 -1" stroke="#8a7a5c" stroke-width="2.4" fill="none"/>
+    <!-- 头（仰面对月） -->
+    <circle cx="2" cy="-36" r="8.8" fill="#d8b494"/>
+    <path d="M-6 -40 Q-7 -47 0 -48 Q8 -48 10 -41 Q3 -45 -2 -44 Q-5 -43 -6 -40 Z" fill="#3f3a33"/>
+    <circle cx="2" cy="-50" r="4" fill="#3f3a33"/>
+    <circle cx="6" cy="-37" r="1.1" fill="#3a3230"/>
+    <!-- 举杯的手（右臂高举） -->
+    <path d="M12 -16 Q22 -30 26 -42" stroke="#d8b494" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+    <!-- 手中的杯 -->
+    <g transform="translate(27 -45)">
+      <path d="M-5 0 Q-4 5 0 5 Q4 5 5 0 Z" fill="#e8eed4"/>
+      <ellipse cx="0" cy="0" rx="5" ry="1.6" fill="#f2f6e0"/>
+    </g>
+    <!-- 另一手垂下 -->
+    <path d="M-11 -14 Q-16 -6 -15 2" stroke="#d8b494" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- 对影成三人：月光下的两个影子 -->
+  <g opacity=".22" fill="#0f1520">
+    <ellipse cx="86" cy="518" rx="30" ry="7"/>
+    <path d="M76 516 Q74 494 84 482 Q92 476 98 484 Q106 496 102 516 Z"/>
+    <ellipse cx="146" cy="524" rx="26" ry="6"/>
+    <path d="M138 522 Q137 504 145 494 Q152 489 157 496 Q164 506 160 522 Z"/>
+  </g>
+
+  <!-- 月光带（照在诗人身上） -->
+  <path d="M250 160 L292 160 L206 520 L160 520 Z" fill="#fdf5d9" opacity=".05"/>
+</svg>

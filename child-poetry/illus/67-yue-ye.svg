@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="night67" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d2738"/>
+      <stop offset=".28" stop-color="#28344a"/>
+      <stop offset=".56" stop-color="#374254"/>
+      <stop offset="1" stop-color="#2a3240"/>
+    </linearGradient>
+    <radialGradient id="moon67" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff4cf" stop-opacity=".55"/>
+      <stop offset=".4" stop-color="#e8dcb0" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#e8dcb0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lamp67" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffcf8a" stop-opacity=".65"/>
+      <stop offset=".42" stop-color="#f0a050" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#f0a050" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wall67" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a4250"/>
+      <stop offset="1" stop-color="#2e3542"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#night67)"/>
+  <!-- 鄜州月 -->
+  <circle cx="286" cy="122" r="98" fill="url(#moon67)"/>
+  <circle cx="286" cy="122" r="28" fill="#fdf5d9" opacity=".94"/>
+  <g fill="#eee2bd" opacity=".32">
+    <circle cx="278" cy="114" r="4.4"/><circle cx="296" cy="132" r="3"/>
+  </g>
+  <g fill="#e6eef7" opacity=".42">
+    <circle cx="60" cy="66" r="1.3"/><circle cx="132" cy="100" r="1.1"/>
+    <circle cx="196" cy="62" r="1.1"/><circle cx="348" cy="176" r="1"/>
+  </g>
+  <!-- 闺中（屋内，窗与帷幔） -->
+  <g>
+    <!-- 窗 -->
+    <rect x="96" y="150" width="132" height="146" fill="#202a38"/>
+    <circle cx="188" cy="196" r="20" fill="#fdf5d9" opacity=".55"/>
+    <g fill="none" stroke="#161d28" stroke-linecap="square">
+      <rect x="96" y="150" width="132" height="146" stroke-width="7"/>
+      <path d="M162 150v146M96 223h132" stroke-width="3.6"/>
+      <path d="M129 150v146M195 150v146M96 186h132M96 260h132" stroke-width="1.8" opacity=".75"/>
+    </g>
+    <!-- 帷幔 -->
+    <path d="M92 146 Q80 200 86 300 L96 300 Q92 200 100 146 Z" fill="#4a3f52" opacity=".9"/>
+    <path d="M232 146 Q244 200 238 300 L228 300 Q232 200 224 146 Z" fill="#4a3f52" opacity=".9"/>
+    <!-- 月光入窗 -->
+    <path d="M110 296 L216 292 L196 470 L92 470 Z" fill="#fdf5d9" opacity=".055"/>
+  </g>
+  <!-- 闺中人（独看月，背影） -->
+  <g transform="translate(162 420)">
+    <ellipse cx="0" cy="52" rx="28" ry="5.6" fill="#141b24" opacity=".5"/>
+    <!-- 长裙 -->
+    <path d="M-16 8 Q-22 34 -19 52 Q0 58 19 52 Q22 34 16 8 Z" fill="#6d5a70"/>
+    <path d="M-16 8 Q-20 32 -18 50 Q0 56 18 50 Q20 32 16 8 Z" fill="#7d6a80" opacity=".6"/>
+    <!-- 上衣 -->
+    <path d="M-13 -14 Q0 -19 13 -14 L14 10 Q0 14 -14 10 Z" fill="#8a7890"/>
+    <!-- 披帛 -->
+    <path d="M-12 -10 Q-22 8 -18 28 Q-10 20 -6 2 Z" fill="#a894ac" opacity=".7"/>
+    <!-- 头（望月） -->
+    <circle cx="0" cy="-24" r="8.4" fill="#d8b89a"/>
+    <path d="M-8 -28 Q-9 -36 0 -37 Q9 -37 10 -29 Q3 -33 -3 -32 Q-6 -31 -8 -28 Z" fill="#2c2630"/>
+    <circle cx="0" cy="-39" r="4.6" fill="#2c2630"/>
+    <!-- 手扶窗棂 -->
+    <path d="M12 -8 Q18 -14 20 -20" stroke="#d8b89a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- 香雾云鬓湿：雾与烛光 -->
+  <g fill="#d8d0e0" opacity=".14">
+    <ellipse cx="140" cy="352" rx="90" ry="20"/>
+    <ellipse cx="200" cy="372" rx="76" ry="16"/>
+  </g>
+  <!-- 案上烛 -->
+  <g transform="translate(286 372)">
+    <ellipse cx="0" cy="44" rx="16" ry="4" fill="#161c26" opacity=".55"/>
+    <path d="M-9 40 Q-8 24 -4 18 L4 18 Q8 24 9 40 Z" fill="#b8935c"/>
+    <rect x="-2" y="6" width="4" height="13" fill="#f2e8cf"/>
+    <ellipse cx="0" cy="4" rx="4" ry="6.4" fill="#ffd68a"/>
+    <ellipse cx="0" cy="3" rx="2" ry="3.6" fill="#fff6d8"/>
+    <circle cx="0" cy="4" r="34" fill="url(#lamp67)"/>
+  </g>
+  <!-- 遥怜小儿女：两个小孩的剪影（睡在榻上） -->
+  <g transform="translate(112 488)" opacity=".7" fill="#3a3344">
+    <path d="M-30 12 Q-26 -4 -10 -6 Q6 -8 14 2 Q18 10 12 14 Z"/>
+    <circle cx="-14" cy="-6" r="5.4"/>
+    <g transform="translate(24 6) scale(.86)">
+      <path d="M-24 10 Q-20 -2 -8 -4 Q4 -6 10 2 Q14 8 10 12 Z"/>
+      <circle cx="-10" cy="-4" r="4.6"/>
+    </g>
+    <!-- 被褥 -->
+    <path d="M-38 14 Q0 22 42 14 L42 20 Q0 28 -38 20 Z" fill="#4a4356"/>
+  </g>
+  <!-- 夜色暗角 -->
+  <path d="M0 0 L400 0 L400 46 L0 68 Z" fill="#141a26" opacity=".42"/>
+  <path d="M0 576 L400 564 L400 600 L0 600 Z" fill="#141a26" opacity=".45"/>
+</svg>
