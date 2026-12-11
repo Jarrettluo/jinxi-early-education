@@ -316,7 +316,7 @@
       const poem = poems[currentIndex];
       const text = poem.title + '，' + poem.author + '。' + poem.content;
 
-      fetch('http://1.14.99.150:6006/tts', {
+      fetch('/tts-api/tts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
