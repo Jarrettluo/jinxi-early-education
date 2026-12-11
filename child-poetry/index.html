@@ -7,8 +7,6 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>儿童诗词歌赋</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=ZCOOL+XiaoWei&display=swap');
-    
     * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     
     :root {
@@ -20,7 +18,7 @@
     }
     
     html, body { height: 100%; overflow: hidden; }
-    body { font-family: 'Noto Serif SC', 'Songti SC', serif; color: var(--text-primary); }
+    body { font-family: 'Songti SC','Noto Serif CJK SC','Source Han Serif SC','SimSun',serif; color: var(--text-primary); }
     
     /* 顶部栏 */
     .top-bar {
@@ -31,7 +29,7 @@
       box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     }
     .top-left { display: flex; flex-direction: column; gap: 1px; }
-    .app-name { font-family: 'ZCOOL XiaoWei', serif; font-size: 17px; color: var(--accent); font-weight: bold; }
+    .app-name { font-family: 'Kaiti SC','STKaiti','KaiTi',serif; font-size: 17px; color: var(--accent); font-weight: bold; }
 
     .top-right { display: flex; align-items: center; gap: 8px; }
 
@@ -88,7 +86,7 @@
     }
     .toc-modal.show .toc-panel { transform: translateY(0); }
     .toc-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-    .toc-title { font-family: 'ZCOOL XiaoWei', serif; font-size: 17px; color: #3a2f26; letter-spacing: 2px; }
+    .toc-title { font-family: 'Kaiti SC','STKaiti','KaiTi',serif; font-size: 17px; color: #3a2f26; letter-spacing: 2px; }
     .toc-count { font-size: 11px; color: #b3a493; margin-left: 8px; letter-spacing: 0; }
     .toc-close {
       width: 28px; height: 28px; border: none; border-radius: 50%;
