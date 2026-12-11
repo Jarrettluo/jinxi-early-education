@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="night35" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#27303f"/>
+      <stop offset=".36" stop-color="#33404f"/>
+      <stop offset=".66" stop-color="#3b4653"/>
+      <stop offset="1" stop-color="#2c3540"/>
+    </linearGradient>
+    <radialGradient id="windowGlow35" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffe0a4" stop-opacity=".55"/>
+      <stop offset=".45" stop-color="#f7c47c" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#f7c47c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lattice35" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe8b8" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ffe8b8" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="snowLight35" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#dfe8f2" stop-opacity=".16"/>
+      <stop offset=".5" stop-color="#e8eff7" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#dfe8f2" stop-opacity=".12"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#night35)"/>
+
+  <!-- 窗户（夜深知雪重：窗纸被雪映白） -->
+  <g>
+    <!-- 窗框 -->
+    <rect x="118" y="86" width="164" height="150" fill="url(#snowLight35)"/>
+    <rect x="118" y="86" width="164" height="150" fill="none" stroke="#1d242f" stroke-width="8"/>
+    <g stroke="#1d242f" stroke-width="3.4">
+      <path d="M200 86v150M118 161h164"/>
+      <path d="M159 86v150M241 86v150M118 123h164M118 199h164" stroke-width="2"/>
+    </g>
+    <!-- 窗外光晕（雪映的亮） -->
+    <circle cx="200" cy="160" r="120" fill="url(#windowGlow35)"/>
+    <!-- 窗纸透出的柔光 -->
+    <rect x="124" y="92" width="152" height="138" fill="url(#lattice35)" opacity=".3"/>
+    <!-- 窗台上的积雪 -->
+    <path d="M114 236 Q160 228 200 233 Q244 228 286 236 Q244 242 200 239 Q156 242 114 236 Z" fill="#e8eff7" opacity=".38"/>
+    <path d="M120 240 Q162 234 200 238 Q240 234 280 240" stroke="#dbe6f0" stroke-width="1.6" fill="none" opacity=".35" stroke-linecap="round"/>
+  </g>
+
+  <!-- 屋内：衾枕（床与被子） -->
+  <g>
+    <rect x="24" y="392" width="150" height="14" rx="3" fill="#5a4636"/>
+    <rect x="24" y="406" width="150" height="60" fill="#4a3829"/>
+    <rect x="30" y="410" width="138" height="12" fill="#d9cbb2" opacity=".85"/>
+    <!-- 被子（隆起，暗示冷） -->
+    <path d="M54 396 Q88 366 128 380 Q158 392 156 408 L48 408 Q42 400 54 396 Z" fill="#8a95a4"/>
+    <path d="M58 396 Q90 374 124 386" stroke="#a3aebc" stroke-width="1.6" fill="none" opacity=".7"/>
+    <g stroke="#74808f" stroke-width="1.2" fill="none" opacity=".5">
+      <path d="M76 388 Q80 398 78 408"/>
+      <path d="M104 382 Q108 394 106 408"/>
+      <path d="M132 388 Q134 398 132 408"/>
+    </g>
+    <!-- 枕头 -->
+    <ellipse cx="44" cy="392" rx="22" ry="10" fill="#e2d8c4"/>
+    <path d="M26 392 Q44 384 62 392" stroke="#cfc4ad" stroke-width="1.4" fill="none"/>
+    <!-- 床脚 -->
+    <g stroke="#2f2317" stroke-width="3">
+      <path d="M32 466v22M166 466v22"/>
+    </g>
+  </g>
+
+  <!-- 折竹声：窗外竹枝被雪压弯 -->
+  <g opacity=".9">
+    <path d="M330 236 C332 200 336 170 344 148" stroke="#3f4a3c" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    <path d="M340 176 C354 168 364 162 372 152" stroke="#3f4a3c" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <!-- 压弯的竹梢（弯垂） -->
+    <path d="M344 148 C354 142 366 142 374 150" stroke="#3f4a3c" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <!-- 竹叶 -->
+    <g fill="#4a5a47">
+      <ellipse cx="352" cy="166" rx="9" ry="2.6" transform="rotate(-24 352 166)"/>
+      <ellipse cx="366" cy="156" rx="8" ry="2.4" transform="rotate(-30 366 156)"/>
+      <ellipse cx="340" cy="158" rx="7.4" ry="2.2" transform="rotate(-12 340 158)"/>
+    </g>
+    <!-- 竹叶上的雪 -->
+    <g fill="#e4ecf4" opacity=".7">
+      <ellipse cx="352" cy="162" rx="7" ry="1.8" transform="rotate(-24 352 162)"/>
+      <ellipse cx="366" cy="152" rx="6" ry="1.6" transform="rotate(-30 366 152)"/>
+    </g>
+  </g>
+  <!-- 折断落下的竹枝 -->
+  <g opacity=".55">
+    <path d="M268 268 L296 254" stroke="#3f4a3c" stroke-width="2.4" stroke-linecap="round"/>
+    <ellipse cx="272" cy="264" rx="7" ry="2.2" transform="rotate(-18 272 264)" fill="#4a5a47"/>
+    <ellipse cx="290" cy="256" rx="6" ry="2" transform="rotate(-18 290 256)" fill="#4a5a47"/>
+  </g>
+  <!-- 折竹的声响（短线） -->
+  <g stroke="#cfd8e2" fill="none" opacity=".3" stroke-linecap="round">
+    <path d="M310 258 q8 -4 16 0" stroke-width="1.4"/>
+    <path d="M316 248 q10 -6 20 0" stroke-width="1.1" opacity=".7"/>
+  </g>
+
+  <!-- 屋内地面与墙 -->
+  <path d="M0 466 L400 458 L400 600 L0 600 Z" fill="#2b3340"/>
+  <path d="M0 466 H400" stroke="#1d242f" stroke-width="2.4"/>
+  <!-- 地面窗光（雪映）：柔和椭圆光斑，不留硬边梯形 -->
+  <ellipse cx="196" cy="530" rx="62" ry="52" fill="#cfdcea" opacity=".07"/>
+  <ellipse cx="196" cy="520" rx="44" ry="34" fill="#dde8f2" opacity=".06"/>
+  <ellipse cx="196" cy="560" rx="34" ry="24" fill="#cfdcea" opacity=".05"/>
+
+  <!-- 桌上油灯（昏暗） -->
+  <g transform="translate(310 420)">
+    <ellipse cx="0" cy="30" rx="16" ry="4" fill="#161c26" opacity=".6"/>
+    <path d="M-11 26 Q-13 8 0 5 Q13 8 11 26 Z" fill="#a9855a" opacity=".85"/>
+    <ellipse cx="0" cy="26" rx="11" ry="3.6" fill="#8a6a45"/>
+    <ellipse cx="0" cy="-2" rx="3" ry="5.6" fill="#ffcf76" opacity=".85"/>
+    <circle cx="0" cy="-2" r="24" fill="#ffcf76" opacity=".1"/>
+  </g>
+
+  <!-- 雪花（窗外，纷纷） -->
+  <g fill="#eaf2fa">
+    <circle cx="86" cy="70" r="2.4" opacity=".8"/>
+    <circle cx="140" cy="46" r="1.8" opacity=".7"/>
+    <circle cx="212" cy="64" r="2.2" opacity=".75"/>
+    <circle cx="268" cy="40" r="1.6" opacity=".6"/>
+    <circle cx="322" cy="74" r="2.2" opacity=".7"/>
+    <circle cx="76" cy="140" r="2" opacity=".65"/>
+    <circle cx="332" cy="130" r="1.8" opacity=".6"/>
+    <circle cx="60" cy="210" r="2.2" opacity=".55"/>
+    <circle cx="344" cy="204" r="2" opacity=".55"/>
+    <circle cx="104" cy="262" r="1.8" opacity=".45"/>
+    <circle cx="300" cy="278" r="2" opacity=".45"/>
+  </g>
+
+  <!-- 夜色暗角 -->
+  <path d="M0 0 L400 0 L400 44 L0 66 Z" fill="#171d26" opacity=".5"/>
+  <path d="M0 574 L400 552 L400 600 L0 600 Z" fill="#171d26" opacity=".55"/>
+  <path d="M0 0 L0 600 L30 600 L22 0 Z" fill="#171d26" opacity=".4"/>
+</svg>

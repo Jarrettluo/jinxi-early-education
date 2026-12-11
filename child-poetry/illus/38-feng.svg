@@ -1,0 +1,327 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky38" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d6e2ea"/>
+      <stop offset=".32" stop-color="#e2e9e9"/>
+      <stop offset=".6" stop-color="#eae8d9"/>
+      <stop offset="1" stop-color="#d8dcc6"/>
+    </linearGradient>
+    <linearGradient id="water38" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9c6cf"/>
+      <stop offset=".45" stop-color="#94b4c0"/>
+      <stop offset="1" stop-color="#7d9fae"/>
+    </linearGradient>
+    <linearGradient id="bamboo38" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fa868"/>
+      <stop offset="1" stop-color="#6b8449"/>
+    </linearGradient>
+    <radialGradient id="windGlow38" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="leaf38" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c98f3c"/>
+      <stop offset=".5" stop-color="#b8732c"/>
+      <stop offset="1" stop-color="#96601f"/>
+    </linearGradient>
+    <linearGradient id="blossom38" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2bcc8"/>
+      <stop offset="1" stop-color="#e69aae"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#sky38)"/>
+
+  <!-- 风的流动（横贯画面的气流线） -->
+  <g stroke="#ffffff" fill="none" opacity=".4" stroke-linecap="round">
+    <path d="M-10 96 Q90 76 180 92 Q260 106 330 90 Q370 82 410 92" stroke-width="7"/>
+    <path d="M-10 140 Q80 124 170 138 Q250 150 330 136 Q372 130 410 138" stroke-width="4.4" opacity=".7"/>
+    <path d="M-10 178 Q100 166 190 176 Q270 186 340 174" stroke-width="3" opacity=".5"/>
+    <path d="M-10 62 Q70 48 150 58 Q220 66 290 55" stroke-width="2.4" opacity=".4"/>
+    <path d="M240 232 Q300 220 360 230 Q390 234 412 230" stroke-width="3.4" opacity=".45"/>
+  </g>
+
+  <!-- 解落三秋叶：飘落的秋叶 -->
+  <g>
+    <g fill="url(#leaf38)" opacity=".9">
+      <g transform="translate(96 200) rotate(-24)">
+        <path d="M0 0 Q-7 -8 0 -20 Q7 -8 0 0 Z"/>
+        <path d="M0 0 L0 -18" stroke="#8a5620" stroke-width=".8" fill="none"/>
+      </g>
+      <g transform="translate(152 236) rotate(18) scale(.9)">
+        <path d="M0 0 Q-7 -8 0 -20 Q7 -8 0 0 Z"/>
+        <path d="M0 0 L0 -18" stroke="#8a5620" stroke-width=".8" fill="none"/>
+      </g>
+      <g transform="translate(212 190) rotate(-40) scale(.8)">
+        <path d="M0 0 Q-7 -8 0 -20 Q7 -8 0 0 Z"/>
+      </g>
+      <g transform="translate(268 244) rotate(32) scale(.74)">
+        <path d="M0 0 Q-7 -8 0 -20 Q7 -8 0 0 Z"/>
+      </g>
+      <g transform="translate(330 208) rotate(-14) scale(.86)">
+        <path d="M0 0 Q-7 -8 0 -20 Q7 -8 0 0 Z"/>
+        <path d="M0 0 L0 -18" stroke="#8a5620" stroke-width=".8" fill="none"/>
+      </g>
+    </g>
+    <g fill="#d8a34c" opacity=".65">
+      <g transform="translate(60 168) rotate(46) scale(.6)">
+        <path d="M0 0 Q-7 -8 0 -20 Q7 -8 0 0 Z"/>
+      </g>
+      <g transform="translate(292 168) rotate(-52) scale(.55)">
+        <path d="M0 0 Q-7 -8 0 -20 Q7 -8 0 0 Z"/>
+      </g>
+      <g transform="translate(196 152) rotate(8) scale(.5)">
+        <path d="M0 0 Q-7 -8 0 -20 Q7 -8 0 0 Z"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- 能开二月花：独立花枝（有茎有枝，不贴竿） -->
+  <g transform="translate(148 336)">
+    <path d="M0 44 C-2 26 0 12 4 0" stroke="#7d9a5c" stroke-width="2.4" fill="none"/>
+    <path d="M2 20 Q-12 12 -18 2" stroke="#7d9a5c" stroke-width="1.8" fill="none"/>
+    <g fill="url(#blossom38)">
+      <g transform="translate(4 -4)">
+        <circle cx="0" cy="-6.4" r="5.6"/><circle cx="6" cy="-2" r="5.6"/>
+        <circle cx="3.7" cy="5.2" r="5.6"/><circle cx="-3.7" cy="5.2" r="5.6"/>
+        <circle cx="-6" cy="-2" r="5.6"/>
+      </g>
+      <g transform="translate(-20 0) scale(.78)">
+        <circle cx="0" cy="-6.4" r="5.6"/><circle cx="6" cy="-2" r="5.6"/>
+        <circle cx="3.7" cy="5.2" r="5.6"/><circle cx="-3.7" cy="5.2" r="5.6"/>
+      </g>
+      <g transform="translate(16 18) scale(.62)">
+        <circle cx="0" cy="-6.4" r="5.6"/><circle cx="6" cy="-2" r="5.6"/>
+        <circle cx="3.7" cy="5.2" r="5.6"/>
+      </g>
+    </g>
+    <g fill="#f6dce2" opacity=".8">
+      <circle cx="4" cy="-4" r="2.2"/>
+      <circle cx="-20" cy="0" r="1.7"/>
+    </g>
+    <!-- 花瓣被吹散 -->
+    <g fill="#eeb6c4" opacity=".75">
+      <ellipse cx="-38" cy="-14" rx="3.6" ry="2.4" transform="rotate(-32 -38 -14)"/>
+      <ellipse cx="-56" cy="-30" rx="3" ry="2" transform="rotate(-40 -56 -30)"/>
+    </g>
+  </g>
+
+  <!-- 过江千尺浪 -->
+  <path d="M0 372 L400 364 L400 600 L0 600 Z" fill="url(#water38)"/>
+  <g stroke="#e4f0f4" stroke-width="1.5" fill="none" opacity=".5" stroke-linecap="round">
+    <path d="M24 396 q20 -5 40 0 t40 0"/>
+    <path d="M150 404 q18 -4 36 0 t36 0" opacity=".7"/>
+    <path d="M262 412 q18 -4 36 0 t36 0"/>
+    <path d="M60 424 q22 -5 44 0 t44 0" opacity=".6"/>
+  </g>
+  <!-- 千尺浪：大浪（左侧涌起） -->
+  <g>
+    <path d="M-20 470 Q40 424 96 440 Q140 452 168 484 Q120 500 70 504 Q20 508 -20 496 Z" fill="#cfe4ea" opacity=".8"/>
+    <path d="M-20 480 Q36 446 88 458 Q126 468 150 492" stroke="#f2fafc" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>
+    <!-- 浪花 -->
+    <g fill="#ffffff" opacity=".85">
+      <circle cx="86" cy="440" r="5"/>
+      <circle cx="100" cy="432" r="4"/>
+      <circle cx="116" cy="442" r="3.6"/>
+      <circle cx="70" cy="436" r="3.4"/>
+    </g>
+    <g stroke="#ffffff" stroke-width="1.6" fill="none" opacity=".6" stroke-linecap="round">
+      <path d="M64 428 q4 -8 0 -14"/>
+      <path d="M92 424 q5 -9 1 -15"/>
+      <path d="M120 430 q4 -8 0 -13"/>
+    </g>
+  </g>
+  <!-- 右侧更大的浪 -->
+  <g>
+    <path d="M230 520 Q282 466 340 484 Q384 498 412 534 L412 560 Q356 540 306 546 Q262 550 230 536 Z" fill="#c4dde5" opacity=".75"/>
+    <path d="M238 526 Q288 484 340 498 Q376 508 404 536" stroke="#f2fafc" stroke-width="2.6" fill="none" opacity=".6" stroke-linecap="round"/>
+    <g fill="#ffffff" opacity=".7">
+      <circle cx="330" cy="484" r="4.2"/>
+      <circle cx="346" cy="478" r="3.4"/>
+      <circle cx="360" cy="488" r="3"/>
+    </g>
+  </g>
+
+  <!-- 入竹万竿斜：竹林被风吹斜（右侧） -->
+  <g>
+    <!-- 多根竹竿（统一右倾，暗示风） -->
+    <g stroke="url(#bamboo38)" stroke-linecap="round" fill="none">
+      <path d="M250 600 C256 500 268 400 288 300" stroke-width="5"/>
+      <path d="M272 600 C280 508 294 412 314 320" stroke-width="4.6"/>
+      <path d="M296 600 C306 512 320 420 342 332" stroke-width="4.2"/>
+      <path d="M320 600 C332 520 346 432 368 348" stroke-width="3.8"/>
+      <path d="M344 600 C356 528 370 448 390 368" stroke-width="3.4"/>
+    </g>
+    <!-- 竹节 -->
+    <g stroke="#5d7440" stroke-width="1.4" fill="none" opacity=".75" stroke-linecap="round">
+      <path d="M262 520 L268 518M276 470 L282 468M290 420 L296 418M304 370 L310 368"/>
+      <path d="M284 520 L290 518M298 468 L304 466M312 416 L318 414"/>
+      <path d="M308 528 L314 526M322 476 L328 474M336 424 L342 422"/>
+      <path d="M332 536 L338 534M346 484 L352 482"/>
+    </g>
+    <!-- 竹叶：从竹竿上生出的细枝与叶片（确保连接） -->
+      <path d="M252.0 556.0 Q246.0 552.4 240.0 552.0" stroke="#7f9a5c" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/>
+      <g fill="#8faa68">
+        <ellipse cx="240.0" cy="552.0" rx="7.6" ry="2.4" transform="rotate(-28 240.0 552.0)"/>
+        <ellipse cx="234.0" cy="548.6" rx="6" ry="2" transform="rotate(-16 234.0 548.6)" opacity=".85"/>
+        <ellipse cx="237.0" cy="555.6" rx="5.4" ry="1.8" transform="rotate(-34 237.0 555.6)" opacity=".8"/>
+      </g>
+      <path d="M259.0 486.0 Q251.0 484.4 243.0 487.0" stroke="#7f9a5c" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/>
+      <g fill="#8faa68">
+        <ellipse cx="243.0" cy="487.0" rx="7.6" ry="2.4" transform="rotate(-28 243.0 487.0)"/>
+        <ellipse cx="237.0" cy="483.6" rx="6" ry="2" transform="rotate(-16 237.0 483.6)" opacity=".85"/>
+        <ellipse cx="240.0" cy="490.6" rx="5.4" ry="1.8" transform="rotate(-34 240.0 490.6)" opacity=".8"/>
+      </g>
+      <path d="M268.0 412.0 Q258.0 412.4 248.0 418.0" stroke="#7f9a5c" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/>
+      <g fill="#8faa68">
+        <ellipse cx="248.0" cy="418.0" rx="7.6" ry="2.4" transform="rotate(-28 248.0 418.0)"/>
+        <ellipse cx="242.0" cy="414.6" rx="6" ry="2" transform="rotate(-16 242.0 414.6)" opacity=".85"/>
+        <ellipse cx="245.0" cy="421.6" rx="5.4" ry="1.8" transform="rotate(-34 245.0 421.6)" opacity=".8"/>
+      </g>
+      <path d="M278.0 344.0 Q266.0 340.4 254.0 340.0" stroke="#7f9a5c" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/>
+      <g fill="#8faa68">
+        <ellipse cx="254.0" cy="340.0" rx="7.6" ry="2.4" transform="rotate(-28 254.0 340.0)"/>
+        <ellipse cx="248.0" cy="336.6" rx="6" ry="2" transform="rotate(-16 248.0 336.6)" opacity=".85"/>
+        <ellipse cx="251.0" cy="343.6" rx="5.4" ry="1.8" transform="rotate(-34 251.0 343.6)" opacity=".8"/>
+      </g>
+      <path d="M288.0 302.0 Q282.0 300.4 276.0 303.0" stroke="#7f9a5c" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/>
+      <g fill="#8faa68">
+        <ellipse cx="276.0" cy="303.0" rx="7.6" ry="2.4" transform="rotate(-28 276.0 303.0)"/>
+        <ellipse cx="270.0" cy="299.6" rx="6" ry="2" transform="rotate(-16 270.0 299.6)" opacity=".85"/>
+        <ellipse cx="273.0" cy="306.6" rx="5.4" ry="1.8" transform="rotate(-34 273.0 306.6)" opacity=".8"/>
+      </g>
+      <path d="M274.0 560.0 Q266.0 560.4 258.0 566.0" stroke="#7f9a5c" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/>
+      <g fill="#8faa68">
+        <ellipse cx="258.0" cy="566.0" rx="7.6" ry="2.4" transform="rotate(-28 258.0 566.0)"/>
+        <ellipse cx="252.0" cy="562.6" rx="6" ry="2" transform="rotate(-16 252.0 562.6)" opacity=".85"/>
+        <ellipse cx="255.0" cy="569.6" rx="5.4" ry="1.8" transform="rotate(-34 255.0 569.6)" opacity=".8"/>
+      </g>
+      <path d="M282.0 482.0 Q272.0 478.4 262.0 478.0" stroke="#7f9a5c" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/>
+      <g fill="#8faa68">
+        <ellipse cx="262.0" cy="478.0" rx="7.6" ry="2.4" transform="rotate(-28 262.0 478.0)"/>
+        <ellipse cx="256.0" cy="474.6" rx="6" ry="2" transform="rotate(-16 256.0 474.6)" opacity=".85"/>
+        <ellipse cx="259.0" cy="481.6" rx="5.4" ry="1.8" transform="rotate(-34 259.0 481.6)" opacity=".8"/>
+      </g>
+      <path d="M294.0 404.0 Q282.0 402.4 270.0 405.0" stroke="#7f9a5c" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/>
+      <g fill="#8faa68">
+        <ellipse cx="270.0" cy="405.0" rx="7.6" ry="2.4" transform="rotate(-28 270.0 405.0)"/>
+        <ellipse cx="264.0" cy="401.6" rx="6" ry="2" transform="rotate(-16 264.0 401.6)" opacity=".85"/>
+        <ellipse cx="267.0" cy="408.6" rx="5.4" ry="1.8" transform="rotate(-34 267.0 408.6)" opacity=".8"/>
+      </g>
+      <path d="M303.0 362.0 Q297.0 362.4 291.0 368.0" stroke="#7f9a5c" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/>
+      <g fill="#8faa68">
+        <ellipse cx="291.0" cy="368.0" rx="7.6" ry="2.4" transform="rotate(-28 291.0 368.0)"/>
+        <ellipse cx="285.0" cy="364.6" rx="6" ry="2" transform="rotate(-16 285.0 364.6)" opacity=".85"/>
+        <ellipse cx="288.0" cy="371.6" rx="5.4" ry="1.8" transform="rotate(-34 288.0 371.6)" opacity=".8"/>
+      </g>
+      <path d="M314.0 322.0 Q306.0 318.4 298.0 318.0" stroke="#7f9a5c" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/>
+      <g fill="#8faa68">
+        <ellipse cx="298.0" cy="318.0" rx="7.6" ry="2.4" transform="rotate(-28 298.0 318.0)"/>
+        <ellipse cx="292.0" cy="314.6" rx="6" ry="2" transform="rotate(-16 292.0 314.6)" opacity=".85"/>
+        <ellipse cx="295.0" cy="321.6" rx="5.4" ry="1.8" transform="rotate(-34 295.0 321.6)" opacity=".8"/>
+      </g>
+      <path d="M299.0 558.0 Q289.0 556.4 279.0 559.0" stroke="#7f9a5c" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/>
+      <g fill="#8faa68">
+        <ellipse cx="279.0" cy="559.0" rx="7.6" ry="2.4" transform="rotate(-28 279.0 559.0)"/>
+        <ellipse cx="273.0" cy="555.6" rx="6" ry="2" transform="rotate(-16 273.0 555.6)" opacity=".85"/>
+        <ellipse cx="276.0" cy="562.6" rx="5.4" ry="1.8" transform="rotate(-34 276.0 562.6)" opacity=".8"/>
+      </g>
+      <path d="M308.0 482.0 Q296.0 482.4 284.0 488.0" stroke="#7f9a5c" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/>
+      <g fill="#8faa68">
+        <ellipse cx="284.0" cy="488.0" rx="7.6" ry="2.4" transform="rotate(-28 284.0 488.0)"/>
+        <ellipse cx="278.0" cy="484.6" rx="6" ry="2" transform="rotate(-16 278.0 484.6)" opacity=".85"/>
+        <ellipse cx="281.0" cy="491.6" rx="5.4" ry="1.8" transform="rotate(-34 281.0 491.6)" opacity=".8"/>
+      </g>
+      <path d="M322.0 402.0 Q316.0 398.4 310.0 398.0" stroke="#7f9a5c" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/>
+      <g fill="#8faa68">
+        <ellipse cx="310.0" cy="398.0" rx="7.6" ry="2.4" transform="rotate(-28 310.0 398.0)"/>
+        <ellipse cx="304.0" cy="394.6" rx="6" ry="2" transform="rotate(-16 304.0 394.6)" opacity=".85"/>
+        <ellipse cx="307.0" cy="401.6" rx="5.4" ry="1.8" transform="rotate(-34 307.0 401.6)" opacity=".8"/>
+      </g>
+      <path d="M333.0 360.0 Q325.0 358.4 317.0 361.0" stroke="#7f9a5c" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/>
+      <g fill="#8faa68">
+        <ellipse cx="317.0" cy="361.0" rx="7.6" ry="2.4" transform="rotate(-28 317.0 361.0)"/>
+        <ellipse cx="311.0" cy="357.6" rx="6" ry="2" transform="rotate(-16 311.0 357.6)" opacity=".85"/>
+        <ellipse cx="314.0" cy="364.6" rx="5.4" ry="1.8" transform="rotate(-34 314.0 364.6)" opacity=".8"/>
+      </g>
+      <path d="M342.0 334.0 Q332.0 334.4 322.0 340.0" stroke="#7f9a5c" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/>
+      <g fill="#8faa68">
+        <ellipse cx="322.0" cy="340.0" rx="7.6" ry="2.4" transform="rotate(-28 322.0 340.0)"/>
+        <ellipse cx="316.0" cy="336.6" rx="6" ry="2" transform="rotate(-16 316.0 336.6)" opacity=".85"/>
+        <ellipse cx="319.0" cy="343.6" rx="5.4" ry="1.8" transform="rotate(-34 319.0 343.6)" opacity=".8"/>
+      </g>
+      <path d="M323.0 560.0 Q311.0 556.4 299.0 556.0" stroke="#7f9a5c" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/>
+      <g fill="#8faa68">
+        <ellipse cx="299.0" cy="556.0" rx="7.6" ry="2.4" transform="rotate(-28 299.0 556.0)"/>
+        <ellipse cx="293.0" cy="552.6" rx="6" ry="2" transform="rotate(-16 293.0 552.6)" opacity=".85"/>
+        <ellipse cx="296.0" cy="559.6" rx="5.4" ry="1.8" transform="rotate(-34 296.0 559.6)" opacity=".8"/>
+      </g>
+      <path d="M334.0 484.0 Q328.0 482.4 322.0 485.0" stroke="#7f9a5c" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/>
+      <g fill="#8faa68">
+        <ellipse cx="322.0" cy="485.0" rx="7.6" ry="2.4" transform="rotate(-28 322.0 485.0)"/>
+        <ellipse cx="316.0" cy="481.6" rx="6" ry="2" transform="rotate(-16 316.0 481.6)" opacity=".85"/>
+        <ellipse cx="319.0" cy="488.6" rx="5.4" ry="1.8" transform="rotate(-34 319.0 488.6)" opacity=".8"/>
+      </g>
+      <path d="M350.0 402.0 Q342.0 402.4 334.0 408.0" stroke="#7f9a5c" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/>
+      <g fill="#8faa68">
+        <ellipse cx="334.0" cy="408.0" rx="7.6" ry="2.4" transform="rotate(-28 334.0 408.0)"/>
+        <ellipse cx="328.0" cy="404.6" rx="6" ry="2" transform="rotate(-16 328.0 404.6)" opacity=".85"/>
+        <ellipse cx="331.0" cy="411.6" rx="5.4" ry="1.8" transform="rotate(-34 331.0 411.6)" opacity=".8"/>
+      </g>
+      <path d="M360.0 372.0 Q350.0 368.4 340.0 368.0" stroke="#7f9a5c" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/>
+      <g fill="#8faa68">
+        <ellipse cx="340.0" cy="368.0" rx="7.6" ry="2.4" transform="rotate(-28 340.0 368.0)"/>
+        <ellipse cx="334.0" cy="364.6" rx="6" ry="2" transform="rotate(-16 334.0 364.6)" opacity=".85"/>
+        <ellipse cx="337.0" cy="371.6" rx="5.4" ry="1.8" transform="rotate(-34 337.0 371.6)" opacity=".8"/>
+      </g>
+      <path d="M368.0 350.0 Q356.0 348.4 344.0 351.0" stroke="#7f9a5c" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/>
+      <g fill="#8faa68">
+        <ellipse cx="344.0" cy="351.0" rx="7.6" ry="2.4" transform="rotate(-28 344.0 351.0)"/>
+        <ellipse cx="338.0" cy="347.6" rx="6" ry="2" transform="rotate(-16 338.0 347.6)" opacity=".85"/>
+        <ellipse cx="341.0" cy="354.6" rx="5.4" ry="1.8" transform="rotate(-34 341.0 354.6)" opacity=".8"/>
+      </g>
+      <path d="M347.0 562.0 Q341.0 562.4 335.0 568.0" stroke="#7f9a5c" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/>
+      <g fill="#8faa68">
+        <ellipse cx="335.0" cy="568.0" rx="7.6" ry="2.4" transform="rotate(-28 335.0 568.0)"/>
+        <ellipse cx="329.0" cy="564.6" rx="6" ry="2" transform="rotate(-16 329.0 564.6)" opacity=".85"/>
+        <ellipse cx="332.0" cy="571.6" rx="5.4" ry="1.8" transform="rotate(-34 332.0 571.6)" opacity=".8"/>
+      </g>
+      <path d="M358.0 486.0 Q350.0 482.4 342.0 482.0" stroke="#7f9a5c" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/>
+      <g fill="#8faa68">
+        <ellipse cx="342.0" cy="482.0" rx="7.6" ry="2.4" transform="rotate(-28 342.0 482.0)"/>
+        <ellipse cx="336.0" cy="478.6" rx="6" ry="2" transform="rotate(-16 336.0 478.6)" opacity=".85"/>
+        <ellipse cx="339.0" cy="485.6" rx="5.4" ry="1.8" transform="rotate(-34 339.0 485.6)" opacity=".8"/>
+      </g>
+      <path d="M376.0 404.0 Q366.0 402.4 356.0 405.0" stroke="#7f9a5c" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/>
+      <g fill="#8faa68">
+        <ellipse cx="356.0" cy="405.0" rx="7.6" ry="2.4" transform="rotate(-28 356.0 405.0)"/>
+        <ellipse cx="350.0" cy="401.6" rx="6" ry="2" transform="rotate(-16 350.0 401.6)" opacity=".85"/>
+        <ellipse cx="353.0" cy="408.6" rx="5.4" ry="1.8" transform="rotate(-34 353.0 408.6)" opacity=".8"/>
+      </g>
+      <path d="M384.0 380.0 Q372.0 380.4 360.0 386.0" stroke="#7f9a5c" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/>
+      <g fill="#8faa68">
+        <ellipse cx="360.0" cy="386.0" rx="7.6" ry="2.4" transform="rotate(-28 360.0 386.0)"/>
+        <ellipse cx="354.0" cy="382.6" rx="6" ry="2" transform="rotate(-16 354.0 382.6)" opacity=".85"/>
+        <ellipse cx="357.0" cy="389.6" rx="5.4" ry="1.8" transform="rotate(-34 357.0 389.6)" opacity=".8"/>
+      </g>
+      <path d="M390.0 370.0 Q384.0 366.4 378.0 366.0" stroke="#7f9a5c" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/>
+      <g fill="#8faa68">
+        <ellipse cx="378.0" cy="366.0" rx="7.6" ry="2.4" transform="rotate(-28 378.0 366.0)"/>
+        <ellipse cx="372.0" cy="362.6" rx="6" ry="2" transform="rotate(-16 372.0 362.6)" opacity=".85"/>
+        <ellipse cx="375.0" cy="369.6" rx="5.4" ry="1.8" transform="rotate(-34 375.0 369.6)" opacity=".8"/>
+      </g>
+    <!-- 被风吹落的竹叶 -->
+    <g fill="#8fa868" opacity=".65" transform="rotate(-24 220 420)">
+      <ellipse cx="220" cy="420" rx="8" ry="2.2"/>
+      <ellipse cx="196" cy="446" rx="7" ry="2"/>
+      <ellipse cx="176" cy="470" rx="6.4" ry="1.8"/>
+    </g>
+  </g>
+
+  <!-- 近岸 -->
+  <path d="M0 546 Q90 534 180 546 Q80 566 40 600 L0 600 Z" fill="#a8b892" opacity=".6"/>
+  <g stroke="#8fa276" stroke-width="1.8" fill="none" opacity=".6" stroke-linecap="round">
+    <path d="M36 582 q-2 -16 3 -22"/>
+    <path d="M50 584 q3 -14 -2 -20"/>
+  </g>
+</svg>

@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky36" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dfeaef"/>
+      <stop offset=".34" stop-color="#e9f0ee"/>
+      <stop offset=".64" stop-color="#edefe2"/>
+      <stop offset="1" stop-color="#dde4d3"/>
+    </linearGradient>
+    <linearGradient id="pond36" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b7d4d0"/>
+      <stop offset=".45" stop-color="#a3c6c4"/>
+      <stop offset="1" stop-color="#8bb2b4"/>
+    </linearGradient>
+    <linearGradient id="bank36" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b3c29d"/>
+      <stop offset="1" stop-color="#98aa84"/>
+    </linearGradient>
+    <radialGradient id="sun36" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff4d2" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#fff4d2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lotusLeaf36" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fb877"/>
+      <stop offset="1" stop-color="#6f9a5f"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#sky36)"/>
+  <circle cx="316" cy="120" r="120" fill="url(#sun36)"/>
+
+  <!-- 远岸柳影 -->
+  <g opacity=".45">
+    <ellipse cx="60" cy="300" rx="40" ry="22" fill="#8aa877"/>
+    <ellipse cx="126" cy="292" rx="32" ry="18" fill="#93b07e"/>
+    <ellipse cx="336" cy="296" rx="36" ry="20" fill="#8aa877"/>
+  </g>
+  <g stroke="#7d8f6a" stroke-width="2" fill="none" opacity=".4" stroke-linecap="round">
+    <path d="M60 316 Q58 338 56 358"/>
+    <path d="M126 306 Q124 330 122 352"/>
+    <path d="M336 312 Q334 334 332 356"/>
+  </g>
+
+  <!-- 池塘 -->
+  <path d="M0 330 L400 322 L400 600 L0 600 Z" fill="url(#pond36)"/>
+  <g stroke="#e2f0ee" stroke-width="1.3" fill="none" opacity=".55" stroke-linecap="round">
+    <path d="M24 356 q20 -5 40 0 t40 0"/>
+    <path d="M262 370 q18 -4 36 0 t36 0"/>
+    <path d="M76 404 q22 -6 44 0 t44 0" opacity=".75"/>
+    <path d="M248 432 q18 -5 36 0 t36 0" opacity=".7"/>
+  </g>
+
+  <!-- 莲花与荷叶（偷采白莲） -->
+  <g>
+    <!-- 荷叶若干 -->
+    <g>
+      <ellipse cx="76" cy="452" rx="46" ry="17" fill="url(#lotusLeaf36)" opacity=".9"/>
+      <ellipse cx="76" cy="448" rx="38" ry="13" fill="#9cc482" opacity=".6"/>
+      <g stroke="#5d8250" stroke-width="1" fill="none" opacity=".55">
+        <path d="M76 452 L40 446M76 452 L112 448M76 452 L60 462M76 452 L96 462M76 452 L76 440"/>
+      </g>
+      <ellipse cx="330" cy="486" rx="40" ry="15" fill="url(#lotusLeaf36)" opacity=".85"/>
+      <ellipse cx="330" cy="482" rx="32" ry="11" fill="#9cc482" opacity=".55"/>
+      <ellipse cx="206" cy="532" rx="52" ry="18" fill="url(#lotusLeaf36)" opacity=".9"/>
+      <ellipse cx="206" cy="528" rx="42" ry="13.6" fill="#a3c98a" opacity=".55"/>
+      <g stroke="#5d8250" stroke-width="1" fill="none" opacity=".5">
+        <path d="M206 532 L162 526M206 532 L250 528M206 532 L186 544M206 532 L228 544"/>
+      </g>
+    </g>
+    <!-- 白莲花（被采走的一朵在船里，池中余一朵） -->
+    <g transform="translate(300 442)">
+      <path d="M0 22 Q-1 8 0 0" stroke="#6f9a5f" stroke-width="2.2" fill="none"/>
+      <g fill="#fbfdfb">
+        <ellipse cx="0" cy="-2" rx="9" ry="13" transform="rotate(-18 0 -2)"/>
+        <ellipse cx="0" cy="-2" rx="9" ry="13" transform="rotate(18 0 -2)"/>
+        <ellipse cx="0" cy="-4" rx="7" ry="11"/>
+      </g>
+      <g fill="#e8eef0" opacity=".8">
+        <ellipse cx="-5" cy="-1" rx="4.4" ry="7" transform="rotate(-26 -5 -1)"/>
+        <ellipse cx="5" cy="-1" rx="4.4" ry="7" transform="rotate(26 5 -1)"/>
+      </g>
+      <circle cx="0" cy="-8" r="2.4" fill="#f2d98c"/>
+    </g>
+  </g>
+
+  <!-- 小艇（小娃撑小艇） -->
+  <g transform="translate(190 430) rotate(-4)">
+    <ellipse cx="0" cy="18" rx="56" ry="8" fill="#6f8f90" opacity=".32"/>
+    <!-- 船身 -->
+    <path d="M-46 4 Q-36 17 -12 20 Q12 23 34 16 Q48 10 52 2 Q26 10 0 10 Q-26 10 -46 4 Z" fill="#8a6a48"/>
+    <path d="M-46 4 Q-22 -4 0 -3 Q28 -2 52 2 Q24 0 0 0 Q-24 0 -46 4 Z" fill="#a8825c"/>
+    <path d="M-44 4 Q-18 10 2 10 Q28 10 50 3" stroke="#7a5c3e" stroke-width="1.1" fill="none" opacity=".6"/>
+    <!-- 小娃（背对，双手撑篙） -->
+    <g transform="translate(-10 -6)">
+      <!-- 身 -->
+      <path d="M-8 2 Q0 -2 8 2 L9 18 Q0 21 -9 18 Z" fill="#c96b58"/>
+      <!-- 头 -->
+      <circle cx="0" cy="-6" r="7" fill="#e0b088"/>
+      <!-- 双髻（孩童） -->
+      <path d="M-6 -11 Q-7 -15 -5 -16 Q-3.4 -14 -4 -11 Z" fill="#3f3a33"/>
+      <path d="M6 -11 Q7 -15 5 -16 Q3.4 -14 4 -11 Z" fill="#3f3a33"/>
+      <!-- 篙：从右上斜插到船外水中（先画篙，身体与手盖在其上） -->
+      <path d="M30 -30 Q16 -4 6 30" stroke="#8a6a45" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <!-- 双手：一上一下握住篙 -->
+      <path d="M8 2 Q18 -8 24 -18" stroke="#e0b088" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+      <path d="M6 12 Q14 4 18 -4" stroke="#e0b088" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      <!-- 手掌（明确握持点） -->
+      <circle cx="24" cy="-19" r="3" fill="#e0b088"/>
+      <circle cx="18.4" cy="-4.6" r="2.8" fill="#e0b088"/>
+      <!-- 篙入水的水花 -->
+      <g stroke="#eef8f6" stroke-width="1.4" fill="none" opacity=".7" stroke-linecap="round">
+        <ellipse cx="6" cy="32" rx="7" ry="2.2"/>
+        <path d="M-1 36 q7 -3 14 0" opacity=".6"/>
+      </g>
+    </g>
+    <!-- 船里的白莲（放在船内篮中，明确归属） -->
+    <g transform="translate(18 2)">
+      <!-- 小竹篮 -->
+      <path d="M-14 2 Q0 6 14 2 L11 12 Q0 16 -11 12 Z" fill="#b89a6e"/>
+      <path d="M-14 2 Q0 6 14 2" stroke="#9a7f57" stroke-width="1.6" fill="none"/>
+      <g stroke="#9a7f57" stroke-width="1" fill="none" opacity=".6">
+        <path d="M-8 4 L-7 12M-2 5 L-2 13M4 5 L4 13M10 4 L9 12"/>
+      </g>
+      <!-- 篮中白莲 -->
+      <g transform="translate(0 -8) scale(.72)">
+        <g fill="#fbfdfb">
+          <ellipse cx="0" cy="0" rx="7" ry="10" transform="rotate(-18 0 0)"/>
+          <ellipse cx="0" cy="0" rx="7" ry="10" transform="rotate(18 0 0)"/>
+          <ellipse cx="0" cy="-2" rx="5.4" ry="8.4"/>
+        </g>
+        <circle cx="0" cy="-5" r="1.8" fill="#e8d18c"/>
+      </g>
+      <!-- 荷叶盖在篮边 -->
+      <ellipse cx="-11" cy="0" rx="8" ry="3.4" fill="#8fb877" opacity=".85"/>
+    </g>
+  </g>
+
+  <!-- 浮萍一道开：船后划开的水道 -->
+  <g>
+    <!-- 被船划开的水道：柔和反光，不做白色直条 -->
+    <path d="M238 458 Q292 478 348 500 Q354 505 348 508 Q290 488 234 466 Z" fill="#d8eae8" opacity=".34"/>
+    <g stroke="#eaf6f4" stroke-width="1.4" fill="none" opacity=".5" stroke-linecap="round">
+      <path d="M246 464 q16 6 32 10"/>
+      <path d="M272 476 q16 6 32 10" opacity=".8"/>
+      <path d="M300 488 q14 5 28 9" opacity=".65"/>
+    </g>
+    <!-- 浮萍（成片，被水道分开） -->
+    <g fill="#8fb87a" opacity=".8">
+      <circle cx="262" cy="446" r="4.4"/><circle cx="276" cy="452" r="3.6"/>
+      <circle cx="292" cy="444" r="4"/><circle cx="306" cy="450" r="3.4"/>
+      <circle cx="258" cy="466" r="3.8"/><circle cx="272" cy="472" r="3.2"/>
+      <circle cx="290" cy="464" r="3.6"/><circle cx="306" cy="470" r="3"/>
+      <circle cx="322" cy="462" r="3.4"/><circle cx="338" cy="468" r="2.8"/>
+      <circle cx="256" cy="484" r="3.2"/><circle cx="274" cy="490" r="2.8"/>
+      <circle cx="294" cy="482" r="3"/><circle cx="312" cy="490" r="2.6"/>
+      <circle cx="330" cy="482" r="3"/>
+    </g>
+    <g fill="#a3c98c" opacity=".6">
+      <circle cx="248" cy="456" r="2.6"/><circle cx="268" cy="460" r="2.4"/>
+      <circle cx="286" cy="456" r="2.4"/><circle cx="302" cy="462" r="2.2"/>
+      <circle cx="320" cy="456" r="2.4"/><circle cx="336" cy="462" r="2"/>
+      <circle cx="264" cy="478" r="2.2"/><circle cx="284" cy="474" r="2"/>
+      <circle cx="302" cy="478" r="2.2"/><circle cx="320" cy="474" r="2"/>
+    </g>
+    <!-- 荡开的波纹 -->
+    <g stroke="#e8f4f2" stroke-width="1.4" fill="none" opacity=".6" stroke-linecap="round">
+      <path d="M240 456 q14 -4 28 0"/>
+      <path d="M252 470 q14 -4 28 0" opacity=".8"/>
+      <path d="M268 486 q14 -4 28 0" opacity=".6"/>
+    </g>
+  </g>
+
+  <!-- 岸（前景） -->
+  <path d="M0 566 Q100 552 200 566 Q300 580 400 566 L400 600 L0 600 Z" fill="#a9b892" opacity=".65"/>
+  <g stroke="#8fa276" stroke-width="1.7" fill="none" opacity=".65" stroke-linecap="round">
+    <path d="M40 586 q-2 -14 3 -20"/>
+    <path d="M52 588 q3 -12 -2 -18"/>
+    <path d="M348 590 q-2 -14 3 -20"/>
+  </g>
+</svg>

@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky31" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c8d3d6"/>
+      <stop offset=".34" stop-color="#d5dcda"/>
+      <stop offset=".65" stop-color="#e2e2d9"/>
+      <stop offset="1" stop-color="#d6d5c6"/>
+    </linearGradient>
+    <linearGradient id="hill31" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fb0a8" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#8b9d97" stop-opacity=".65"/>
+    </linearGradient>
+    <linearGradient id="road31" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c6c2ab"/>
+      <stop offset="1" stop-color="#adaa92"/>
+    </linearGradient>
+    <radialGradient id="mist31" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="willow31" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a8c48d"/>
+      <stop offset="1" stop-color="#84a468"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#sky31)"/>
+  <ellipse cx="200" cy="280" rx="250" ry="130" fill="url(#mist31)" opacity=".55"/>
+
+  <!-- 远山 -->
+  <path d="M0 306 Q54 278 108 300 Q162 274 216 298 Q272 272 326 296 Q364 286 400 292 L400 336 L0 336 Z" fill="url(#hill31)"/>
+  <ellipse cx="200" cy="330" rx="240" ry="24" fill="url(#mist31)" opacity=".6"/>
+
+  <!-- 杏花村（远处，烟雨朦胧） -->
+  <g opacity=".72">
+    <ellipse cx="286" cy="314" rx="32" ry="11" fill="#e8bcc4"/>
+    <ellipse cx="250" cy="318" rx="24" ry="8" fill="#eec6cd"/>
+    <ellipse cx="322" cy="320" rx="22" ry="7.6" fill="#e8bcc4"/>
+    <ellipse cx="270" cy="300" rx="18" ry="6.4" fill="#f0ccd4" opacity=".8"/>
+    <!-- 村舍 -->
+    <path d="M244 330 L286 330 L286 344 L244 344 Z" fill="#cfd3cc"/>
+    <path d="M238 331 L265 318 L292 331 Z" fill="#6f7570"/>
+    <path d="M296 332 L332 332 L332 344 L296 344 Z" fill="#d4d8d0"/>
+    <path d="M290 333 L314 322 L338 333 Z" fill="#727872"/>
+  </g>
+  <!-- 杏花枝（近处斜出） -->
+  <g transform="translate(354 354)">
+    <path d="M0 30 C-8 14 -10 -2 -4 -16" stroke="#7d6a52" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+    <path d="M-6 6 C-18 0 -26 -6 -32 -14" stroke="#7d6a52" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <g fill="#f2c4cd">
+      <g transform="translate(-32 -16) scale(.62)">
+        <circle cx="0" cy="-6" r="5.4"/><circle cx="5.6" cy="-2" r="5.4"/><circle cx="3.4" cy="5" r="5.4"/>
+        <circle cx="-3.4" cy="5" r="5.4"/><circle cx="-5.6" cy="-2" r="5.4"/>
+      </g>
+      <g transform="translate(-12 -14) scale(.56)">
+        <circle cx="0" cy="-6" r="5.4"/><circle cx="5.6" cy="-2" r="5.4"/><circle cx="3.4" cy="5" r="5.4"/>
+        <circle cx="-3.4" cy="5" r="5.4"/>
+      </g>
+      <g transform="translate(-2 -22) scale(.5)">
+        <circle cx="0" cy="-6" r="5.4"/><circle cx="5.6" cy="-2" r="5.4"/><circle cx="3.4" cy="5" r="5.4"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- 酒旗（酒家） -->
+  <g transform="translate(214 300)">
+    <path d="M0 0 L0 56" stroke="#6d5a45" stroke-width="2.8" stroke-linecap="round"/>
+    <ellipse cx="0" cy="56" rx="6" ry="2" fill="#8f8a74" opacity=".45"/>
+    <path d="M2 6 L22 4 L20 28 L2 26 Z" fill="#c9663f" opacity=".82"/>
+    <path d="M2 16 L20 14" stroke="#a9522f" stroke-width="1" opacity=".6"/>
+    <!-- 旗角被风吹起 -->
+    <path d="M20 4 L26 10 L20 16" stroke="#c9663f" stroke-width="1.6" fill="none" opacity=".6"/>
+  </g>
+
+  <!-- 石径与坡地 -->
+  <path d="M0 336 L400 330 L400 600 L0 600 Z" fill="#b9b9a4" opacity=".65"/>
+  <path d="M0 380 Q100 370 200 380 Q300 390 400 380 L400 600 L0 600 Z" fill="url(#road31)" opacity=".7"/>
+  <g stroke="#a9a691" stroke-width="1.4" fill="none" opacity=".45" stroke-linecap="round">
+    <path d="M60 420 Q120 412 180 420"/>
+    <path d="M140 470 Q200 462 262 470"/>
+    <path d="M80 522 Q150 512 220 522"/>
+  </g>
+
+  <!-- 行人（路上，撑伞） -->
+  <g transform="translate(150 448)">
+    <ellipse cx="0" cy="42" rx="20" ry="4.6" fill="#8b8770" opacity=".28"/>
+    <!-- 油纸伞 -->
+    <path d="M-22 -14 Q0 -32 22 -14 Q0 -20 -22 -14 Z" fill="#b58a5f"/>
+    <path d="M-22 -14 Q0 -20 22 -14" stroke="#96704a" stroke-width="1.4" fill="none"/>
+    <path d="M0 -30 L0 6" stroke="#7d6242" stroke-width="1.6"/>
+    <!-- 身 -->
+    <circle cx="0" cy="-6" r="5.4" fill="#8a7a68"/>
+    <path d="M-6 0 Q0 -3 6 0 L7 24 Q0 28 -7 24 Z" fill="#6f7a86"/>
+    <!-- 腿 -->
+    <path d="M-3 24 L-5 38M3 24 L5 38" stroke="#5d5548" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- 牧童（遥指杏花村） -->
+  <g transform="translate(238 486)">
+    <ellipse cx="0" cy="34" rx="22" ry="5" fill="#8b8770" opacity=".26"/>
+    <!-- 斗笠 -->
+    <path d="M-16 -12 Q0 -24 16 -12 Q0 -16 -16 -12 Z" fill="#dcc79b"/>
+    <path d="M-18 -12 Q0 -17 18 -12 L17 -9 Q0 -4 -17 -9 Z" fill="#e8d5ac" stroke="#bfa878" stroke-width=".9"/>
+    <!-- 头 -->
+    <circle cx="0" cy="-3" r="6.4" fill="#cf9a70"/>
+    <!-- 身（短衣） -->
+    <path d="M-7 3 Q0 0 7 3 L7 20 Q0 23 -7 20 Z" fill="#93a686"/>
+    <!-- 抬手指向远方 -->
+    <path d="M6 6 Q18 -2 28 -12" stroke="#cf9a70" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+    <circle cx="29" cy="-13" r="2.4" fill="#cf9a70"/>
+    <!-- 另一手 -->
+    <path d="M-6 8 Q-10 14 -9 20" stroke="#cf9a70" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <!-- 腿 -->
+    <path d="M-3 20 L-4 32M3 20 L4 32" stroke="#7d6a55" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- 遥指杏花村：从牧童指尖指向村落（绝对坐标，确保连接） -->
+  <g stroke="#cfc6ac" fill="none" stroke-linecap="round">
+    <path d="M270 470 Q258 420 254 378" stroke-width="1.6" stroke-dasharray="5 6" opacity=".75"/>
+    <path d="M254 378 Q254 354 258 336" stroke-width="1.5" stroke-dasharray="5 6" opacity=".6"/>
+  </g>
+  <!-- 指向村落的小箭头 -->
+  <path d="M258 336 L253 346 L263 345 Z" fill="#cfc6ac" opacity=".55"/>
+
+  <!-- 细雨纷纷 -->
+  <g stroke="#e8ece8" stroke-width="1.1" fill="none" opacity=".5" stroke-linecap="round">
+    <path d="M56 88 L46 124"/><path d="M132 68 L122 104"/><path d="M204 96 L194 132"/>
+    <path d="M282 72 L272 108"/><path d="M352 104 L342 140"/>
+    <path d="M84 168 L74 204"/><path d="M166 152 L156 188"/><path d="M250 176 L240 212"/>
+    <path d="M330 196 L320 232"/><path d="M48 244 L38 280"/>
+    <path d="M300 268 L290 304"/><path d="M118 300 L108 336"/>
+    <path d="M60 400 L50 436"/><path d="M330 412 L320 448"/>
+    <path d="M100 490 L90 526"/><path d="M310 520 L300 556"/>
+  </g>
+
+  <!-- 近景湿草与落花 -->
+  <path d="M0 540 Q100 530 200 540 Q300 550 400 540 L400 600 L0 600 Z" fill="#a8b596" opacity=".55"/>
+  <g stroke="#8d9c7a" stroke-width="1.6" fill="none" opacity=".6" stroke-linecap="round">
+    <path d="M46 570 q-2 -14 3 -20"/>
+    <path d="M58 572 q3 -12 -2 -18"/>
+    <path d="M340 578 q-2 -14 3 -20"/>
+  </g>
+  <g fill="#efc3cc" opacity=".75">
+    <ellipse cx="72" cy="586" rx="4" ry="2.6" transform="rotate(-18 72 586)"/>
+    <ellipse cx="316" cy="592" rx="3.6" ry="2.4" transform="rotate(14 316 592)"/>
+  </g>
+</svg>
