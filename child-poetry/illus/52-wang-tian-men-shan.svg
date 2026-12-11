@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky52" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe0ea"/>
+      <stop offset=".3" stop-color="#dde8ea"/>
+      <stop offset=".58" stop-color="#eee8d6"/>
+      <stop offset="1" stop-color="#e4d8c0"/>
+    </linearGradient>
+    <linearGradient id="river52" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a8c8d2"/>
+      <stop offset=".45" stop-color="#90b8c6"/>
+      <stop offset="1" stop-color="#789caa"/>
+    </linearGradient>
+    <linearGradient id="mtL52" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7d8f96"/>
+      <stop offset=".6" stop-color="#64767f"/>
+      <stop offset="1" stop-color="#4d5e68"/>
+    </linearGradient>
+    <linearGradient id="mtR52" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#869aa0"/>
+      <stop offset=".6" stop-color="#6b7d86"/>
+      <stop offset="1" stop-color="#526370"/>
+    </linearGradient>
+    <radialGradient id="sun52" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffe0a8" stop-opacity=".85"/>
+      <stop offset=".45" stop-color="#ffc98a" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#ffc98a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="haze52" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#sky52)"/>
+
+  <!-- 日边来：朝阳在峡谷之间 -->
+  <circle cx="200" cy="290" r="130" fill="url(#sun52)"/>
+  <circle cx="200" cy="290" r="26" fill="#ffd79a" opacity=".9"/>
+
+  <!-- 天门中断楚江开：两侧夹江绝壁（中断） -->
+  <g>
+    <!-- 左壁 -->
+    <path d="M0 340 Q24 240 52 282 Q74 220 100 272 Q124 236 148 288 Q166 268 176 310 L176 400 L0 400 Z" fill="url(#mtL52)"/>
+    <!-- 右壁 -->
+    <path d="M400 336 Q374 232 348 276 Q324 214 298 268 Q272 230 248 284 Q230 264 220 308 L220 400 L400 400 Z" fill="url(#mtR52)"/>
+    <!-- 山体皴纹 -->
+    <g stroke="#3f4f57" stroke-width="1.3" fill="none" opacity=".32" stroke-linecap="round">
+      <path d="M52 300 Q64 324 58 348"/>
+      <path d="M104 292 Q114 318 108 344"/>
+      <path d="M152 306 Q162 328 156 352"/>
+      <path d="M348 294 Q336 320 342 344"/>
+      <path d="M298 288 Q288 314 294 340"/>
+      <path d="M250 300 Q240 324 246 348"/>
+    </g>
+    <!-- 绝壁亮面 -->
+    <g fill="#cfdde2" opacity=".28">
+      <path d="M52 282 Q74 220 100 272 Q82 268 68 286 Z"/>
+      <path d="M348 276 Q324 214 298 268 Q318 262 332 282 Z"/>
+    </g>
+    <!-- 崖上松影 -->
+    <g fill="#3f5148" opacity=".55">
+      <ellipse cx="96" cy="266" rx="11" ry="4.4"/>
+      <ellipse cx="306" cy="262" rx="10" ry="4"/>
+      <ellipse cx="146" cy="284" rx="8" ry="3.4"/>
+    </g>
+  </g>
+
+  <!-- 楚江（碧水东流至此回） -->
+  <path d="M0 396 L400 388 L400 600 L0 600 Z" fill="url(#river52)"/>
+  <!-- 峡谷间的江道（从远处流来） -->
+  <path d="M176 340 Q188 368 186 396 L214 396 Q212 368 224 340 Z" fill="#9fc2ce" opacity=".75"/>
+  <!-- 回流的漩涡纹 -->
+  <g stroke="#e0eff3" stroke-width="1.5" fill="none" opacity=".55" stroke-linecap="round">
+    <path d="M28 420 q20 -5 40 0 t40 0"/>
+    <path d="M264 436 q18 -4 36 0 t36 0"/>
+    <path d="M76 464 q22 -6 44 0 t44 0" opacity=".75"/>
+    <path d="M244 494 q18 -5 36 0 t36 0" opacity=".68"/>
+    <path d="M28 534 q24 -6 48 0 t48 0" opacity=".55"/>
+  </g>
+  <g stroke="#cfe4ea" stroke-width="1.8" fill="none" opacity=".45" stroke-linecap="round">
+    <path d="M112 452 q18 -8 36 0"/>
+    <path d="M100 478 q22 -9 44 0"/>
+    <path d="M286 508 q16 -7 32 0"/>
+  </g>
+
+  <!-- 孤帆一片日边来：一叶孤帆从日边驶来 -->
+  <g transform="translate(200 436)">
+    <!-- 帆（逆光，剪影带亮边） -->
+    <path d="M4 -52 Q20 -32 15 -6 L4 -6 Z" fill="#fdfaf0" opacity=".95"/>
+    <path d="M4 -52 L-2 -6 L4 -6 Z" fill="#f0e6cf"/>
+    <path d="M4 -54 L4 -4" stroke="#8a7355" stroke-width="2" stroke-linecap="round"/>
+    <!-- 船身 -->
+    <path d="M-28 2 Q-12 14 2 14 Q18 14 30 0 L18 10 Q0 18 -16 8 Z" fill="#6a5844"/>
+    <path d="M-28 2 Q-12 -4 2 -3 Q18 -2 30 0 L18 -5 Q0 -10 -16 -3 Z" fill="#8f7a5e"/>
+    <!-- 船头一人 -->
+    <g fill="#3f3327">
+      <circle cx="20" cy="-10" r="3.2"/>
+      <path d="M17 -7 Q20 -9 23 -7 L23 2 Q20 4 17 2 Z"/>
+    </g>
+    <ellipse cx="2" cy="16" rx="30" ry="4.4" fill="#7d98a6" opacity=".32"/>
+  </g>
+
+  <!-- 水面倒影：日与山 -->
+  <g opacity=".2">
+    <ellipse cx="200" cy="404" rx="40" ry="7" fill="#ffe0a8"/>
+    <path d="M176 396 Q184 440 178 486" stroke="#ffe0a8" stroke-width="10" fill="none" opacity=".5"/>
+  </g>
+
+  <!-- 近处激流礁石 -->
+  <path d="M0 556 Q46 538 92 554 Q64 580 30 600 L0 600 Z" fill="#4a5a64" opacity=".55"/>
+  <g stroke="#dfeef2" stroke-width="1.4" fill="none" opacity=".45" stroke-linecap="round">
+    <path d="M84 550 q16 -6 32 0"/>
+    <path d="M40 566 q18 -6 36 0"/>
+  </g>
+</svg>

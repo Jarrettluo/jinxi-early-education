@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="room49" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e2536"/>
+      <stop offset=".22" stop-color="#2a3145"/>
+      <stop offset=".44" stop-color="#3c3a42"/>
+      <stop offset=".66" stop-color="#6b5f52"/>
+      <stop offset=".84" stop-color="#a8937a"/>
+      <stop offset="1" stop-color="#c9b192"/>
+    </linearGradient>
+    <radialGradient id="lamp49" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffd68a" stop-opacity=".95"/>
+      <stop offset=".3" stop-color="#f2ac5e" stop-opacity=".45"/>
+      <stop offset=".65" stop-color="#e08c3c" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#e08c3c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="paper49" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2ead4"/>
+      <stop offset="1" stop-color="#ddd0b2"/>
+    </linearGradient>
+    <linearGradient id="desk49" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a5c3e"/>
+      <stop offset="1" stop-color="#553d29"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#room49)"/>
+
+  <!-- 灯的光晕（三更灯火） -->
+  <circle cx="112" cy="386" r="210" fill="url(#lamp49)"/>
+
+  <!-- 窗外：天将晓（五更） -->
+  <g>
+    <rect x="252" y="70" width="128" height="150" fill="#5a6c84"/>
+    <rect x="252" y="70" width="128" height="150" fill="#c9a98a" opacity=".28"/>
+    <!-- 将晓的鱼肚白 -->
+    <path d="M252 190 Q316 176 380 190 L380 220 L252 220 Z" fill="#e8d3b4" opacity=".5"/>
+    <!-- 远山剪影 -->
+    <path d="M252 186 Q276 172 300 184 Q322 170 346 184 Q366 176 380 182 L380 200 L252 200 Z" fill="#4a5566" opacity=".6"/>
+    <!-- 启明星 -->
+    <circle cx="272" cy="98" r="1.8" fill="#fff6dc" opacity=".85"/>
+    <g fill="#e2eaf4" opacity=".5">
+      <circle cx="330" cy="86" r="1.2"/>
+      <circle cx="356" cy="120" r="1"/>
+    </g>
+    <g fill="none" stroke="#241d15" stroke-linecap="square">
+      <rect x="252" y="70" width="128" height="150" stroke-width="7"/>
+      <path d="M316 70v150M252 145h128" stroke-width="4"/>
+      <path d="M284 70v150M348 70v150M252 108h128M252 182h128" stroke-width="1.8" opacity=".7"/>
+    </g>
+  </g>
+
+  <!-- 鸡（五更鸡，窗外的鸡影/近处鸡） -->
+  <g transform="translate(330 424) scale(.6)" opacity=".95">
+    <ellipse cx="0" cy="40" rx="26" ry="5" fill="#5d4a35" opacity=".3"/>
+    <!-- 身体 -->
+    <path d="M-22 22 Q-30 4 -18 -6 Q-4 -16 12 -8 Q26 0 24 16 Q20 30 4 34 Q-12 36 -22 22 Z" fill="#e0d3b6"/>
+    <!-- 尾羽（高扬） -->
+    <g fill="#c9b995">
+      <path d="M-20 4 Q-34 -14 -32 -30 Q-24 -16 -14 -4 Z"/>
+      <path d="M-16 10 Q-32 -4 -34 -20 Q-24 -8 -12 2 Z" opacity=".85"/>
+    </g>
+    <!-- 翅膀 -->
+    <path d="M-8 4 Q4 -6 16 0 Q8 12 -6 12 Z" fill="#cfc0a0"/>
+    <!-- 头与冠 -->
+    <path d="M18 -12 Q26 -22 32 -12 Q30 0 22 2 Z" fill="#e8dcc0"/>
+    <path d="M22 -22 q3 -6 7 -2 q4 4 1 7" fill="#c9503c"/>
+    <path d="M20 -24 q2 -5 5 -2" fill="#b84634"/>
+    <!-- 喙 -->
+    <path d="M31 -12 L40 -9 L31 -6 Z" fill="#d89a3c"/>
+    <!-- 肉垂 -->
+    <path d="M29 -5 q2 6 -2 8 q-3 -3 -1 -8 Z" fill="#c9503c" opacity=".9"/>
+    <!-- 眼 -->
+    <circle cx="26" cy="-13" r="1.4" fill="#2c241b"/>
+    <!-- 腿 -->
+    <g stroke="#b8955c" stroke-width="2.2" stroke-linecap="round">
+      <path d="M-4 34 L-6 44M8 34 L10 44"/>
+    </g>
+    <g stroke="#b8955c" stroke-width="1.6" stroke-linecap="round">
+      <path d="M-12 44 h12M-6 44 v4M2 44 h12M8 44 v4"/>
+    </g>
+    <!-- 打鸣的声线 -->
+    <g stroke="#e8dcc0" fill="none" opacity=".35" stroke-linecap="round">
+      <path d="M44 -14 q7 -3 13 0" stroke-width="1.5"/>
+      <path d="M48 -21 q9 -4 17 0" stroke-width="1.2" opacity=".7"/>
+    </g>
+  </g>
+
+  <!-- 书案 -->
+  <g>
+    <rect x="20" y="452" width="360" height="14" rx="2" fill="url(#desk49)"/>
+    <rect x="20" y="466" width="360" height="9" fill="#42301f"/>
+    <g stroke="#3d2c1c" stroke-width="9" stroke-linecap="round">
+      <path d="M58 475v84M342 475v84"/>
+    </g>
+    <path d="M24 453 L376 453" stroke="#9a7a52" stroke-width="1.4" opacity=".5"/>
+  </g>
+
+  <!-- 摊开的书（正是男儿读书时） -->
+  <g transform="translate(196 424)">
+    <!-- 书页（左右两页） -->
+    <path d="M0 10 Q-46 -2 -92 4 L-92 26 Q-46 20 0 28 Z" fill="url(#paper49)"/>
+    <path d="M0 10 Q46 -2 92 4 L92 26 Q46 20 0 28 Z" fill="#eae0c8"/>
+    <!-- 书脊阴影 -->
+    <path d="M0 8 L0 28" stroke="#c2b294" stroke-width="2"/>
+    <!-- 页面字行 -->
+    <g stroke="#7d6850" stroke-width="1.2" fill="none" opacity=".65" stroke-linecap="round">
+      <path d="M-84 9h30M-48 7h34M-8 6h30M28 7h34M68 9h16"/>
+      <path d="M-84 16h24M-54 14h28M-20 13h26M10 14h30M46 16h24"/>
+      <path d="M-84 23h28M-50 21h32M-12 20h24M18 21h32M56 23h20"/>
+    </g>
+    <!-- 书页边缘厚度 -->
+    <path d="M-92 26 Q-46 20 0 28 Q46 20 92 26" stroke="#c2b294" stroke-width="1.2" fill="none" opacity=".6"/>
+  </g>
+
+  <!-- 油灯 -->
+  <g transform="translate(84 408)">
+    <ellipse cx="0" cy="42" rx="22" ry="5" fill="#1a140e" opacity=".55"/>
+    <path d="M-16 38 Q-18 18 -6 12 Q0 9 6 12 Q18 18 16 38 Z" fill="#b8a080"/>
+    <path d="M-16 38 Q-18 18 -6 12 Q-2 10 0 10 L0 38 Z" fill="#cdb794"/>
+    <ellipse cx="0" cy="38" rx="16" ry="4.4" fill="#9a8465"/>
+    <!-- 灯芯与火 -->
+    <path d="M0 12 L0 6" stroke="#6d5a45" stroke-width="2"/>
+    <ellipse cx="0" cy="-2" rx="5.4" ry="9" fill="#ffd479"/>
+    <ellipse cx="0" cy="-3" rx="2.8" ry="5.4" fill="#fff6d8"/>
+    <circle cx="0" cy="-2" r="26" fill="#ffd479" opacity=".18"/>
+  </g>
+
+  <!-- 笔与笔架 -->
+  <g transform="translate(310 422) rotate(14)">
+    <path d="M-34 0 L24 0" stroke="#8a6a45" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M24 0 L38 -1 L38 1 Z" fill="#b8935c"/>
+    <path d="M38 -1 L50 0 L38 1.6 Z" fill="#3a3230"/>
+  </g>
+  <g transform="translate(342 442)">
+    <path d="M-14 8 Q-7 -4 0 8 Q7 -4 14 8" stroke="#6d5238" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    <path d="M-16 10 L16 10" stroke="#6d5238" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- 黑发不知勤学早：伏案少年的背影（坐于桌后，头部在桌沿之上） -->
+  <g transform="translate(120 468)">
+    <!-- 肩背（伏案，前倾） -->
+    <path d="M-44 6 Q-48 -32 -28 -48 Q-12 -58 6 -50 Q24 -40 26 -14 Q28 0 24 6 Z" fill="#3a4552"/>
+    <!-- 衣褶 -->
+    <g stroke="#2f3a45" stroke-width="1.4" fill="none" opacity=".7">
+      <path d="M-32 -22 Q-20 -10 -14 2"/>
+      <path d="M6 -32 Q12 -18 12 -4"/>
+    </g>
+    <!-- 头（低着看书） -->
+    <circle cx="-4" cy="-58" r="14" fill="#3a3530"/>
+    <!-- 发（黑发 + 发髻） -->
+    <path d="M-17 -63 Q-18 -78 -4 -80 Q10 -80 12 -65 Q3 -71 -5 -70 Q-13 -69 -17 -63 Z" fill="#25211c"/>
+    <circle cx="-3" cy="-82" r="5.4" fill="#25211c"/>
+    <!-- 手扶书页 -->
+    <path d="M16 -16 Q30 -10 38 -4" stroke="#d3a982" stroke-width="4.6" fill="none" stroke-linecap="round"/>
+    <ellipse cx="40" cy="-3" rx="5.4" ry="3.6" fill="#d3a982"/>
+  </g>
+
+  <!-- 白首方悔读书迟：墙上/窗边挂着的一缕白发隐喻（淡淡的） -->
+  <g opacity=".2">
+    <path d="M236 44 Q240 76 236 108" stroke="#f2ece0" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M244 40 Q250 76 246 112" stroke="#f2ece0" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- 屋内暗角 -->
+  <path d="M0 0 L400 0 L400 44 L0 66 Z" fill="#12161e" opacity=".5"/>
+  <path d="M0 576 L400 560 L400 600 L0 600 Z" fill="#12161e" opacity=".55"/>
+  <path d="M0 0 L0 600 L30 600 L24 0 Z" fill="#12161e" opacity=".4"/>
+</svg>

@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky43" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d4a5e"/>
+      <stop offset=".3" stop-color="#4b5a6d"/>
+      <stop offset=".56" stop-color="#6b7482"/>
+      <stop offset=".78" stop-color="#9aa0a2"/>
+      <stop offset="1" stop-color="#8a9196"/>
+    </linearGradient>
+    <linearGradient id="river43" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6f7d8a"/>
+      <stop offset=".5" stop-color="#5d6b78"/>
+      <stop offset="1" stop-color="#48555f"/>
+    </linearGradient>
+    <linearGradient id="mt43" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#57646f" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#404c58" stop-opacity=".95"/>
+    </linearGradient>
+    <radialGradient id="lantern43" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffd08a" stop-opacity=".8"/>
+      <stop offset=".42" stop-color="#f0a35a" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#f0a35a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="jade43" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#eef6f8" stop-opacity=".85"/>
+      <stop offset=".5" stop-color="#cfe3e8" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#cfe3e8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rain43" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c6d2d8" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#c6d2d8" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#c6d2d8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#sky43)"/>
+
+  <!-- 寒雨连江 -->
+  <g stroke="#cfdae0" stroke-width="1.2" fill="none" opacity=".45" stroke-linecap="round">
+    <path d="M40 66 L30 96"/><path d="M120 48 L108 92"/><path d="M200 74 L191 104"/>
+    <path d="M280 52 L269 96"/><path d="M352 86 L343 112"/>
+    <path d="M72 148 L60 192"/><path d="M160 132 L151 162"/><path d="M244 156 L233 196"/>
+    <path d="M330 176 L321 204"/><path d="M44 226 L33 268"/>
+    <path d="M300 240 L291 268"/><path d="M124 272 L112 314"/>
+    <path d="M60 330 L51 358"/><path d="M330 348 L319 386"/>
+    <path d="M100 404 L89 438"/><path d="M306 424 L297 452"/>
+  </g>
+  <rect x="0" y="60" width="400" height="360" fill="url(#rain43)" opacity=".5"/>
+
+  <!-- 楚山孤（对岸孤峰） -->
+  <g>
+    <path d="M0 344 Q50 322 100 338 Q150 318 200 336 Q250 316 300 334 Q350 318 400 332 L400 372 L0 372 Z" fill="url(#mt43)" opacity=".6"/>
+    <path d="M228 372 Q252 288 276 320 Q296 280 318 326 Q342 300 366 372 Z" fill="url(#mt43)"/>
+    <g stroke="#3a4650" stroke-width="1.2" fill="none" opacity=".3" stroke-linecap="round">
+      <path d="M266 340 Q276 356 272 372"/>
+      <path d="M310 342 Q320 358 316 372"/>
+    </g>
+    <path d="M276 320 Q296 280 318 326" stroke="#8a98a2" stroke-width="1.6" fill="none" opacity=".35"/>
+  </g>
+
+  <!-- 江水 -->
+  <path d="M0 372 L400 364 L400 600 L0 600 Z" fill="url(#river43)"/>
+  <g stroke="#93a3ae" stroke-width="1.3" fill="none" opacity=".45" stroke-linecap="round">
+    <path d="M24 396 q20 -5 40 0 t40 0"/>
+    <path d="M262 410 q18 -4 36 0 t36 0"/>
+    <path d="M76 442 q22 -6 44 0 t44 0" opacity=".7"/>
+    <path d="M244 470 q18 -5 36 0 t36 0" opacity=".65"/>
+  </g>
+
+  <!-- 芙蓉楼（江边楼阁，灯光） -->
+  <g transform="translate(76 288)">
+    <circle cx="0" cy="20" r="78" fill="url(#lantern43)" opacity=".55"/>
+    <!-- 台基 -->
+    <path d="M-50 66 L50 66 L54 74 L-54 74 Z" fill="#4a4438"/>
+    <!-- 一层 -->
+    <rect x="-40" y="34" width="80" height="32" fill="#5d5344"/>
+    <path d="M-52 36 L0 12 L52 36 L44 30 L0 8 L-44 30 Z" fill="#3f3a30"/>
+    <!-- 二层 -->
+    <rect x="-30" y="6" width="60" height="24" fill="#66594a"/>
+    <path d="M-40 8 L0 -14 L40 8 L33 3 L0 -10 L-33 3 Z" fill="#38332a"/>
+    <!-- 三层（顶） -->
+    <rect x="-20" y="-16" width="40" height="18" fill="#6d5f4e"/>
+    <path d="M-30 -14 L0 -34 L30 -14 L24 -18 L0 -30 L-24 -18 Z" fill="#332f27"/>
+    <path d="M0 -34 L0 -42" stroke="#8a6a45" stroke-width="2"/>
+    <!-- 窗（暖光） -->
+    <g fill="#ffcf83">
+      <rect x="-28" y="44" width="12" height="14" rx="1" opacity=".9"/>
+      <rect x="-8" y="44" width="12" height="14" rx="1" opacity=".85"/>
+      <rect x="14" y="44" width="12" height="14" rx="1" opacity=".9"/>
+      <rect x="-18" y="14" width="10" height="11" rx="1" opacity=".8"/>
+      <rect x="8" y="14" width="10" height="11" rx="1" opacity=".75"/>
+    </g>
+    <!-- 栏杆 -->
+    <path d="M-44 34 h88" stroke="#4a4438" stroke-width="2.4"/>
+    <g stroke="#4a4438" stroke-width="1.6">
+      <path d="M-36 34 v32M-20 34 v32M-4 34 v32M12 34 v32M28 34 v32"/>
+    </g>
+  </g>
+
+  <!-- 岸（玉壶的落点） -->
+  <path d="M236 486 Q286 474 340 484 Q374 490 400 484 L400 512 Q356 518 310 512 Q270 508 236 516 Z" fill="#3a4652" opacity=".8"/>
+
+  <!-- 一片冰心在玉壶：玉壶（缩小，置于岸上石案） -->
+  <rect x="272" y="490" width="66" height="5" rx="1.6" fill="#4a5462"/>
+  <g transform="translate(304 462) scale(.58)">
+    <ellipse cx="0" cy="46" rx="34" ry="7" fill="#2c3742" opacity=".45"/>
+    <circle cx="0" cy="10" r="58" fill="url(#jade43)" opacity=".5"/>
+    <!-- 壶身（玉质，圆润） -->
+    <path d="M-24 40 C-30 20 -26 -2 -12 -8 C-4 -11 4 -11 12 -8 C26 -2 30 20 24 40 Z" fill="#e4f1f4" opacity=".9"/>
+    <path d="M-24 40 C-29 22 -25 2 -12 -6 C-7 -8 -2 -9 0 -9 L0 40 Z" fill="#f2fafb" opacity=".85"/>
+    <!-- 颈 -->
+    <path d="M-10 -8 L-10 -18 L10 -18 L10 -8 Z" fill="#dbecef"/>
+    <!-- 盖 -->
+    <ellipse cx="0" cy="-18" rx="11" ry="3.4" fill="#cfe3e8"/>
+    <circle cx="0" cy="-21.6" r="2.6" fill="#cfe3e8"/>
+    <!-- 壶嘴 -->
+    <path d="M22 -2 C30 -6 34 -12 34 -18 L29 -19 C29 -13 26 -8 20 -5 Z" fill="#dbecef"/>
+    <!-- 把 -->
+    <path d="M-20 -4 C-32 -2 -36 12 -28 24" stroke="#dbecef" stroke-width="4.4" fill="none" stroke-linecap="round"/>
+    <!-- 玉的通透高光 -->
+    <path d="M-14 2 C-18 14 -17 28 -12 36" stroke="#ffffff" stroke-width="2.4" fill="none" opacity=".7"/>
+    <ellipse cx="8" cy="18" rx="6" ry="10" fill="#ffffff" opacity=".22"/>
+    <!-- 冰心（壶中一点清光） -->
+    <circle cx="0" cy="18" r="9" fill="#ffffff" opacity=".5"/>
+    <circle cx="0" cy="18" r="4" fill="#ffffff" opacity=".85"/>
+    <g stroke="#ffffff" stroke-width=".9" fill="none" opacity=".6">
+      <path d="M-6 18 h12M0 12 v12M-4 14 l8 8M4 14 l-8 8"/>
+    </g>
+  </g>
+
+  <!-- 送客（两个背影在楼上栏杆边，有肩线与衣袖） -->
+  <g fill="#2a323b" opacity=".9">
+    <g transform="translate(56 370)">
+      <circle cx="0" cy="-17" r="5.4"/>
+      <path d="M-5 -22 Q0 -25 5 -22 Q4 -19 0 -19 Q-4 -19 -5 -22 Z" fill="#1e252d"/>
+      <path d="M-9 -11 Q-5 -14 0 -14 Q5 -14 9 -11 Q11 -2 10 8 Q0 11 -10 8 Q-11 -2 -9 -11 Z"/>
+      <path d="M-9 -10 Q-13 -4 -13 3 Q-11 4 -10 0 Z" fill="#333c46"/>
+      <path d="M9 -10 Q13 -4 13 3 Q11 4 10 0 Z" fill="#333c46"/>
+    </g>
+    <g transform="translate(74 372) scale(.94)">
+      <circle cx="0" cy="-17" r="5.2"/>
+      <path d="M-5 -22 Q0 -25 5 -22 Q4 -19 0 -19 Q-4 -19 -5 -22 Z" fill="#1e252d"/>
+      <path d="M-9 -11 Q-5 -14 0 -14 Q5 -14 9 -11 Q11 -2 10 8 Q0 11 -10 8 Q-11 -2 -9 -11 Z"/>
+      <path d="M-9 -10 Q-13 -4 -13 3 Q-11 4 -10 0 Z" fill="#333c46"/>
+    </g>
+  </g>
+
+  <!-- 夜色 -->
+  <path d="M0 0 L400 0 L400 50 L0 74 Z" fill="#232c38" opacity=".45"/>
+</svg>

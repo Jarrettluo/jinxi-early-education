@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="night45" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d2a3e"/>
+      <stop offset=".3" stop-color="#283a52"/>
+      <stop offset=".58" stop-color="#36506a"/>
+      <stop offset=".76" stop-color="#2c3f56"/>
+      <stop offset="1" stop-color="#22303f"/>
+    </linearGradient>
+    <linearGradient id="sea45" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f4a60"/>
+      <stop offset=".45" stop-color="#263c50"/>
+      <stop offset="1" stop-color="#1c2c3c"/>
+    </linearGradient>
+    <radialGradient id="moon45" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff2c8" stop-opacity=".62"/>
+      <stop offset=".38" stop-color="#e8d7a4" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#e8d7a4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="warm45" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffcf8a" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#night45)"/>
+
+  <!-- 海上生明月 -->
+  <circle cx="200" cy="300" r="150" fill="url(#moon45)"/>
+  <circle cx="200" cy="300" r="34" fill="#fdf4d6" opacity=".96"/>
+  <circle cx="200" cy="300" r="34" fill="none" stroke="#f2e5bd" stroke-width="1" opacity=".6"/>
+  <g fill="#eee0b8" opacity=".4">
+    <circle cx="190" cy="290" r="5"/>
+    <circle cx="210" cy="308" r="3.6"/>
+    <circle cx="196" cy="314" r="2.6"/>
+  </g>
+
+  <!-- 疏星 -->
+  <g fill="#e6eef7" opacity=".55">
+    <circle cx="52" cy="72" r="1.4"/>
+    <circle cx="124" cy="106" r="1.2"/>
+    <circle cx="184" cy="62" r="1.3"/>
+    <circle cx="300" cy="86" r="1.2"/>
+    <circle cx="356" cy="142" r="1.4"/>
+    <circle cx="76" cy="164" r="1.1"/>
+  </g>
+
+  <!-- 海平线 -->
+  <path d="M0 336 L400 332 L400 600 L0 600 Z" fill="url(#sea45)"/>
+  <path d="M0 336 L400 332" stroke="#5c7a92" stroke-width="1.4" opacity=".55"/>
+
+  <!-- 月在海面的倒影：柔光带 + 波光碎点 -->
+  <path d="M164 336 Q200 348 236 336 L232 372 Q200 382 168 372 Z" fill="#fdf4d6" opacity=".16"/>
+  <path d="M176 378 Q200 388 224 378 L220 420 Q200 428 180 420 Z" fill="#fdf4d6" opacity=".11"/>
+  <path d="M186 426 Q200 432 214 426 L211 466 Q200 472 189 466 Z" fill="#fdf4d6" opacity=".08"/>
+  <g stroke="#fdf4d6" fill="none" stroke-linecap="round" opacity=".4">
+    <path d="M176 348 h48" stroke-width="2.2"/>
+    <path d="M182 362 h36" stroke-width="1.8" opacity=".75"/>
+    <path d="M188 390 h24" stroke-width="1.6" opacity=".6"/>
+    <path d="M192 418 h16" stroke-width="1.4" opacity=".5"/>
+    <path d="M194 450 h12" stroke-width="1.2" opacity=".4"/>
+  </g>
+  <g fill="#fdf4d6" opacity=".35">
+    <circle cx="188" cy="356" r="1.6"/>
+    <circle cx="214" cy="380" r="1.3"/>
+    <circle cx="196" cy="404" r="1.2"/>
+    <circle cx="208" cy="434" r="1"/>
+  </g>
+
+  <!-- 海面波纹 -->
+  <g stroke="#5f7f97" stroke-width="1.3" fill="none" opacity=".5" stroke-linecap="round">
+    <path d="M28 380 q22 -5 44 0 t44 0"/>
+    <path d="M264 392 q20 -4 40 0 t40 0"/>
+    <path d="M60 432 q24 -6 48 0 t48 0" opacity=".7"/>
+    <path d="M248 470 q20 -5 40 0 t40 0" opacity=".6"/>
+    <path d="M20 522 q26 -6 52 0 t52 0" opacity=".5"/>
+  </g>
+  <!-- 海面细碎反光 -->
+  <g fill="#cfe0ea" opacity=".28">
+    <circle cx="168" cy="410" r="1.8"/>
+    <circle cx="228" cy="440" r="1.5"/>
+    <circle cx="186" cy="480" r="1.4"/>
+    <circle cx="222" cy="512" r="1.2"/>
+  </g>
+
+  <!-- 天涯共此时：远处礁岸（天涯） -->
+  <g opacity=".7">
+    <path d="M320 336 Q344 320 372 332 Q388 338 400 334 L400 348 Q376 352 350 348 Q332 344 320 348 Z" fill="#22303f"/>
+    <g stroke="#3a4a5a" stroke-width="1.2" fill="none" opacity=".5">
+      <path d="M340 326 q4 -8 0 -13"/>
+      <path d="M356 330 q4 -7 0 -12"/>
+    </g>
+  </g>
+
+  <!-- 情人怨遥夜：岸边守望的身影（远景，披衣） -->
+  <g transform="translate(70 452)" opacity=".85">
+    <ellipse cx="0" cy="52" rx="22" ry="5" fill="#161f2a" opacity=".5"/>
+    <!-- 长衣 -->
+    <path d="M-13 14 Q-16 -14 -6 -26 Q0 -31 6 -26 Q16 -14 13 14 Q0 18 -13 14 Z" fill="#3a4a5c"/>
+    <path d="M-13 14 Q-16 22 -15 30 Q0 34 15 30 Q16 22 13 14 Z" fill="#2f3d4c"/>
+    <!-- 头（仰望月亮） -->
+    <circle cx="0" cy="-33" r="8" fill="#d3a982"/>
+    <path d="M-7 -36 Q-8 -44 -1 -45 Q6 -45 8 -37 Q2 -41 -3 -40 Q-6 -39 -7 -36 Z" fill="#2f2a24"/>
+    <!-- 抬起的衣袖 -->
+    <path d="M8 -22 Q14 -30 12 -36 Q8 -36 6 -30 Z" fill="#3a4a5c"/>
+  </g>
+
+  <!-- 近岸礁石（右下），与岸边自然衔接 -->
+  <path d="M0 560 Q54 542 118 556 Q150 564 166 600 L0 600 Z" fill="#1a2632" opacity=".9"/>
+  <path d="M96 552 Q124 566 138 596" stroke="#2c3a46" stroke-width="2" fill="none" opacity=".6"/>
+  <!-- 礁上芦苇（根部扎石，短小） -->
+  <g transform="translate(64 560)">
+    <g stroke="#4a5c4a" stroke-width="2" fill="none" opacity=".65" stroke-linecap="round">
+      <path d="M0 0 C-2 -22 0 -34 3 -44"/>
+      <path d="M10 2 C12 -18 10 -30 7 -40"/>
+    </g>
+    <g fill="#6b7d5c" opacity=".55">
+      <ellipse cx="3" cy="-46" rx="2.6" ry="7.4"/>
+      <ellipse cx="7" cy="-42" rx="2.2" ry="6.4"/>
+    </g>
+  </g>
+
+  <!-- 夜色暗角 -->
+  <path d="M0 0 L400 0 L400 54 L0 76 Z" fill="#141d29" opacity=".45"/>
+  <path d="M0 570 L400 556 L400 600 L0 600 Z" fill="#141d29" opacity=".5"/>
+</svg>

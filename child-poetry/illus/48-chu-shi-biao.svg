@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="room48" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b2318"/>
+      <stop offset=".38" stop-color="#3a2f20"/>
+      <stop offset=".72" stop-color="#332a1c"/>
+      <stop offset="1" stop-color="#241d14"/>
+    </linearGradient>
+    <radialGradient id="lamp48" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffd68a" stop-opacity=".92"/>
+      <stop offset=".32" stop-color="#f2ac5e" stop-opacity=".42"/>
+      <stop offset=".68" stop-color="#e08c3c" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#e08c3c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="paper48" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2e8cf"/>
+      <stop offset=".5" stop-color="#e8dcc0"/>
+      <stop offset="1" stop-color="#d8caa9"/>
+    </linearGradient>
+    <linearGradient id="desk48" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6d4f34"/>
+      <stop offset="1" stop-color="#4e3826"/>
+    </linearGradient>
+    <linearGradient id="bamboo48" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c9a86a"/>
+      <stop offset=".5" stop-color="#e0c088"/>
+      <stop offset="1" stop-color="#b8965a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#room48)"/>
+
+  <!-- 灯光 -->
+  <circle cx="86" cy="330" r="215" fill="url(#lamp48)"/>
+
+  <!-- 窗（夜，外面一片黑） -->
+  <g opacity=".9">
+    <rect x="266" y="76" width="112" height="132" fill="#14181e"/>
+    <g fill="none" stroke="#1b1410" stroke-linecap="square">
+      <rect x="266" y="76" width="112" height="132" stroke-width="7"/>
+      <path d="M322 76v132M266 142h112" stroke-width="4"/>
+      <path d="M294 76v132M350 76v132M266 109h112M266 175h112" stroke-width="1.8" opacity=".7"/>
+    </g>
+    <!-- 窗外一点寒星 -->
+    <circle cx="300" cy="98" r="1.4" fill="#cfd8e2" opacity=".5"/>
+    <circle cx="356" cy="122" r="1.2" fill="#cfd8e2" opacity=".4"/>
+  </g>
+
+  <!-- 桌案 -->
+  <g>
+    <rect x="26" y="440" width="348" height="14" rx="2" fill="url(#desk48)"/>
+    <rect x="26" y="454" width="348" height="9" fill="#3e2c1d"/>
+    <g stroke="#3a2919" stroke-width="9" stroke-linecap="round">
+      <path d="M64 463v66M336 463v66"/>
+    </g>
+    <!-- 桌沿高光 -->
+    <path d="M30 441 L370 441" stroke="#8a6a45" stroke-width="1.4" opacity=".5"/>
+  </g>
+
+  <!-- 出师表：展开的奏表（竹简卷轴） -->
+  <g transform="translate(196 398)">
+    <!-- 展开的简面 -->
+    <rect x="-96" y="-34" width="192" height="62" rx="2" fill="url(#paper48)"/>
+    <!-- 竹简纹（竖条） -->
+    <g stroke="#c2ab84" stroke-width="1" fill="none" opacity=".65">
+      <path d="M-84 -34v62M-72 -34v62M-60 -34v62M-48 -34v62M-36 -34v62M-24 -34v62M-12 -34v62M0 -34v62M12 -34v62M24 -34v62M36 -34v62M48 -34v62M60 -34v62M72 -34v62M84 -34v62"/>
+    </g>
+    <!-- 上面的一行行"字"（抽象笔画，不写真实文字） -->
+    <g stroke="#5d4a35" stroke-width="1.5" fill="none" opacity=".75" stroke-linecap="round">
+      <path d="M-88 -24h24M-58 -24h30M-22 -24h20M4 -24h34M44 -24h26M74 -24h12"/>
+      <path d="M-88 -14h18M-64 -14h34M-24 -14h26M8 -14h30M44 -14h20M68 -14h16"/>
+      <path d="M-88 -4h30M-52 -4h22M-24 -4h34M16 -4h28M50 -4h22"/>
+      <path d="M-88 6h22M-60 6h28M-26 6h18M-2 6h32M36 6h34"/>
+      <path d="M-88 16h26M-56 16h24M-26 16h30M10 16h24M40 16h30"/>
+    </g>
+    <!-- 卷轴两端 -->
+    <g>
+      <rect x="-104" y="-40" width="10" height="74" rx="5" fill="url(#bamboo48)"/>
+      <rect x="94" y="-40" width="10" height="74" rx="5" fill="url(#bamboo48)"/>
+      <ellipse cx="-99" cy="-40" rx="5" ry="2.4" fill="#c9a86a"/>
+      <ellipse cx="-99" cy="34" rx="5" ry="2.4" fill="#c9a86a"/>
+      <ellipse cx="99" cy="-40" rx="5" ry="2.4" fill="#c9a86a"/>
+      <ellipse cx="99" cy="34" rx="5" ry="2.4" fill="#c9a86a"/>
+    </g>
+  </g>
+
+  <!-- 毛笔（搁在笔架上） -->
+  <g transform="translate(112 372) rotate(-12)">
+    <path d="M-40 0 L28 0" stroke="#8a6a45" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M28 0 L44 -1 L44 1 Z" fill="#b8935c"/>
+    <path d="M44 -1 L58 0 L44 1.6 Z" fill="#3a3230"/>
+    <path d="M-52 4 Q-46 -6 -40 0" stroke="#6d5a45" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- 笔架 -->
+  <g transform="translate(76 412)">
+    <path d="M-16 8 Q-8 -6 0 8 Q8 -6 16 8" stroke="#6d5238" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M-18 10 L18 10" stroke="#6d5238" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- 砚台与墨 -->
+  <g transform="translate(306 418)">
+    <ellipse cx="0" cy="2" rx="26" ry="8" fill="#2a2118" opacity=".55"/>
+    <path d="M-24 -2 Q-26 -8 -18 -9 L18 -9 Q26 -8 24 -2 Q22 6 0 7 Q-22 6 -24 -2 Z" fill="#3a3a40"/>
+    <ellipse cx="0" cy="-3" rx="15" ry="4.4" fill="#14161a"/>
+    <ellipse cx="-4" cy="-4" rx="5" ry="1.6" fill="#2f343a" opacity=".8"/>
+  </g>
+
+  <!-- 印玺 -->
+  <g transform="translate(350 396)">
+    <rect x="-11" y="-10" width="22" height="8" rx="1.4" fill="#8a6a45"/>
+    <path d="M-8 -10 Q-8 -20 0 -24 Q8 -20 8 -10 Z" fill="#b8935c"/>
+    <rect x="-11" y="-2" width="22" height="4" fill="#6d5238"/>
+  </g>
+
+  <!-- 烛台（右） -->
+  <g transform="translate(268 380)">
+    <ellipse cx="0" cy="58" rx="16" ry="4" fill="#1a140e" opacity=".6"/>
+    <path d="M-10 56 Q-8 36 -4 30 L4 30 Q8 36 10 56 Z" fill="#b8935c"/>
+    <rect x="-2.4" y="16" width="4.8" height="15" fill="#f2e8cf"/>
+    <ellipse cx="0" cy="14" rx="4" ry="6.4" fill="#ffd68a"/>
+    <ellipse cx="0" cy="13" rx="2" ry="3.6" fill="#fff6d8"/>
+    <circle cx="0" cy="14" r="34" fill="#ffd68a" opacity=".16"/>
+  </g>
+
+  <!-- 奏表旁的小注：臣亮言 -->
+  <g transform="translate(60 358)" opacity=".8">
+    <rect x="-22" y="-14" width="44" height="28" rx="2" fill="#e8dcc0" transform="rotate(-6)"/>
+    <g stroke="#6d5a45" stroke-width="1.3" fill="none" opacity=".7" stroke-linecap="round" transform="rotate(-6)">
+      <path d="M-16 -6h10M-4 -6h14M-16 1h20M-16 8h12M0 8h12"/>
+    </g>
+  </g>
+
+  <!-- 屋内暗角 -->
+  <path d="M0 0 L400 0 L400 46 L0 68 Z" fill="#14100a" opacity=".55"/>
+  <path d="M0 574 L400 556 L400 600 L0 600 Z" fill="#14100a" opacity=".6"/>
+  <path d="M0 0 L0 600 L34 600 L26 0 Z" fill="#14100a" opacity=".45"/>
+  <path d="M400 0 L400 600 L372 600 L380 0 Z" fill="#14100a" opacity=".45"/>
+</svg>
