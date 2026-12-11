@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky23" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfd8cf"/>
+      <stop offset=".34" stop-color="#dee2d5"/>
+      <stop offset=".64" stop-color="#e6e4d4"/>
+      <stop offset="1" stop-color="#d9d4bf"/>
+    </linearGradient>
+    <linearGradient id="stream23" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9c9c6"/>
+      <stop offset=".45" stop-color="#a3b8b8"/>
+      <stop offset="1" stop-color="#8aa3a6"/>
+    </linearGradient>
+    <linearGradient id="bank23" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b6bc9a"/>
+      <stop offset="1" stop-color="#97a17c"/>
+    </linearGradient>
+    <radialGradient id="rainGlow23" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#sky23)"/>
+  <ellipse cx="220" cy="240" rx="240" ry="110" fill="url(#rainGlow23)" opacity=".5"/>
+
+  <!-- 深树（远岸树丛，浓密深色） -->
+  <g fill="#4f6148" opacity=".55">
+    <ellipse cx="56" cy="292" rx="50" ry="32"/>
+    <ellipse cx="122" cy="272" rx="42" ry="26"/>
+    <ellipse cx="170" cy="296" rx="32" ry="21"/>
+    <ellipse cx="212" cy="286" rx="42" ry="27"/>
+    <ellipse cx="268" cy="296" rx="36" ry="23"/>
+    <ellipse cx="312" cy="284" rx="26" ry="17"/>
+  </g>
+  <g fill="#3f5140" opacity=".45">
+    <ellipse cx="92" cy="300" rx="36" ry="22"/>
+    <ellipse cx="230" cy="302" rx="34" ry="20"/>
+  </g>
+  <!-- 树干 -->
+  <g stroke="#4a4536" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55">
+    <path d="M60 312 L60 352"/>
+    <path d="M126 302 L126 348"/>
+    <path d="M196 316 L196 354"/>
+    <path d="M264 306 L264 350"/>
+  </g>
+
+  <!-- 黄鹂在深树中鸣（立于枝间，身形修长） -->
+  <g>
+    <!-- 栖枝（伸入树丛的细枝） -->
+    <path d="M112 282 Q150 274 196 280" stroke="#4e4a39" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <g transform="translate(156 268)">
+      <!-- 长尾羽（向后下方舒展，明显长于身体） -->
+      <path d="M-10 -1 L-42 16 L-36 5 L-38 0 Z" fill="#d7a838"/>
+      <path d="M-10 2 L-40 21 L-33 9 L-35 4 Z" fill="#c9972c" opacity=".8"/>
+      <path d="M-9 -3 L-32 5 L-28 -2 L-31 -5 Z" fill="#e0b345" opacity=".8"/>
+
+      <!-- 身体：细长梭形（长 32，高 11） -->
+      <ellipse cx="-1" cy="0" rx="16" ry="5.4" transform="rotate(-9 -1 0)" fill="#e7b93f"/>
+      <!-- 腹面亮色 -->
+      <ellipse cx="-1" cy="1.8" rx="11.6" ry="3" transform="rotate(-9 -1 1.8)" fill="#f8dd8a" opacity=".85"/>
+
+      <!-- 翅膀：贴合身体的窄长形状 -->
+      <path d="M-11 -3.4 Q-2 -8.6 8 -3.6 Q-1 -1.2 -10 -1.6 Z" fill="#cf9a30" opacity=".9"/>
+      <g stroke="#b9861f" stroke-width=".8" fill="none" opacity=".5">
+        <path d="M-8 -3.4 Q0 -6.2 6 -3.4"/>
+      </g>
+      <!-- 翅尖（略伸出身体，增加层次） -->
+      <path d="M-8 -2 Q-16 -2 -20 -0.6 Q-15 1.4 -8 0.6 Z" fill="#c08f28" opacity=".75"/>
+
+      <!-- 头：小圆（半径 4.2，约为体长的 1/8） -->
+      <circle cx="15" cy="-6.4" r="4.2" fill="#eec24a"/>
+      <!-- 眼纹 -->
+      <path d="M11.4 -8 Q15 -9.4 18.6 -7.4" stroke="#45391f" stroke-width="1" fill="none"/>
+      <!-- 眼 -->
+      <circle cx="16.6" cy="-7" r="1.2" fill="#2c241b"/>
+      <circle cx="16.95" cy="-7.35" r=".4" fill="#fff"/>
+      <!-- 细长喙 -->
+      <path d="M19.6 -7.2 L27.4 -5.6 L19.6 -3.9 Z" fill="#c9882c"/>
+      <!-- 细腿与爪 -->
+      <g stroke="#a97e22" stroke-width="1.4" stroke-linecap="round" fill="none">
+        <path d="M-3 4.6 L-4.4 9.8"/><path d="M4.4 4.2 L5.6 9.4"/>
+      </g>
+      <g stroke="#8f6a1c" stroke-width="1.1" stroke-linecap="round" fill="none" opacity=".9">
+        <path d="M-6.6 9.8 L-1.6 9.8"/><path d="M3.4 9.4 L8.4 9.4"/>
+      </g>
+    </g>
+  </g>
+  <!-- 鸣声波纹（简洁，向右上扩散） -->
+  <g stroke="#e9e4cc" fill="none" opacity=".38" stroke-linecap="round">
+    <path d="M176 254 q8 -5 16 0" stroke-width="1.3"/>
+    <path d="M182 244 q11 -7 22 0" stroke-width="1.1" opacity=".7"/>
+  </g>
+
+  <!-- 幽草涧边生：涧岸芦苇杂草 -->
+  <path d="M0 344 Q60 330 120 344 Q86 360 40 358 Z" fill="url(#bank23)" opacity=".85"/>
+  <path d="M280 350 Q340 336 400 348 L400 366 Q340 356 286 364 Z" fill="url(#bank23)" opacity=".8"/>
+  <g stroke="#7d9159" stroke-width="2" fill="none" stroke-linecap="round" opacity=".85">
+    <path d="M24 352 q-3 -20 4 -30"/>
+    <path d="M38 356 q3 -18 -2 -28"/>
+    <path d="M62 350 q-3 -22 4 -32"/>
+    <path d="M76 354 q3 -20 -2 -30"/>
+    <path d="M104 348 q-3 -18 4 -26"/>
+    <path d="M300 356 q-3 -20 4 -30"/>
+    <path d="M314 360 q3 -18 -2 -28"/>
+    <path d="M344 354 q-3 -20 4 -28"/>
+  </g>
+  <g fill="#8fa36a" opacity=".8">
+    <ellipse cx="28" cy="322" rx="2.2" ry="4.4" transform="rotate(-12 28 322)"/>
+    <ellipse cx="66" cy="318" rx="2.2" ry="4.6" transform="rotate(-10 66 318)"/>
+    <ellipse cx="108" cy="322" rx="2" ry="4" transform="rotate(-14 108 322)"/>
+    <ellipse cx="304" cy="326" rx="2.2" ry="4.4" transform="rotate(-12 304 326)"/>
+    <ellipse cx="348" cy="326" rx="2" ry="4.2" transform="rotate(-10 348 326)"/>
+  </g>
+
+  <!-- 春潮带雨晚来急：湍急涧水 -->
+  <path d="M0 358 L400 350 L400 600 L0 600 Z" fill="url(#stream23)"/>
+  <g stroke="#dfeae8" stroke-width="1.8" fill="none" opacity=".7" stroke-linecap="round">
+    <path d="M16 386 q20 -7 40 0 t40 0"/>
+    <path d="M244 398 q18 -6 36 0 t36 0"/>
+    <path d="M64 430 q22 -7 44 0 t44 0" opacity=".8"/>
+    <path d="M256 462 q18 -6 36 0 t36 0" opacity=".75"/>
+    <path d="M24 506 q22 -7 44 0 t44 0"/>
+    <path d="M240 542 q20 -6 40 0 t40 0"/>
+  </g>
+  <!-- 急流的水纹（斜向） -->
+  <g stroke="#c8dad8" stroke-width="2.2" fill="none" opacity=".5" stroke-linecap="round">
+    <path d="M120 470 q26 -8 52 0"/>
+    <path d="M110 496 q28 -8 56 0"/>
+    <path d="M300 512 q24 -7 48 0"/>
+  </g>
+
+  <!-- 野渡无人舟自横 -->
+  <g transform="translate(214 522) rotate(-7)">
+    <!-- 投在水面的影子 -->
+    <ellipse cx="0" cy="20" rx="60" ry="8" fill="#6f8488" opacity=".3"/>
+    <!-- 船身（横向漂浮，无人） -->
+    <path d="M-50 4 Q-38 18 -12 21 Q14 24 38 17 Q52 12 56 2 Q28 10 0 10 Q-28 10 -50 4 Z" fill="#6b5945"/>
+    <path d="M-50 4 Q-24 -4 0 -3 Q28 -2 56 2 Q26 0 0 0 Q-26 0 -50 4 Z" fill="#8a7459"/>
+    <path d="M-48 4 Q-20 11 2 11 Q30 11 54 3" stroke="#5c4a38" stroke-width="1.1" fill="none" opacity=".65"/>
+    <!-- 空篷 -->
+    <path d="M-18 -3 Q-2 -22 16 -3 Z" fill="#7d6a52"/>
+    <path d="M-16 -3 Q-2 -19 14 -3" stroke="#5f5040" stroke-width="1.2" fill="none"/>
+    <!-- 横放的桨 -->
+    <path d="M-30 -6 L34 -10" stroke="#7a6549" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M34 -10 Q40 -11 42 -8 Q38 -6 34 -7 Z" fill="#8f7a5c"/>
+  </g>
+
+  <!-- 细雨 -->
+  <g stroke="#eef2ea" stroke-width="1.1" fill="none" opacity=".42" stroke-linecap="round">
+    <path d="M60 108 L52 138"/><path d="M140 92 L132 122"/><path d="M220 116 L212 146"/>
+    <path d="M300 96 L292 126"/><path d="M354 132 L346 162"/><path d="M100 176 L92 206"/>
+    <path d="M260 190 L252 220"/><path d="M330 214 L322 244"/>
+    <path d="M40 246 L32 276"/><path d="M176 252 L168 282"/><path d="M286 258 L278 288"/>
+    <path d="M112 300 L104 330"/><path d="M240 306 L232 336"/><path d="M350 302 L342 332"/>
+  </g>
+  <!-- 水面上空的雨丝（斜向，贯穿到近景） -->
+  <g stroke="#e8f0ee" stroke-width="1.1" fill="none" opacity=".4" stroke-linecap="round">
+    <path d="M54 372 L44 410"/><path d="M118 384 L108 422"/><path d="M186 368 L176 406"/>
+    <path d="M252 392 L242 430"/><path d="M316 376 L306 414"/><path d="M368 396 L358 434"/>
+    <path d="M74 446 L64 484"/><path d="M142 460 L132 498"/><path d="M210 442 L200 480"/>
+    <path d="M276 468 L266 506"/><path d="M340 450 L330 488"/>
+    <path d="M44 512 L34 550"/><path d="M108 528 L98 566"/><path d="M180 508 L170 546"/>
+    <path d="M246 534 L236 572"/><path d="M312 516 L302 554"/><path d="M364 542 L354 580"/>
+  </g>
+  <!-- 雨点打在水面的小圈 -->
+  <g fill="none" stroke="#dceae8" stroke-width="1.2" opacity=".38">
+    <ellipse cx="120" cy="420" rx="7" ry="2"/>
+    <ellipse cx="268" cy="452" rx="6" ry="1.8"/>
+    <ellipse cx="180" cy="498" rx="7" ry="2"/>
+    <ellipse cx="318" cy="524" rx="6" ry="1.8"/>
+    <ellipse cx="72" cy="560" rx="6" ry="1.8"/>
+    <ellipse cx="248" cy="578" rx="5.4" ry="1.6"/>
+  </g>
+</svg>

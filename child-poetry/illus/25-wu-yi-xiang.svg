@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky25" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6e3c0"/>
+      <stop offset=".35" stop-color="#f5d5a8"/>
+      <stop offset=".62" stop-color="#eec39a"/>
+      <stop offset="1" stop-color="#dcae8c"/>
+    </linearGradient>
+    <radialGradient id="sunset25" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffd28a" stop-opacity=".9"/>
+      <stop offset=".45" stop-color="#f5a666" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#f5a666" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stone25" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9bda6"/>
+      <stop offset="1" stop-color="#b0a48c"/>
+    </linearGradient>
+    <linearGradient id="wall25" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6ddcb"/>
+      <stop offset="1" stop-color="#cfc4ae"/>
+    </linearGradient>
+    <linearGradient id="roof25" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5f6468"/>
+      <stop offset="1" stop-color="#454a4e"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#sky25)"/>
+
+  <!-- 夕阳斜 -->
+  <circle cx="318" cy="270" r="130" fill="url(#sunset25)"/>
+  <circle cx="318" cy="270" r="24" fill="#ffd79a" opacity=".92"/>
+
+  <!-- 远山与远巷 -->
+  <path d="M0 306 Q56 288 112 302 Q168 286 224 300 Q284 286 340 300 Q374 294 400 296 L400 330 L0 330 Z" fill="#b9a68f" opacity=".4"/>
+
+  <!-- 乌衣巷：白墙黛瓦民居（寻常百姓家） -->
+  <g>
+    <!-- 后一排：只留屋顶剪影，避免矩形墙体透出 -->
+    <g opacity=".45">
+      <path d="M16 330 L67 308 L118 330 Q67 322 16 330 Z" fill="#4a4f53"/>
+      <path d="M150 336 L187 318 L232 336 Q187 328 150 336 Z" fill="#4a4f53"/>
+      <path d="M248 332 L301 312 L354 332 Q301 324 248 332 Z" fill="#4a4f53"/>
+      <path d="M40 344 L140 344 L140 360 L40 360 Z" fill="#cfc6b2" opacity=".5"/>
+      <path d="M264 348 L362 348 L362 362 L264 362 Z" fill="#cfc6b2" opacity=".45"/>
+    </g>
+    <!-- 前一排（主体） -->
+    <rect x="52" y="368" width="112" height="76" fill="url(#wall25)"/>
+    <path d="M42 370 L108 342 L174 370 L166 364 L108 340 L50 364 Z" fill="url(#roof25)"/>
+    <path d="M108 342 L174 370 L168 374 L108 346 L48 374 L42 370 Z" fill="#3d4246"/>
+    <!-- 门 -->
+    <rect x="96" y="404" width="26" height="40" rx="1" fill="#7a6349" opacity=".85"/>
+    <path d="M109 404 v40" stroke="#5d4a36" stroke-width="1" opacity=".6"/>
+    <!-- 窗 -->
+    <rect x="66" y="392" width="18" height="16" rx="1" fill="#8d8477" opacity=".5"/>
+    <rect x="134" y="392" width="18" height="16" rx="1" fill="#8d8477" opacity=".5"/>
+    <!-- 墙头草 -->
+    <g stroke="#8d9a6a" stroke-width="1.4" fill="none" opacity=".7" stroke-linecap="round">
+      <path d="M60 370 q-2 -8 2 -12"/><path d="M80 368 q2 -7 -1 -11"/>
+      <path d="M150 368 q-2 -8 2 -12"/>
+    </g>
+
+    <!-- 右侧人家 -->
+    <rect x="240" y="384" width="118" height="72" fill="url(#wall25)"/>
+    <path d="M232 386 L299 358 L366 386 L358 380 L299 356 L240 380 Z" fill="url(#roof25)"/>
+    <path d="M299 358 L366 386 L360 390 L299 362 L238 390 L232 386 Z" fill="#3d4246"/>
+    <rect x="286" y="416" width="26" height="40" rx="1" fill="#7a6349" opacity=".85"/>
+    <rect x="256" y="406" width="17" height="15" rx="1" fill="#8d8477" opacity=".5"/>
+    <rect x="324" y="406" width="17" height="15" rx="1" fill="#8d8477" opacity=".5"/>
+  </g>
+
+  <!-- 朱雀桥（石桥，前景） -->
+  <path d="M0 470 Q100 456 200 470 Q300 484 400 470 L400 516 Q300 528 200 516 Q100 504 0 516 Z" fill="url(#stone25)"/>
+  <g stroke="#a2967c" stroke-width="1.4" fill="none" opacity=".5">
+    <path d="M0 486 Q100 474 200 486 Q300 498 400 486"/>
+    <path d="M0 500 Q100 490 200 500 Q300 512 400 500"/>
+  </g>
+  <!-- 桥栏 -->
+  <g stroke="#bcb098" stroke-width="3" fill="none" opacity=".75" stroke-linecap="round">
+    <path d="M0 462 Q100 450 200 462 Q300 474 400 462"/>
+  </g>
+  <g stroke="#bcb098" stroke-width="2.2" opacity=".6">
+    <path d="M40 452 v14M120 456 v12M200 462 v12M280 468 v12M360 464 v14"/>
+  </g>
+
+  <!-- 朱雀桥边野草花 -->
+  <g stroke="#82965e" stroke-width="1.9" fill="none" opacity=".85" stroke-linecap="round">
+    <path d="M18 552 q-3 -18 4 -26"/><path d="M30 554 q3 -16 -2 -24"/>
+    <path d="M56 566 q-3 -18 4 -26"/><path d="M68 568 q3 -16 -2 -24"/>
+    <path d="M330 558 q-3 -18 4 -26"/><path d="M342 560 q3 -16 -2 -24"/>
+  </g>
+  <g fill="#e8a3a8" opacity=".85">
+    <circle cx="20" cy="528" r="3"/>
+    <circle cx="58" cy="542" r="2.8"/>
+    <circle cx="332" cy="534" r="2.8"/>
+  </g>
+  <g fill="#f2d08c" opacity=".85">
+    <circle cx="32" cy="534" r="2.4"/>
+    <circle cx="70" cy="546" r="2.2"/>
+    <circle cx="344" cy="540" r="2.2"/>
+  </g>
+
+  <!-- 地面 -->
+  <path d="M0 516 Q100 504 200 516 Q300 528 400 516 L400 600 L0 600 Z" fill="#c1b49c" opacity=".8"/>
+
+  <!-- 旧时王谢堂前燕：飞入屋檐的燕子 -->
+  <g fill="#4a423a" opacity=".9">
+    <g transform="translate(178 330) rotate(-24)">
+      <path d="M-12 0 Q-5 -3.6 0 -1.2 Q5 -3.6 12 0 Q5 2 0 .6 Q-5 2 -12 0 Z"/>
+      <path d="M0 .8 Q-1 4 -4 5" stroke="#4a423a" stroke-width=".9" fill="none"/>
+    </g>
+    <g transform="translate(206 312) rotate(-30) scale(.86)">
+      <path d="M-12 0 Q-5 -3.6 0 -1.2 Q5 -3.6 12 0 Q5 2 0 .6 Q-5 2 -12 0 Z"/>
+    </g>
+    <g transform="translate(238 296) rotate(-36) scale(.72)">
+      <path d="M-12 0 Q-5 -3.6 0 -1.2 Q5 -3.6 12 0 Q5 2 0 .6 Q-5 2 -12 0 Z"/>
+    </g>
+  </g>
+
+  <!-- 夕阳余晖落在地面 -->
+  <ellipse cx="316" cy="556" rx="96" ry="22" fill="#ffca8e" opacity=".18"/>
+</svg>

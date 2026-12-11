@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky27" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4c5570"/>
+      <stop offset=".24" stop-color="#7c6a7c"/>
+      <stop offset=".44" stop-color="#c47f74"/>
+      <stop offset=".58" stop-color="#e89a76"/>
+      <stop offset=".72" stop-color="#f2b183"/>
+      <stop offset="1" stop-color="#8a7a86"/>
+    </linearGradient>
+    <radialGradient id="sun27" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffd18a" stop-opacity=".95"/>
+      <stop offset=".4" stop-color="#ff9f5f" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#ff9f5f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="river27" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b4685e"/>
+      <stop offset=".3" stop-color="#8a5a66"/>
+      <stop offset=".55" stop-color="#4a5068"/>
+      <stop offset="1" stop-color="#333b52"/>
+    </linearGradient>
+    <linearGradient id="halfRed27" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e2755c" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#e2755c" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="dew27" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#sky27)"/>
+
+  <!-- 一道残阳 -->
+  <circle cx="150" cy="330" r="120" fill="url(#sun27)"/>
+  <circle cx="150" cy="330" r="26" fill="#ffc887"/>
+  <ellipse cx="150" cy="330" rx="42" ry="26" fill="#ffd79a" opacity=".35"/>
+
+  <!-- 远山剪影 -->
+  <path d="M0 336 Q48 316 96 330 Q144 312 192 328 Q244 312 292 328 Q340 314 400 326 L400 350 L0 350 Z" fill="#6b5a68" opacity=".7"/>
+
+  <!-- 半江瑟瑟半江红 -->
+  <path d="M0 344 L400 338 L400 600 L0 600 Z" fill="url(#river27)"/>
+  <!-- 左半江红（残阳铺水） -->
+  <path d="M0 348 L200 344 L200 600 L0 600 Z" fill="url(#halfRed27)"/>
+  <!-- 残阳在水面：柔和渐隐的光柱（用多层椭圆叠出，不留硬边） -->
+  <ellipse cx="148" cy="392" rx="34" ry="30" fill="#ffc98a" opacity=".22"/>
+  <ellipse cx="148" cy="436" rx="28" ry="34" fill="#ffc98a" opacity=".17"/>
+  <ellipse cx="148" cy="486" rx="22" ry="38" fill="#ffc98a" opacity=".12"/>
+  <ellipse cx="148" cy="540" rx="16" ry="40" fill="#ffc98a" opacity=".08"/>
+  <!-- 波光粼粼的短横纹 -->
+  <g stroke="#ffd6a0" stroke-width="2" fill="none" opacity=".4" stroke-linecap="round">
+    <path d="M122 382 q14 -3 28 0"/>
+    <path d="M136 402 q12 -3 24 0"/>
+    <path d="M126 428 q14 -3 28 0" opacity=".8"/>
+    <path d="M140 458 q11 -3 22 0" opacity=".7"/>
+    <path d="M130 492 q12 -3 24 0" opacity=".55"/>
+    <path d="M142 526 q10 -2 20 0" opacity=".45"/>
+  </g>
+
+  <!-- 瑟瑟（右半江的暗青绿波纹） -->
+  <g stroke="#5f7b8a" stroke-width="1.4" fill="none" opacity=".5" stroke-linecap="round">
+    <path d="M232 368 q18 -4 36 0 t36 0"/>
+    <path d="M244 396 q16 -4 32 0 t32 0"/>
+    <path d="M220 432 q18 -4 36 0 t36 0" opacity=".8"/>
+    <path d="M252 468 q16 -4 32 0 t32 0" opacity=".7"/>
+    <path d="M236 512 q18 -4 36 0 t36 0" opacity=".6"/>
+    <path d="M24 460 q20 -4 40 0 t40 0" opacity=".35"/>
+  </g>
+
+  <!-- 可怜九月初三夜：夜色降临（上部暗角） -->
+  <path d="M0 0 L400 0 L400 130 Q200 168 0 130 Z" fill="#2c3352" opacity=".45"/>
+
+  <!-- 月似弓（初三的新月，细弯） -->
+  <g transform="translate(312 176)">
+    <circle cx="0" cy="0" r="52" fill="url(#dew27)" opacity=".14"/>
+    <!-- 细弯月：外圆减内圆 -->
+    <path d="M-16 -22 A24 24 0 1 1 -16 22 A20 20 0 1 0 -16 -22 Z" fill="#fdf6dd"/>
+  </g>
+
+  <!-- 露似真珠：草叶上的露珠 -->
+  <g>
+    <!-- 近岸草 -->
+    <path d="M0 520 Q100 508 200 520 Q300 532 400 520 L400 600 L0 600 Z" fill="#4b4a58" opacity=".55"/>
+    <g stroke="#6b6f78" stroke-width="1.8" fill="none" opacity=".75" stroke-linecap="round">
+      <path d="M56 568 q-3 -22 4 -32"/>
+      <path d="M70 570 q3 -20 -2 -30"/>
+      <path d="M300 574 q-3 -22 4 -32"/>
+      <path d="M314 576 q3 -20 -2 -30"/>
+    </g>
+    <!-- 露珠（大小不一、错落分布，附在草叶上） -->
+    <g>
+      <g transform="translate(60 530)">
+        <circle cx="0" cy="0" r="4.6" fill="#cfe0e8" opacity=".55"/>
+        <circle cx="0" cy="0" r="3.2" fill="#eaf3f7" opacity=".85"/>
+        <circle cx="-1" cy="-1.2" r="1.1" fill="#ffffff" opacity=".95"/>
+      </g>
+      <g transform="translate(74 552) scale(.62)">
+        <circle cx="0" cy="0" r="4.6" fill="#cfe0e8" opacity=".5"/>
+        <circle cx="0" cy="0" r="3.2" fill="#eaf3f7" opacity=".8"/>
+      </g>
+      <g transform="translate(46 556) scale(.48)">
+        <circle cx="0" cy="0" r="4.6" fill="#cfe0e8" opacity=".45"/>
+        <circle cx="0" cy="0" r="3.2" fill="#eaf3f7" opacity=".75"/>
+      </g>
+      <g transform="translate(304 546) scale(.78)">
+        <circle cx="0" cy="0" r="4.6" fill="#cfe0e8" opacity=".5"/>
+        <circle cx="0" cy="0" r="3.2" fill="#eaf3f7" opacity=".82"/>
+        <circle cx="-1.2" cy="-1.2" r="1.05" fill="#ffffff" opacity=".9"/>
+      </g>
+      <g transform="translate(322 570) scale(.5)">
+        <circle cx="0" cy="0" r="4.6" fill="#cfe0e8" opacity=".42"/>
+        <circle cx="0" cy="0" r="3.2" fill="#eaf3f7" opacity=".7"/>
+      </g>
+      <g transform="translate(186 572) scale(.44)">
+        <circle cx="0" cy="0" r="4.6" fill="#cfe0e8" opacity=".4"/>
+        <circle cx="0" cy="0" r="3.2" fill="#eaf3f7" opacity=".68"/>
+      </g>
+    </g>
+  </g>
+</svg>

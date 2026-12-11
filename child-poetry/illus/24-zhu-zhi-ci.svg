@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky24" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f2e7cd"/>
+      <stop offset=".32" stop-color="#f7e6c6"/>
+      <stop offset=".6" stop-color="#cfdde6"/>
+      <stop offset="1" stop-color="#a9c4d6"/>
+    </linearGradient>
+    <radialGradient id="sun24" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffd888" stop-opacity=".85"/>
+      <stop offset=".5" stop-color="#ffc46a" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#ffc46a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water24" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c3d8dd"/>
+      <stop offset=".45" stop-color="#aecbd4"/>
+      <stop offset="1" stop-color="#96b8c6"/>
+    </linearGradient>
+    <linearGradient id="rainBand24" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fa8b8" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#8fa8b8" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#8fa8b8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#sky24)"/>
+
+  <!-- 东边日出 -->
+  <circle cx="88" cy="150" r="118" fill="url(#sun24)"/>
+  <circle cx="88" cy="150" r="26" fill="#ffdda0"/>
+  <circle cx="88" cy="150" r="26" fill="none" stroke="#f0b96a" stroke-width="1" opacity=".5"/>
+
+  <!-- 西边雨：右侧雨幕 -->
+  <rect x="228" y="0" width="172" height="420" fill="url(#rainBand24)" opacity=".8"/>
+  <g stroke="#b7cbd6" stroke-width="1.4" fill="none" opacity=".55" stroke-linecap="round">
+    <path d="M248 40 L240 78"/><path d="M286 66 L278 104"/><path d="M322 36 L314 74"/>
+    <path d="M356 74 L348 112"/><path d="M264 128 L256 166"/><path d="M302 154 L294 192"/>
+    <path d="M338 122 L330 160"/><path d="M374 168 L366 206"/><path d="M252 214 L244 252"/>
+    <path d="M290 244 L282 282"/><path d="M330 218 L322 256"/><path d="M366 262 L358 300"/>
+    <path d="M258 302 L250 340"/><path d="M300 332 L292 370"/><path d="M342 308 L334 346"/>
+  </g>
+  <!-- 雨云（西侧）：柔和渐层，避让中间文字区 -->
+  <g opacity=".5">
+    <ellipse cx="312" cy="58" rx="70" ry="20" fill="#a9bec9" opacity=".5"/>
+    <ellipse cx="352" cy="86" rx="50" ry="15" fill="#a9bec9" opacity=".42"/>
+    <ellipse cx="276" cy="96" rx="38" ry="12" fill="#a9bec9" opacity=".35"/>
+    <ellipse cx="330" cy="112" rx="30" ry="9" fill="#a9bec9" opacity=".25"/>
+  </g>
+
+  <!-- 江水平 -->
+  <path d="M0 356 L400 348 L400 600 L0 600 Z" fill="url(#water24)"/>
+  <g stroke="#e0eef1" stroke-width="1.4" fill="none" opacity=".6" stroke-linecap="round">
+    <path d="M24 386 q20 -6 40 0 t40 0"/>
+    <path d="M256 400 q18 -5 36 0 t36 0"/>
+    <path d="M76 442 q22 -6 44 0 t44 0" opacity=".8"/>
+    <path d="M240 470 q18 -5 36 0 t36 0" opacity=".75"/>
+    <path d="M20 520 q24 -6 48 0 t48 0"/>
+    <path d="M252 552 q20 -5 40 0 t40 0"/>
+  </g>
+  <!-- 东日倒影 -->
+  <g opacity=".35">
+    <ellipse cx="88" cy="392" rx="34" ry="8" fill="#ffd28a"/>
+    <ellipse cx="88" cy="412" rx="24" ry="6" fill="#ffd28a"/>
+  </g>
+
+  <!-- 杨柳青青 -->
+  <g transform="translate(14 186)">
+    <path d="M0 44 C6 20 14 2 28 -8" stroke="#7d7052" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M16 12 C24 4 34 0 44 -2" stroke="#7d7052" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    <g stroke="#8fb36b" fill="none" stroke-linecap="round">
+      <path d="M26 -6 C40 16 46 48 42 80" stroke-width="2.2"/>
+      <path d="M18 0 C4 24 -2 54 2 84" stroke-width="2"/>
+      <path d="M42 -2 C54 20 58 46 54 72" stroke-width="1.8" opacity=".85"/>
+      <g stroke-width="1.4" opacity=".9">
+        <path d="M32 8 C24 32 22 56 26 82"/>
+        <path d="M40 26 C50 46 52 66 48 86"/>
+        <path d="M10 10 C0 32 -4 54 -2 76"/>
+        <path d="M48 14 C58 32 60 50 56 68"/>
+      </g>
+    </g>
+    <g fill="#a3c47c">
+      <g opacity=".95">
+        <ellipse cx="26" cy="86" rx="1.9" ry="4.8" transform="rotate(-6 26 86)"/>
+        <ellipse cx="44" cy="84" rx="1.9" ry="4.6" transform="rotate(10 44 84)"/>
+        <ellipse cx="2" cy="80" rx="1.8" ry="4.4" transform="rotate(-12 2 80)"/>
+        <ellipse cx="50" cy="90" rx="1.8" ry="4.4" transform="rotate(8 50 90)"/>
+        <ellipse cx="30" cy="60" rx="1.8" ry="4.6" transform="rotate(-4 30 60)"/>
+        <ellipse cx="46" cy="52" rx="1.8" ry="4.4" transform="rotate(10 46 52)"/>
+        <ellipse cx="6" cy="48" rx="1.7" ry="4.2" transform="rotate(-10 6 48)"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- 江上郎君踏歌（舟上人） -->
+  <g transform="translate(214 500)">
+    <ellipse cx="0" cy="18" rx="58" ry="8" fill="#7d97a2" opacity=".3"/>
+    <path d="M-50 2 Q-38 16 -12 20 Q14 23 38 16 Q52 11 56 0 Q28 9 0 9 Q-28 9 -50 2 Z" fill="#6b5442"/>
+    <path d="M-50 2 Q-24 -6 0 -5 Q28 -4 56 0 Q26 -1 0 -1 Q-26 -1 -50 2 Z" fill="#8d7659"/>
+    <!-- 船头的人：抬手作歌 -->
+    <g transform="translate(18 -4)">
+      <circle cx="0" cy="-20" r="6.6" fill="#7d5f45"/>
+      <path d="M-2 -27 Q0 -31 3 -27 L4 -25 L-3 -25 Z" fill="#4a3a2c"/>
+      <path d="M-7 -14 Q0 -18 7 -14 Q8 -2 5 6 Q0 8 -5 6 Q-8 -2 -7 -14 Z" fill="#7f8f9c"/>
+      <!-- 抬起的手臂 -->
+      <path d="M5 -12 Q16 -20 22 -30" stroke="#7d5f45" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <circle cx="22" cy="-31" r="2.6" fill="#7d5f45"/>
+      <!-- 另一手臂垂放 -->
+      <path d="M-6 -12 Q-12 -4 -12 4" stroke="#7d5f45" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+      <!-- 衣袖飘动 -->
+      <path d="M-12 -6 Q-20 0 -18 8 Q-12 4 -10 -2 Z" fill="#6d7c88" opacity=".85"/>
+    </g>
+    <!-- 船尾一点水花 -->
+    <g stroke="#e2eff3" stroke-width="1.4" fill="none" opacity=".65" stroke-linecap="round">
+      <path d="M-54 8 q-8 2 -12 -2"/>
+      <path d="M-50 14 q-10 4 -16 0"/>
+    </g>
+  </g>
+
+  <!-- 踏歌声（简洁音符） -->
+  <g fill="#6d7c88" opacity=".35">
+    <ellipse cx="262" cy="440" rx="4" ry="3" transform="rotate(-16 262 440)"/>
+    <rect x="265" y="422" width="1.6" height="18"/>
+    <ellipse cx="284" cy="426" rx="3.4" ry="2.6" transform="rotate(-16 284 426)"/>
+    <rect x="286.6" y="410" width="1.4" height="16"/>
+  </g>
+</svg>

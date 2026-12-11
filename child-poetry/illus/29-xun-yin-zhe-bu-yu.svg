@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky29" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c8d8dc"/>
+      <stop offset=".36" stop-color="#d6e1de"/>
+      <stop offset=".68" stop-color="#dfe5da"/>
+      <stop offset="1" stop-color="#cfd8c8"/>
+    </linearGradient>
+    <linearGradient id="mt29" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7f938c" stop-opacity=".75"/>
+      <stop offset=".55" stop-color="#6d8179" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#556861" stop-opacity=".9"/>
+    </linearGradient>
+    <linearGradient id="mtFar29" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b5c4c1" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#a3b3af" stop-opacity=".75"/>
+    </linearGradient>
+    <radialGradient id="mist29" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pine29" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6a5741"/>
+      <stop offset="1" stop-color="#4d3f2f"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#sky29)"/>
+
+  <!-- 远峰（云深不知处） -->
+  <path d="M0 300 Q48 250 96 286 Q142 240 190 282 Q236 238 282 280 Q330 244 376 284 Q390 278 400 280 L400 330 L0 330 Z" fill="url(#mtFar29)"/>
+  <ellipse cx="200" cy="302" rx="250" ry="30" fill="url(#mist29)" opacity=".7"/>
+
+  <!-- 近峰（只在山中） -->
+  <path d="M96 460 Q132 356 168 400 Q196 342 224 394 Q256 340 292 400 Q320 380 344 456 Z" fill="url(#mt29)"/>
+  <g stroke="#455751" stroke-width="1.3" fill="none" opacity=".3" stroke-linecap="round">
+    <path d="M168 412 Q186 434 180 462"/>
+    <path d="M226 400 Q242 424 236 452"/>
+    <path d="M266 408 Q280 430 274 456"/>
+  </g>
+  <!-- 峰顶云气（大范围淡雾，不叠同心圆） -->
+  <ellipse cx="236" cy="372" rx="150" ry="34" fill="#eef4f2" opacity=".24"/>
+
+  <!-- 云深：山腰云雾（大范围单层，极低透明度，避免同心弧痕） -->
+  <ellipse cx="180" cy="446" rx="200" ry="44" fill="#f4f8f5" opacity=".2"/>
+  <ellipse cx="240" cy="452" rx="170" ry="26" fill="#f8fbf8" opacity=".16"/>
+
+  <!-- 松树（近景，问童子的地方） -->
+  <g transform="translate(78 380)">
+    <!-- 主干（略斜，老松姿态） -->
+    <path d="M0 200 C-2 156 2 116 12 78 C18 54 24 32 30 14" stroke="url(#pine29)" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <!-- 盘曲的枝 -->
+    <path d="M10 104 C-14 92 -28 76 -38 58" stroke="url(#pine29)" stroke-width="5.4" fill="none" stroke-linecap="round"/>
+    <path d="M18 66 C40 58 56 46 66 30" stroke="url(#pine29)" stroke-width="4.6" fill="none" stroke-linecap="round"/>
+    <path d="M6 146 C-12 140 -24 130 -32 116" stroke="#5e4d3a" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+    <!-- 松针团（层叠，深浅） -->
+    <g fill="#4f6b52" opacity=".9">
+      <ellipse cx="-36" cy="56" rx="25" ry="12.4" transform="rotate(-12 -36 56)"/>
+      <ellipse cx="-18" cy="90" rx="21" ry="10.4" transform="rotate(-6 -18 90)"/>
+      <ellipse cx="64" cy="28" rx="23" ry="11.6" transform="rotate(10 64 28)"/>
+      <ellipse cx="30" cy="6" rx="19" ry="9.6" transform="rotate(-4 30 6)"/>
+      <ellipse cx="-32" cy="112" rx="17" ry="8.6" transform="rotate(-8 -32 112)"/>
+    </g>
+    <g fill="#5f7d61" opacity=".75">
+      <ellipse cx="-44" cy="46" rx="16" ry="8" transform="rotate(-16 -44 46)"/>
+      <ellipse cx="60" cy="18" rx="15" ry="7.6" transform="rotate(8 60 18)"/>
+      <ellipse cx="-10" cy="82" rx="14" ry="7"/>
+    </g>
+    <!-- 松针细节 -->
+    <g stroke="#3f5943" stroke-width="1.1" fill="none" opacity=".6" stroke-linecap="round">
+      <path d="M-52 46 l-6 -4M-50 52 l-7 1M-44 44 l-3 -6"/>
+      <path d="M72 20 l6 -3M70 26 l7 2"/>
+      <path d="M-24 86 l-5 3M-20 80 l-4 -4"/>
+    </g>
+  </g>
+
+  <!-- 童子（松下，指向山中） -->
+  <g transform="translate(214 496)">
+    <ellipse cx="0" cy="30" rx="26" ry="5" fill="#7d8a80" opacity=".25"/>
+    <!-- 衣袍（童装，短） -->
+    <path d="M-12 26 Q-14 4 -7 -6 Q0 -11 7 -6 Q14 4 12 26 Q0 30 -12 26 Z" fill="#8f9c8b"/>
+    <path d="M-12 26 Q-14 30 -13 32 Q0 35 13 32 Q14 30 12 26 Z" fill="#7d8a7b"/>
+    <!-- 腰带 -->
+    <path d="M-11 10 Q0 13 11 10" stroke="#6b7868" stroke-width="2" fill="none"/>
+    <!-- 头 -->
+    <circle cx="0" cy="-14" r="8.4" fill="#c9a184"/>
+    <!-- 发：贴头短发 + 头顶一个小发髻（单髻，偏心偏后） -->
+    <path d="M-8.2 -16.6 Q-8.6 -24 -1.6 -23.4 Q6 -22.6 7.4 -15.4 Q2 -19.4 -3.4 -19 Q-6.6 -18.8 -8.2 -16.6 Z" fill="#3f3a33"/>
+    <path d="M-2.4 -23.6 Q-3.6 -27.4 -0.4 -28.6 Q2.4 -27 1.8 -23.2 Z" fill="#3f3a33"/>
+    <!-- 发绳 -->
+    <path d="M-3.6 -22.4 Q-0.6 -23.6 1.6 -22.4" stroke="#9a7a50" stroke-width="1.3" fill="none" opacity=".9"/>
+    <!-- 眼 -->
+    <circle cx="-2.6" cy="-15" r="1.1" fill="#3a3230"/>
+    <circle cx="3" cy="-15" r="1.1" fill="#3a3230"/>
+    <!-- 抬手指向山中 -->
+    <path d="M9 0 Q20 -10 28 -24" stroke="#c9a184" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+    <circle cx="29" cy="-26" r="2.6" fill="#c9a184"/>
+    <!-- 另一只手垂下 -->
+    <path d="M-9 0 Q-14 10 -13 18" stroke="#c9a184" stroke-width="3.8" fill="none" stroke-linecap="round"/>
+    <!-- 衣袖 -->
+    <path d="M6 -4 Q12 -8 14 -4 Q10 2 4 2 Z" fill="#8f9c8b"/>
+  </g>
+
+  <!-- 山脚草与石 -->
+  <path d="M0 520 Q100 508 200 520 Q300 532 400 520 L400 600 L0 600 Z" fill="#a8b79c" opacity=".7"/>
+  <path d="M0 556 Q120 546 240 556 Q330 564 400 556 L400 600 L0 600 Z" fill="#98a98d" opacity=".65"/>
+  <g fill="#8d9a8a" opacity=".55">
+    <ellipse cx="48" cy="546" rx="16" ry="6"/>
+    <ellipse cx="350" cy="560" rx="13" ry="5"/>
+  </g>
+  <g stroke="#84996f" stroke-width="1.7" fill="none" opacity=".7" stroke-linecap="round">
+    <path d="M64 536 q-2 -14 3 -20"/>
+    <path d="M76 538 q3 -12 -2 -18"/>
+    <path d="M330 548 q-2 -14 3 -20"/>
+    <path d="M342 550 q3 -12 -2 -18"/>
+  </g>
+
+  <!-- 采药的隐约人影（云深处，极淡） -->
+  <g opacity=".16" fill="#3f4d47">
+    <circle cx="300" cy="356" r="4.6"/>
+    <path d="M296 362 Q300 360 304 362 L304 376 Q300 378 296 376 Z"/>
+    <path d="M304 364 L316 356" stroke="#3f4d47" stroke-width="1.8" fill="none"/>
+  </g>
+</svg>
