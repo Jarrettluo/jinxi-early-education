@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="southAir" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf4ee"/>
+      <stop offset=".45" stop-color="#f9ece2"/>
+      <stop offset="1" stop-color="#f0e2d3"/>
+    </linearGradient>
+    <radialGradient id="warmGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffe6cc" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ffe6cc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="branch" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6f5541"/>
+      <stop offset="1" stop-color="#563f2f"/>
+    </linearGradient>
+    <linearGradient id="beanGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0453f"/>
+      <stop offset=".55" stop-color="#c22c2b"/>
+      <stop offset="1" stop-color="#96201f"/>
+    </linearGradient>
+    <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8d3c4" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#c8c2b0" stop-opacity=".75"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#southAir)"/>
+  <circle cx="300" cy="120" r="150" fill="url(#warmGlow)"/>
+
+  <!-- 远山（南国） -->
+  <path d="M0 300 Q52 262 104 288 Q156 258 208 284 Q262 256 314 282 Q356 268 400 280 L400 348 L0 348 Z" fill="url(#hillFar)"/>
+  <path d="M0 330 Q60 304 120 326 Q180 302 240 324 Q300 302 360 322 Q382 314 400 320 L400 372 L0 372 Z" fill="#c4bea9" opacity=".5"/>
+
+  <!-- 南国水田/雾 -->
+  <g fill="#fbf6ee" opacity=".55">
+    <ellipse cx="120" cy="356" rx="150" ry="18"/>
+    <ellipse cx="320" cy="374" rx="130" ry="14"/>
+  </g>
+
+  <!-- 主干 -->
+  <path d="M126 600 C118 540 112 480 128 428 C142 382 168 344 202 314 C232 288 268 270 306 262"
+        fill="none" stroke="url(#branch)" stroke-width="15" stroke-linecap="round"/>
+  <!-- 主枝分叉（全部从主干生长） -->
+  <path d="M138 462 C158 432 186 404 218 386" fill="none" stroke="url(#branch)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M180 356 C196 330 220 310 248 298" fill="none" stroke="url(#branch)" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M186 400 C204 380 226 366 250 358" fill="none" stroke="url(#branch)" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+  <path d="M158 430 C176 412 198 400 220 394" fill="none" stroke="#634a38" stroke-width="3.2" opacity=".7" stroke-linecap="round"/>
+
+  <!-- 羽状复叶 -->
+  <g stroke="#7f9a6f" fill="none" stroke-linecap="round" opacity=".85">
+    <path d="M296 264 q26 -18 54 -12" stroke-width="2"/>
+    <g stroke-width="1.4" opacity=".9">
+      <path d="M304 260 q4 -12 14 -14M316 256 q4 -12 14 -14M328 253 q4 -12 14 -13M340 252 q4 -11 13 -12"/>
+      <path d="M304 264 q2 12 12 15M316 262 q2 12 12 15M328 259 q2 11 11 14"/>
+    </g>
+    <path d="M196 330 q-12 -20 -10 -40" stroke-width="1.8"/>
+    <g stroke-width="1.3" opacity=".85">
+      <path d="M194 320 q-13 -4 -17 -13M189 306 q-13 -3 -18 -11M184 292 q-12 -3 -17 -10"/>
+      <path d="M198 320 q11 -6 13 -15M196 306 q11 -6 13 -15"/>
+    </g>
+    <path d="M244 366 q16 -16 34 -14" stroke-width="1.8"/>
+    <g stroke-width="1.3" opacity=".85">
+      <path d="M252 362 q2 -10 10 -13M264 358 q2 -10 10 -13M276 356 q2 -9 9 -12"/>
+    </g>
+  </g>
+
+  <!-- 红豆果实 -->
+  <g>
+    <g transform="translate(300 296)">
+      <ellipse cx="0" cy="0" rx="9" ry="10" fill="url(#beanGrad)"/>
+      <ellipse cx="-3" cy="-3.4" rx="3" ry="3.6" fill="#f28a80" opacity=".55"/>
+      <path d="M-6 -6 q3 3 -1 7" stroke="#7d1a19" stroke-width="1" fill="none" opacity=".5"/>
+    </g>
+    <g transform="translate(316 288)">
+      <ellipse cx="0" cy="0" rx="8" ry="9" fill="url(#beanGrad)"/>
+      <ellipse cx="-2.6" cy="-3" rx="2.6" ry="3.2" fill="#f28a80" opacity=".5"/>
+    </g>
+    <g transform="translate(288 306)">
+      <ellipse cx="0" cy="0" rx="7.4" ry="8.4" fill="#cf3330"/>
+      <ellipse cx="-2.4" cy="-2.8" rx="2.4" ry="3" fill="#f28a80" opacity=".5"/>
+    </g>
+    <g transform="translate(330 306)">
+      <ellipse cx="0" cy="0" rx="6.8" ry="7.6" fill="#b92827"/>
+      <ellipse cx="-2.2" cy="-2.4" rx="2.2" ry="2.6" fill="#f28a80" opacity=".45"/>
+    </g>
+    <g transform="translate(252 356)">
+      <ellipse cx="0" cy="0" rx="8" ry="9" fill="url(#beanGrad)"/>
+      <ellipse cx="-2.6" cy="-3" rx="2.6" ry="3.2" fill="#f28a80" opacity=".5"/>
+    </g>
+    <g transform="translate(238 374)">
+      <ellipse cx="0" cy="0" rx="6.8" ry="7.6" fill="#c22c2b"/>
+      <ellipse cx="-2.2" cy="-2.4" rx="2.2" ry="2.6" fill="#f28a80" opacity=".45"/>
+    </g>
+    <g transform="translate(186 318)" opacity=".9">
+      <ellipse cx="0" cy="0" rx="6.6" ry="7.4" fill="#b92827"/>
+      <ellipse cx="-2" cy="-2.4" rx="2" ry="2.4" fill="#f28a80" opacity=".4"/>
+    </g>
+  </g>
+
+  <!-- 飘落的红豆 -->
+  <g fill="#c22c2b" opacity=".7">
+    <circle cx="252" cy="424" r="3.4"/>
+    <circle cx="270" cy="466" r="3"/>
+    <circle cx="208" cy="452" r="2.8"/>
+    <circle cx="288" cy="524" r="3.2"/>
+    <circle cx="170" cy="492" r="2.6"/>
+  </g>
+
+  <!-- 近景坡地与草 -->
+  <path d="M0 486 Q90 470 180 486 Q270 470 360 486 Q382 480 400 484 L400 600 L0 600 Z" fill="#d9d0bd" opacity=".8"/>
+  <path d="M0 522 Q110 508 220 522 Q320 508 400 520 L400 600 L0 600 Z" fill="#cbc0a9" opacity=".75"/>
+  <g stroke="#a8b394" stroke-width="1.5" fill="none" opacity=".7" stroke-linecap="round">
+    <path d="M62 540 q2 -14 8 -20 M70 540 q-2 -12 -8 -18"/>
+    <path d="M340 556 q2 -14 8 -20 M348 556 q-2 -12 -8 -18"/>
+    <path d="M186 572 q2 -12 7 -18 M193 572 q-2 -10 -7 -16"/>
+  </g>
+</svg>

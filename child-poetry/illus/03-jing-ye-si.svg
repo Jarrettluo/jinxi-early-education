@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2740"/>
+      <stop offset=".38" stop-color="#26344f"/>
+      <stop offset=".7" stop-color="#33415c"/>
+      <stop offset="1" stop-color="#2a3446"/>
+    </linearGradient>
+    <radialGradient id="moonHalo" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff6d5" stop-opacity=".55"/>
+      <stop offset=".5" stop-color="#e9ddb5" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#e9ddb5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2=".35" y2="1">
+      <stop offset="0" stop-color="#fff6d5" stop-opacity=".30"/>
+      <stop offset=".55" stop-color="#fff6d5" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#fff6d5" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="frost" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6ecf2" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#c8d4de" stop-opacity=".22"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a4658"/>
+      <stop offset="1" stop-color="#2a3342"/>
+    </linearGradient>
+    <linearGradient id="lattice" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2e2bd" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#f2e2bd" stop-opacity=".15"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#night)"/>
+
+  <!-- 星空 -->
+  <g fill="#fff8e1">
+    <circle cx="48" cy="64" r="1.4" opacity=".55"/>
+    <circle cx="102" cy="42" r="1" opacity=".4"/>
+    <circle cx="160" cy="88" r="1.2" opacity=".5"/>
+    <circle cx="330" cy="58" r="1.4" opacity=".55"/>
+    <circle cx="368" cy="118" r="1" opacity=".35"/>
+    <circle cx="60" cy="150" r="1" opacity=".3"/>
+    <circle cx="240" cy="40" r="1.1" opacity=".45"/>
+  </g>
+
+  <!-- 明月 -->
+  <circle cx="288" cy="122" r="92" fill="url(#moonHalo)"/>
+  <circle cx="288" cy="122" r="34" fill="#fdf6dc"/>
+  <circle cx="288" cy="122" r="34" fill="none" stroke="#f6ecc6" stroke-width="1.2" opacity=".8"/>
+  <g fill="#efe3bb" opacity=".55">
+    <circle cx="278" cy="112" r="5.5"/>
+    <circle cx="298" cy="128" r="4"/>
+    <circle cx="283" cy="136" r="3"/>
+  </g>
+
+  <!-- 窗框 -->
+  <g fill="none" stroke="#1a2231" stroke-linecap="square">
+    <rect x="228" y="60" width="122" height="140" rx="2" stroke-width="7"/>
+    <path d="M289 60v140M228 130h122" stroke-width="4"/>
+    <path d="M258 60v140M320 60v140M228 95h122M228 165h122" stroke-width="2.4" opacity=".75"/>
+  </g>
+  <rect x="232" y="64" width="114" height="132" fill="url(#lattice)" opacity=".22"/>
+
+  <!-- 月光斜射入室 -->
+  <path d="M250 200 L330 200 L196 466 L138 466 Z" fill="url(#beam)" opacity=".8"/>
+
+  <!-- 地面 -->
+  <rect x="0" y="440" width="400" height="160" fill="url(#floor)"/>
+  <path d="M0 440 H400" stroke="#1f2734" stroke-width="2" opacity=".7"/>
+
+  <!-- 疑是地上霜：柔和月光斑 -->
+  <ellipse cx="168" cy="540" rx="92" ry="64" fill="url(#frost)" opacity=".55"/>
+  <ellipse cx="270" cy="562" rx="58" ry="38" fill="url(#frost)" opacity=".32"/>
+  <ellipse cx="150" cy="586" rx="60" ry="22" fill="#dbe4ec" opacity=".18"/>
+
+  <!-- 榻（床） -->
+  <g>
+    <rect x="24" y="352" width="130" height="16" rx="3" fill="#5a4636"/>
+    <rect x="24" y="368" width="130" height="52" fill="#4a3829"/>
+    <rect x="30" y="372" width="118" height="10" fill="#e7d9bd" opacity=".85"/>
+    <path d="M30 384h118" stroke="#2f2317" stroke-width="1.4" opacity=".6"/>
+    <rect x="30" y="390" width="40" height="26" rx="4" fill="#6d543f"/>
+    <rect x="30" y="400" width="130" height="20" fill="#3d2e21"/>
+    <g stroke="#2f2317" stroke-width="2">
+      <path d="M36 420v26M144 420v26M36 446h108"/>
+    </g>
+  </g>
+  <!-- 被褥 -->
+  <path d="M84 356 q26 -10 54 0 q16 6 14 20 q-2 12 -20 12 l-40 0 q-16 0 -16 -14 q0 -14 8 -18 Z" fill="#8c7a63" opacity=".9"/>
+  <path d="M92 360 q22 -7 44 0" stroke="#a8927a" stroke-width="1.6" fill="none" opacity=".8"/>
+
+  <!-- 抬头望月的人（背影，含抬袖手势） -->
+  <g transform="translate(186 470)">
+    <!-- 衣袍 -->
+    <path d="M-16 0 Q-20 -34 -8 -48 Q0 -56 8 -48 Q20 -34 16 0 Q0 6 -16 0 Z" fill="#161d2a"/>
+    <!-- 下摆 -->
+    <path d="M-16 0 Q-18 10 -14 18 L14 18 Q18 10 16 0 Z" fill="#121924"/>
+    <!-- 头（明显上仰：下颌抬起、后脑下沉） -->
+    <ellipse cx="-1" cy="-58" rx="9.6" ry="10.4" transform="rotate(-14 -1 -58)" fill="#161d2a"/>
+    <!-- 面部朝向月亮的亮边 -->
+    <path d="M7 -64 Q11 -58 8 -52" stroke="#5d6b80" stroke-width="1.2" fill="none" opacity=".5"/>
+    <!-- 发髻（向脑后） -->
+    <circle cx="-6" cy="-66" r="4.2" fill="#101620"/>
+    <!-- 抬起的左袖（指向月亮，手部在袖口） -->
+    <path d="M8 -44 Q26 -56 38 -72 Q41 -77 36 -76 Q22 -64 6 -52 Z" fill="#161d2a"/>
+    <circle cx="38" cy="-75" r="3" fill="#161d2a"/>
+    <!-- 垂下的右袖 -->
+    <path d="M-10 -42 Q-18 -32 -20 -18 Q-20 -14 -16 -14 Q-12 -26 -6 -36 Z" fill="#161d2a"/>
+  </g>
+  <!-- 月光在肩上的高光 -->
+  <path d="M-10 424 Q2 418 12 424" stroke="#fff3cd" stroke-width="1.4" fill="none" opacity=".35" stroke-linecap="round"/>
+  <!-- 抬头的视线 -->
+  <path d="M224 408 L290 168" stroke="#fff3cd" stroke-width=".7" opacity=".18" stroke-dasharray="3 9"/>
+
+  <!-- 灯火 -->
+  <g transform="translate(52 300)">
+    <ellipse cx="0" cy="30" rx="16" ry="4" fill="#0e131c" opacity=".6"/>
+    <rect x="-7" y="6" width="14" height="18" rx="2" fill="#c9a86a"/>
+    <ellipse cx="0" cy="-2" rx="4.4" ry="7" fill="#ffd479" opacity=".95"/>
+    <circle cx="0" cy="-2" r="16" fill="#ffd479" opacity=".13"/>
+  </g>
+</svg>

@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="snowSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e7eef2"/>
+      <stop offset=".45" stop-color="#dae5ea"/>
+      <stop offset="1" stop-color="#cfdde3"/>
+    </linearGradient>
+    <linearGradient id="snowMt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b8c6cd"/>
+      <stop offset="1" stop-color="#a7b6be"/>
+    </linearGradient>
+    <linearGradient id="snowMtNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8d9ea8"/>
+      <stop offset="1" stop-color="#75858f"/>
+    </linearGradient>
+    <linearGradient id="iceWater" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cddde4"/>
+      <stop offset=".5" stop-color="#bdd0d9"/>
+      <stop offset="1" stop-color="#a7bcc6"/>
+    </linearGradient>
+    <linearGradient id="strawCape" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9c9a2"/>
+      <stop offset="1" stop-color="#b7a37c"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#snowSky)"/>
+
+  <!-- 千山（层叠雪峰） -->
+  <path d="M0 268 Q34 196 66 240 Q92 200 116 234 Q142 178 170 226 Q196 190 222 230 Q250 184 280 232 Q306 200 330 236 Q356 208 400 250 L400 330 L0 330 Z" fill="url(#snowMt)" opacity=".85"/>
+  <path d="M0 300 Q40 250 70 282 Q104 246 134 280 Q166 250 198 282 Q230 252 262 284 Q296 254 328 286 Q362 262 400 288 L400 350 L0 350 Z" fill="url(#snowMtNear)" opacity=".7"/>
+  <!-- 雪峰亮面 -->
+  <g fill="#f4f9fb" opacity=".75">
+    <path d="M116 234 Q142 178 170 226 Q150 220 138 236 Z"/>
+    <path d="M222 230 Q250 184 280 232 Q258 224 240 238 Z"/>
+  </g>
+  <!-- 山坡雪线 -->
+  <g stroke="#f6fafc" stroke-width="2" fill="none" opacity=".5" stroke-linecap="round">
+    <path d="M0 300 Q40 282 70 300"/>
+    <path d="M134 280 Q166 268 198 284"/>
+    <path d="M262 284 Q296 274 328 288"/>
+  </g>
+
+  <!-- 寒江 -->
+  <path d="M0 344 L400 336 L400 600 L0 600 Z" fill="url(#iceWater)"/>
+  <g stroke="#e8f2f6" stroke-width="1.4" fill="none" opacity=".55" stroke-linecap="round">
+    <path d="M24 380 q18 -5 36 0 t36 0"/>
+    <path d="M280 392 q16 -5 32 0 t32 0"/>
+    <path d="M60 432 q18 -5 36 0 t36 0" opacity=".8"/>
+    <path d="M240 452 q16 -4 32 0 t32 0" opacity=".8"/>
+    <path d="M20 496 q20 -6 40 0 t40 0"/>
+    <path d="M286 512 q16 -5 32 0 t32 0"/>
+    <path d="M100 556 q18 -5 36 0 t36 0" opacity=".7"/>
+  </g>
+
+  <!-- 孤舟 -->
+  <g transform="translate(196 448)">
+    <!-- 舟影 -->
+    <ellipse cx="0" cy="24" rx="66" ry="9" fill="#93aab6" opacity=".3"/>
+    <!-- 船身（两端收尖，甲板平） -->
+    <path d="M-58 2 Q-52 16 -30 22 Q0 28 30 22 Q52 16 60 0 L52 8 Q22 24 -24 22 Q-48 16 -54 6 Z" fill="#6d5744"/>
+    <path d="M-58 2 Q-30 -6 0 -5 Q36 -4 60 0 L52 -4 Q22 -12 -24 -8 Q-48 -3 -54 0 Z" fill="#8b7259"/>
+    <path d="M-54 3 Q-24 9 2 9 Q34 9 58 1" stroke="#5c4938" stroke-width="1.1" fill="none" opacity=".65"/>
+    <!-- 篷 -->
+    <path d="M-18 -6 Q0 -26 20 -6 Z" fill="#a08a6b"/>
+    <path d="M-16 -6 Q0 -22 18 -6" stroke="#7f6a4f" stroke-width="1.4" fill="none"/>
+    <!-- 老人：蓑衣斗笠（坐姿侧影） -->
+    <g transform="translate(30 -2)">
+      <!-- 坐着的躯干 -->
+      <path d="M-10 -22 Q-16 -10 -15 2 Q-14 8 0 8 Q12 8 12 2 Q13 -12 6 -22 Q-2 -26 -10 -22 Z" fill="url(#strawCape)"/>
+      <!-- 蓑衣纹理 -->
+      <g stroke="#a08a63" stroke-width="1" fill="none" opacity=".65">
+        <path d="M-12 -16 Q0 -11 9 -16"/>
+        <path d="M-13 -8 Q0 -3 10 -8"/>
+        <path d="M-12 0 Q0 4 10 0"/>
+      </g>
+      <!-- 屈起的腿 -->
+      <path d="M-12 6 Q-22 12 -16 20 L4 20 Q6 12 2 8" fill="#5f6b76"/>
+      <!-- 鞋子 -->
+      <path d="M-20 20 q10 -3 14 3 q-9 3 -14 -3 Z" fill="#7d6a55"/>
+      <!-- 手臂伸向钓竿 -->
+      <path d="M8 -10 Q22 -8 30 -4" stroke="#cbb184" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <!-- 头 -->
+      <circle cx="2" cy="-26" r="7" fill="#d3a97f"/>
+      <!-- 鬓须 -->
+      <path d="M4 -22 q5 4 3 9" stroke="#f0ece2" stroke-width="2.4" fill="none" opacity=".8" stroke-linecap="round"/>
+      <!-- 斗笠 -->
+      <path d="M-10 -30 Q2 -42 14 -30 Q2 -34 -10 -30 Z" fill="#cbb184"/>
+      <path d="M-13 -30 Q2 -36 17 -30 L16 -27 Q2 -22 -12 -27 Z" fill="#ddc79b" stroke="#b39a6f" stroke-width="1"/>
+      <!-- 钓竿：带自然弯曲 -->
+      <path d="M30 -6 Q48 -18 66 -40" stroke="#7a6248" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M50 -22 Q54 -34 66 -40" stroke="#8d7558" stroke-width="1.6" fill="none" opacity=".55"/>
+      <!-- 鱼线 -->
+      <path d="M66 -40 Q68 -14 60 12" stroke="#eef4f7" stroke-width="1" fill="none" opacity=".85"/>
+      <!-- 涟漪 -->
+      <g stroke="#e8f2f7" stroke-width="1.2" fill="none" opacity=".75">
+        <ellipse cx="60" cy="14" rx="8" ry="2.4"/>
+        <ellipse cx="60" cy="14" rx="15" ry="4.2" opacity=".4"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- 落雪 -->
+  <g fill="#ffffff">
+    <circle cx="42" cy="72" r="2.6" opacity=".9"/>
+    <circle cx="104" cy="128" r="2" opacity=".8"/>
+    <circle cx="168" cy="86" r="2.4" opacity=".85"/>
+    <circle cx="238" cy="142" r="1.8" opacity=".7"/>
+    <circle cx="300" cy="76" r="2.2" opacity=".8"/>
+    <circle cx="356" cy="164" r="2.6" opacity=".85"/>
+    <circle cx="72" cy="212" r="2" opacity=".7"/>
+    <circle cx="142" cy="252" r="1.8" opacity=".6"/>
+    <circle cx="268" cy="212" r="2.4" opacity=".75"/>
+    <circle cx="332" cy="286" r="2" opacity=".65"/>
+    <circle cx="52" cy="330" r="2.2" opacity=".7"/>
+    <circle cx="248" cy="330" r="1.8" opacity=".6"/>
+    <circle cx="112" cy="384" r="2" opacity=".6"/>
+    <circle cx="330" cy="410" r="2.4" opacity=".65"/>
+    <circle cx="66" cy="470" r="2" opacity=".55"/>
+    <circle cx="300" cy="496" r="1.8" opacity=".5"/>
+    <circle cx="180" cy="536" r="2.2" opacity=".55"/>
+    <circle cx="88" cy="566" r="1.8" opacity=".5"/>
+  </g>
+
+  <!-- 近岸雪坡 -->
+  <path d="M0 548 Q60 528 120 546 Q90 600 60 600 L0 600 Z" fill="#dfe9ed" opacity=".75"/>
+  <path d="M400 566 Q350 548 310 566 Q340 600 360 600 L400 600 Z" fill="#dfe9ed" opacity=".6"/>
+</svg>

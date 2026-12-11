@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf1da"/>
+      <stop offset=".45" stop-color="#f9ddb6"/>
+      <stop offset=".78" stop-color="#f2c795"/>
+      <stop offset="1" stop-color="#eeb981"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffd9a0" stop-opacity=".95"/>
+      <stop offset=".45" stop-color="#ffc987" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#ffc987" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7e6c2"/>
+      <stop offset="1" stop-color="#ead2a4"/>
+    </linearGradient>
+    <linearGradient id="mtFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cdb79c" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#c3a988" stop-opacity=".9"/>
+    </linearGradient>
+    <linearGradient id="mtMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a68a6a" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#8f7355" stop-opacity=".95"/>
+    </linearGradient>
+    <linearGradient id="mtNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6d5a45"/>
+      <stop offset="1" stop-color="#57463a"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6e6" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#fff6e6" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff6e6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#sky)"/>
+
+  <!-- 白日 -->
+  <circle cx="268" cy="286" r="104" fill="url(#sunGlow)"/>
+  <circle cx="268" cy="286" r="30" fill="#f7b374"/>
+  <circle cx="268" cy="286" r="30" fill="none" stroke="#e79a58" stroke-width="1" opacity=".45"/>
+
+
+  <!-- 远山 -->
+  <path d="M0 330 Q46 292 92 312 Q136 286 178 308 Q224 280 262 306 Q308 284 352 306 Q380 296 400 308 L400 372 L0 372 Z" fill="url(#mtFar)"/>
+  <path d="M0 352 Q60 320 116 342 Q170 316 226 340 Q286 314 344 338 Q378 326 400 336 L400 400 L0 400 Z" fill="url(#mtMid)" opacity=".92"/>
+
+  <!-- 黄河入海：横向大江，自山隙流出向远处铺开 -->
+  <path d="M0 432 Q96 414 180 424 Q252 432 306 420 Q356 410 400 416 L400 470 Q344 462 300 470 Q240 480 168 470 Q86 460 0 470 Z" fill="url(#river)" opacity=".95"/>
+  <!-- 江心沙洲与流向线 -->
+  <path d="M92 446 Q140 438 186 444 Q150 452 104 452 Z" fill="#e2c69a" opacity=".5"/>
+  <g stroke="#e0c393" stroke-width="1.2" fill="none" opacity=".55" stroke-linecap="round">
+    <path d="M24 448 q16 -4 32 0"/>
+    <path d="M212 442 q18 -4 36 0"/>
+    <path d="M300 452 q16 -4 32 0"/>
+  </g>
+  <!-- 海平线 -->
+  <g stroke="#e4cfa4" stroke-width="1.1" opacity=".55" stroke-linecap="round">
+    <path d="M0 356h96M312 356h88" />
+    <path d="M20 366h58M330 366h50" opacity=".6"/>
+  </g>
+
+  <!-- 鹳雀楼（右侧山丘上） -->
+  <g transform="translate(310 296)">
+    <path d="M-46 60 Q-24 48 -14 34 Q0 20 14 34 Q28 48 52 60 Q16 70 -14 68 Z" fill="url(#mtNear)" opacity=".95"/>
+    <path d="M-18 42 Q2 32 20 44" stroke="#3f3229" stroke-width="1.1" fill="none" opacity=".45"/>
+    <!-- 三层楼 -->
+    <g fill="#4f4136">
+      <rect x="-3.6" y="-48" width="7.2" height="9" rx="1"/>
+      <path d="M-19 -39 L19 -39 L13 -30 L-13 -30 Z"/>
+      <rect x="-9" y="-30" width="18" height="9"/>
+      <path d="M-23 -21 L23 -21 L16 -12 L-16 -12 Z"/>
+      <rect x="-10" y="-12" width="20" height="10"/>
+      <path d="M-27 -2 L27 -2 L18 8 L-18 8 Z"/>
+      <rect x="-11" y="8" width="22" height="12"/>
+      <rect x="-13" y="20" width="26" height="5"/>
+    </g>
+  </g>
+
+  <!-- 中层雾 -->
+  <rect x="0" y="360" width="400" height="90" fill="url(#mist)"/>
+
+  <!-- 左侧近山 -->
+  <path d="M0 452 Q42 420 86 444 Q124 462 150 500 Q120 540 96 600 L0 600 Z" fill="url(#mtNear)" opacity=".95"/>
+  <path d="M0 468 Q30 448 58 466 Q84 482 100 512" fill="none" stroke="#43362c" stroke-width="1.4" opacity=".5"/>
+
+  <!-- 右下近岸（压低） -->
+  <path d="M400 486 Q364 474 344 496 Q330 516 336 552 Q340 578 350 600 L400 600 Z" fill="url(#mtNear)" opacity=".55"/>
+
+  <!-- 水面近景波纹 -->
+  <g stroke="#f9ecd0" stroke-width="1.3" fill="none" opacity=".5" stroke-linecap="round">
+    <path d="M140 560q12-4 24 0t24 0"/>
+    <path d="M250 584q10-3 20 0t20 0"/>
+    <path d="M120 588q9-3 18 0t18 0"/>
+  </g>
+</svg>

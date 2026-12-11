@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="noonSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8e7c4"/>
+      <stop offset=".4" stop-color="#f9e2b4"/>
+      <stop offset="1" stop-color="#f3d79f"/>
+    </linearGradient>
+    <radialGradient id="burnSun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff3c4" stop-opacity=".95"/>
+      <stop offset=".35" stop-color="#ffe08a" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#ffe08a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="field" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d7c88f"/>
+      <stop offset=".5" stop-color="#c4b276"/>
+      <stop offset="1" stop-color="#a9945c"/>
+    </linearGradient>
+    <linearGradient id="straw" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#efe0b8"/>
+      <stop offset="1" stop-color="#cfb98a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#noonSky)"/>
+
+  <!-- 正午太阳 -->
+  <circle cx="308" cy="96" r="150" fill="url(#burnSun)"/>
+  <circle cx="308" cy="96" r="30" fill="#fff0b8"/>
+  <g stroke="#f3c96a" stroke-width="1.4" opacity=".55" stroke-linecap="round">
+    <path d="M308 46v-14M308 146v14M258 96h-14M358 96h14M272 60l-10-10M344 132l10 10M344 60l10-10M272 132l-10 10"/>
+  </g>
+
+  <!-- 蒸腾热气 -->
+  <g stroke="#fff6dd" stroke-width="2" fill="none" opacity=".35" stroke-linecap="round">
+    <path d="M60 400 q8 -20 0 -38 q-8 -16 2 -32"/>
+    <path d="M120 420 q9 -22 0 -40 q-8 -18 3 -34"/>
+    <path d="M300 412 q8 -20 0 -38 q-8 -16 2 -32"/>
+  </g>
+
+  <!-- 远山/丘陵 -->
+  <path d="M0 350 Q60 326 120 344 Q180 322 240 342 Q300 322 360 340 Q382 334 400 338 L400 384 L0 384 Z" fill="#d8c99a" opacity=".55"/>
+
+  <!-- 稻田（块面） -->
+  <path d="M0 380 L400 372 L400 600 L0 600 Z" fill="url(#field)"/>
+  <!-- 田埂 -->
+  <g stroke="#a08d58" stroke-width="2.4" fill="none" opacity=".55">
+    <path d="M0 420 Q120 410 260 420 Q340 426 400 420"/>
+    <path d="M0 470 Q140 458 280 468 Q345 474 400 468"/>
+    <path d="M0 530 Q120 518 250 528 Q330 534 400 528"/>
+    <path d="M96 384 L74 600M212 380 L200 600M320 376 L330 600" stroke-width="2" opacity=".35"/>
+  </g>
+
+  <!-- 稻苗行列 -->
+  <g stroke="#8fa14f" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8">
+    <g>
+      <path d="M40 400 q-3 -12 2 -18 M46 400 q3 -12 -1 -18"/>
+      <path d="M72 404 q-3 -12 2 -18 M78 404 q3 -12 -1 -18"/>
+      <path d="M104 408 q-3 -12 2 -18 M110 408 q3 -12 -1 -18"/>
+      <path d="M136 412 q-3 -12 2 -18 M142 412 q3 -12 -1 -18"/>
+    </g>
+    <g opacity=".75">
+      <path d="M56 458 q-3 -13 2 -19 M62 458 q3 -13 -1 -19"/>
+      <path d="M92 462 q-3 -13 2 -19 M98 462 q3 -13 -1 -19"/>
+      <path d="M128 466 q-3 -13 2 -19 M134 466 q3 -13 -1 -19"/>
+      <path d="M164 470 q-3 -13 2 -19 M170 470 q3 -13 -1 -19"/>
+      <path d="M200 474 q-3 -13 2 -19 M206 474 q3 -13 -1 -19"/>
+    </g>
+    <g opacity=".6">
+      <path d="M244 518 q-3 -14 2 -20 M250 518 q3 -14 -1 -20"/>
+      <path d="M286 522 q-3 -14 2 -20 M292 522 q3 -14 -1 -20"/>
+      <path d="M328 526 q-3 -14 2 -20 M334 526 q3 -14 -1 -20"/>
+    </g>
+  </g>
+
+  <!-- 农夫：弯腰锄禾（侧影，比例自然） -->
+  <g transform="translate(220 430)">
+    <ellipse cx="-2" cy="62" rx="36" ry="7" fill="#9d8a55" opacity=".32"/>
+
+    <!-- 后腿（承重，较直） -->
+    <path d="M2 18 Q10 36 16 58" stroke="#5f6d7a" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <!-- 前腿（屈膝） -->
+    <path d="M-6 20 Q-18 38 -22 56" stroke="#6b7a88" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <!-- 赤脚 -->
+    <path d="M-30 58 q9 -2 12 3 q-7 3 -12 -3 Z" fill="#c99168"/>
+    <path d="M11 58 q9 -2 12 3 q-7 3 -12 -3 Z" fill="#c99168"/>
+
+    <!-- 躯干：前倾 -->
+    <path d="M4 16 Q-4 -2 -18 -10 Q-26 -12 -30 -6 Q-22 6 -14 20 Q-6 26 4 24 Z" fill="#8b9aa6"/>
+    <!-- 背部衣褶 -->
+    <path d="M-8 2 Q-2 10 2 18" stroke="#75838f" stroke-width="1.4" fill="none" opacity=".8"/>
+
+    <!-- 头（微低） -->
+    <circle cx="-32" cy="-10" r="8" fill="#cf9469"/>
+
+    <!-- 斗笠 -->
+    <path d="M-48 -14 Q-32 -30 -16 -14 Q-32 -19 -48 -14 Z" fill="#e2cb98"/>
+    <path d="M-50 -14 Q-32 -20 -14 -14 L-14 -11 Q-32 -5 -50 -11 Z" fill="url(#straw)" stroke="#bda675" stroke-width="1"/>
+    <path d="M-50 -14 Q-32 -20 -14 -14" stroke="#b8a06d" stroke-width="1" fill="none"/>
+
+    <!-- 前臂（握锄柄前端） -->
+    <path d="M-24 -4 Q-38 6 -48 18" stroke="#cf9469" stroke-width="5.4" fill="none" stroke-linecap="round"/>
+    <!-- 后臂 -->
+    <path d="M-16 4 Q-26 14 -34 24" stroke="#c48a60" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+    <!-- 锄柄：从双手延伸至地面 -->
+    <path d="M-48 18 L-14 54" stroke="#8a6c45" stroke-width="3.4" stroke-linecap="round"/>
+    <!-- 锄板 -->
+    <path d="M-16 52 L-2 46 L-4 58 L-18 60 Z" fill="#969ba0"/>
+    <path d="M-15 53 L-5 49" stroke="#7c8186" stroke-width="1.1"/>
+    <!-- 入土的土屑 -->
+    <g fill="#b09a62" opacity=".7">
+      <circle cx="-6" cy="58" r="2"/>
+      <circle cx="2" cy="54" r="1.6"/>
+      <circle cx="-2" cy="61" r="1.3"/>
+    </g>
+  </g>
+
+  <!-- 汗滴 -->
+  <g fill="#8fb6cd" opacity=".85">
+    <path d="M182 400 q3 5 0 8 q-3 -3 0 -8 Z"/>
+    <path d="M178 416 q2.6 4.4 0 7 q-2.6 -2.6 0 -7 Z" opacity=".7"/>
+    <path d="M190 434 q2.4 4 0 6.4 q-2.4 -2.4 0 -6.4 Z" opacity=".6"/>
+  </g>
+
+  <!-- 近景稻穗 -->
+  <g transform="translate(88 540)">
+    <path d="M0 60 Q-4 26 -2 0" stroke="#8fa14f" stroke-width="2" fill="none"/>
+    <g fill="#dcc46f" opacity=".95">
+      <ellipse cx="-6" cy="-2" rx="2.6" ry="5" transform="rotate(-22 -6 -2)"/>
+      <ellipse cx="0" cy="-6" rx="2.6" ry="5"/>
+      <ellipse cx="6" cy="-2" rx="2.6" ry="5" transform="rotate(22 6 -2)"/>
+      <ellipse cx="-5" cy="8" rx="2.4" ry="4.6" transform="rotate(-22 -5 8)"/>
+      <ellipse cx="1" cy="4" rx="2.4" ry="4.6"/>
+      <ellipse cx="6" cy="9" rx="2.4" ry="4.6" transform="rotate(22 6 9)"/>
+    </g>
+  </g>
+  <g transform="translate(330 556) scale(.9)">
+    <path d="M0 54 Q-4 24 -2 0" stroke="#8fa14f" stroke-width="2" fill="none"/>
+    <g fill="#dcc46f" opacity=".9">
+      <ellipse cx="-5" cy="0" rx="2.4" ry="4.6" transform="rotate(-22 -5 0)"/>
+      <ellipse cx="1" cy="-4" rx="2.4" ry="4.6"/>
+      <ellipse cx="6" cy="1" rx="2.4" ry="4.6" transform="rotate(22 6 1)"/>
+      <ellipse cx="-4" cy="10" rx="2.2" ry="4.2" transform="rotate(-22 -4 10)"/>
+      <ellipse cx="2" cy="6" rx="2.2" ry="4.2"/>
+    </g>
+  </g>
+</svg>

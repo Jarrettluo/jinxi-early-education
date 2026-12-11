@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="air" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2f9f3"/>
+      <stop offset=".5" stop-color="#e6f3ea"/>
+      <stop offset="1" stop-color="#d9ece2"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c4e5da"/>
+      <stop offset=".5" stop-color="#a9d8c9"/>
+      <stop offset="1" stop-color="#8cc7b4"/>
+    </linearGradient>
+    <linearGradient id="gooseBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".7" stop-color="#fbfdfb"/>
+      <stop offset="1" stop-color="#e8f0ea"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#air)"/>
+
+  <!-- 远处山坡 -->
+  <path d="M0 300 Q70 268 140 292 Q210 264 280 290 Q340 272 400 292 L400 340 L0 340 Z" fill="#cfe3d0" opacity=".7"/>
+
+  <!-- 垂柳 -->
+  <g stroke="#8fbf9a" fill="none" stroke-linecap="round">
+    <path d="M88 0 C92 26 88 52 80 76" stroke-width="2" opacity=".85"/>
+    <g stroke-width="1.4" opacity=".7">
+      <path d="M88 10 C74 24 68 40 66 58"/>
+      <path d="M90 22 C102 34 108 48 108 66"/>
+      <path d="M86 36 C76 48 72 60 72 74"/>
+    </g>
+  </g>
+  <g fill="#9ec9a6" opacity=".75">
+    <ellipse cx="67" cy="62" rx="2.2" ry="3.8" transform="rotate(-16 67 62)"/>
+    <ellipse cx="76" cy="46" rx="2" ry="3.4" transform="rotate(-10 76 46)"/>
+    <ellipse cx="107" cy="70" rx="2.2" ry="3.8" transform="rotate(14 107 70)"/>
+  </g>
+
+  <!-- 水面 -->
+  <rect x="0" y="330" width="400" height="270" fill="url(#water)"/>
+  <g stroke="#e7f5ef" stroke-width="1.4" fill="none" opacity=".5" stroke-linecap="round">
+    <path d="M20 360q16-5 32 0t32 0"/>
+    <path d="M300 372q14-4 28 0t28 0"/>
+    <path d="M60 404q16-5 32 0t32 0" opacity=".7"/>
+    <path d="M268 424q14-4 28 0t28 0" opacity=".7"/>
+    <path d="M28 470q18-6 36 0t36 0"/>
+    <path d="M300 500q13-4 26 0t26 0"/>
+  </g>
+
+  <!-- 水草与浮萍 -->
+  <g stroke="#79b79c" stroke-width="1.6" fill="none" opacity=".55" stroke-linecap="round">
+    <path d="M36 600 C34 574 40 556 34 536"/>
+    <path d="M44 600 C46 578 40 562 46 544"/>
+    <path d="M366 600 C364 578 370 560 364 542"/>
+  </g>
+  <g fill="#a9d8bd" opacity=".65">
+    <circle cx="352" cy="524" r="5"/>
+    <circle cx="362" cy="518" r="3.4"/>
+    <circle cx="60" cy="520" r="4"/>
+    <circle cx="50" cy="528" r="3"/>
+  </g>
+
+  <!-- 白鹅：曲项向天歌 -->
+  <g transform="translate(198 452)">
+    <!-- 水中倒影 -->
+    <ellipse cx="0" cy="56" rx="70" ry="15" fill="#7fb9a2" opacity=".26"/>
+    <ellipse cx="2" cy="52" rx="52" ry="11" fill="#8cc4ad" opacity=".2"/>
+
+    <!-- 尾羽 -->
+    <path d="M-54 -6 Q-82 -14 -88 -2 Q-78 10 -54 8 Z" fill="#f7fbf8"/>
+    <path d="M-56 -2 Q-78 -4 -82 2" stroke="#e2ece5" stroke-width="1.2" fill="none"/>
+
+    <!-- 身体：略前倾，胸部饱满 -->
+    <ellipse cx="-4" cy="10" rx="62" ry="34" fill="url(#gooseBody)"/>
+    <ellipse cx="2" cy="6" rx="54" ry="28" fill="#ffffff" opacity=".95"/>
+
+    <!-- 颈：S 形上扬，明确"曲项" -->
+    <path d="M30 6
+             C34 -14 22 -30 26 -48
+             C30 -64 42 -74 52 -78
+             L58 -70
+             C48 -66 40 -58 38 -46
+             C35 -32 46 -16 44 6 Z"
+          fill="#ffffff"/>
+    <!-- 颈背的暗部，塑造体积 -->
+    <path d="M36 4 C40 -16 28 -32 32 -50 C36 -62 44 -70 52 -76"
+          stroke="#e7efe9" stroke-width="2" fill="none" opacity=".8"/>
+
+    <!-- 头：仰起 -->
+    <ellipse cx="56" cy="-80" rx="14" ry="12.6" transform="rotate(-18 56 -80)" fill="#ffffff"/>
+    <!-- 头顶冠（红色） -->
+    <path d="M48 -92 q6 -8 14 -3 q6 5 2 9 q-8 4 -16 -6 Z" fill="#e4553c" opacity=".9"/>
+    <!-- 张口向天的喙 -->
+    <path d="M66 -88 L92 -96 L68 -79 Z" fill="#e8943f"/>
+    <path d="M67 -84 L88 -90" stroke="#b96f26" stroke-width="1.2" opacity=".8"/>
+    <!-- 咽喉微启（歌唱感） -->
+    <path d="M64 -79 q6 2 10 -1" stroke="#d98a3c" stroke-width="1.4" fill="none" opacity=".6"/>
+    <!-- 眼 -->
+    <circle cx="59" cy="-84" r="1.9" fill="#3a3230"/>
+    <circle cx="59.6" cy="-84.6" r=".6" fill="#fff"/>
+
+    <!-- 翅羽（层层叠叠，更精致） -->
+    <path d="M-20 -14 Q6 -24 30 -12 Q14 2 -12 2 Z" fill="#f3f8f4" stroke="#dfe9e2" stroke-width="1"/>
+    <path d="M-14 -10 Q4 -18 22 -10 Q8 -2 -8 -2 Z" fill="#fbfdfb"/>
+    <g stroke="#e4ece6" stroke-width="1.1" fill="none" opacity=".95">
+      <path d="M-12 -8 Q2 -14 16 -9"/>
+      <path d="M-14 -3 Q0 -8 13 -4"/>
+      <path d="M-8 -18 Q6 -22 20 -16"/>
+    </g>
+
+    <!-- 红掌：置于水面下，脚下有圆形涟漪 -->
+    <g fill="#dc7444">
+      <path d="M-18 38 q9 -6 14 1 l-3 10 q-9 -1 -11 -7 Z"/>
+      <path d="M10 40 q9 -6 14 1 l-3 10 q-9 -1 -11 -7 Z"/>
+    </g>
+    <g stroke="#c25f33" stroke-width="1" fill="none" opacity=".75">
+      <path d="M-16 42 l3 7M-12 41 l1 8"/>
+      <path d="M12 44 l3 7M16 43 l1 8"/>
+    </g>
+
+    <!-- 拨清波：椭圆涟漪（同心扩散） -->
+    <g stroke="#e9f6f0" fill="none" stroke-linecap="round">
+      <ellipse cx="-14" cy="42" rx="16" ry="5" stroke-width="1.5" opacity=".85"/>
+      <ellipse cx="-14" cy="42" rx="26" ry="8" stroke-width="1.2" opacity=".5"/>
+      <ellipse cx="14" cy="44" rx="14" ry="4.4" stroke-width="1.5" opacity=".8"/>
+      <ellipse cx="14" cy="44" rx="23" ry="7" stroke-width="1.1" opacity=".45"/>
+    </g>
+    <!-- 身体与水面接触处的波纹 -->
+    <path d="M-62 30 Q-34 40 0 36 Q36 32 60 26" stroke="#dff0e7" stroke-width="1.4" fill="none" opacity=".7"/>
+    <path d="M-70 38 Q-40 50 2 46 Q44 42 68 34" stroke="#dff0e7" stroke-width="1.1" fill="none" opacity=".45"/>
+  </g>
+
+  <!-- 小荷叶 -->
+  <g opacity=".8">
+    <ellipse cx="318" cy="560" rx="26" ry="10" fill="#8fc7ac"/>
+    <path d="M318 560 l14-4 M318 560 l12 6" stroke="#6ea98d" stroke-width="1" opacity=".6"/>
+
+  </g>
+</svg>

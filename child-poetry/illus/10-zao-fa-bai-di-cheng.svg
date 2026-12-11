@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="dawnSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9f1f6"/>
+      <stop offset=".3" stop-color="#fbe9d3"/>
+      <stop offset=".55" stop-color="#f9d6b3"/>
+      <stop offset=".78" stop-color="#f3bfa0"/>
+      <stop offset="1" stop-color="#e7ae94"/>
+    </linearGradient>
+    <radialGradient id="riseSun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff0c0" stop-opacity=".95"/>
+      <stop offset=".4" stop-color="#ffd48a" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#ffd48a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mtFarLayer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c8b8ae" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#b7a396" stop-opacity=".75"/>
+    </linearGradient>
+    <linearGradient id="mtMidLayer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9c8a80" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#85736a" stop-opacity=".88"/>
+    </linearGradient>
+    <linearGradient id="mtNearLayer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b5b52"/>
+      <stop offset="1" stop-color="#4e423b"/>
+    </linearGradient>
+    <linearGradient id="yangtze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4d3ae"/>
+      <stop offset=".5" stop-color="#e9be9b"/>
+      <stop offset="1" stop-color="#d9ab8a"/>
+    </linearGradient>
+    <linearGradient id="cloudBand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff4e4" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#fff4e4" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#fff4e4" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#dawnSky)"/>
+
+  <!-- 朝阳 -->
+  <circle cx="286" cy="238" r="150" fill="url(#riseSun)"/>
+  <circle cx="286" cy="238" r="26" fill="#ffe0a4"/>
+  <circle cx="286" cy="238" r="26" fill="none" stroke="#f6c37d" stroke-width="1.2" opacity=".6"/>
+
+  <!-- 彩云 -->
+  <rect x="0" y="150" width="400" height="80" fill="url(#cloudBand)" opacity=".7"/>
+  <rect x="0" y="196" width="400" height="56" fill="url(#cloudBand)" opacity=".45"/>
+  <g fill="#fff2e0" opacity=".55">
+    <ellipse cx="86" cy="176" rx="60" ry="12"/>
+    <ellipse cx="284" cy="164" rx="74" ry="13"/>
+    <ellipse cx="196" cy="206" rx="52" ry="9"/>
+  </g>
+
+  <!-- 白帝城：远处山崖与城楼 -->
+  <g>
+    <path d="M40 300 Q70 240 96 276 Q118 246 142 280 Q160 262 178 288 L178 316 L40 316 Z" fill="#8f7d72" opacity=".8"/>
+    <!-- 城楼两层 -->
+    <g fill="#5b4a40" opacity=".92">
+      <rect x="82" y="262" width="30" height="5"/>
+      <path d="M76 262 L88 248 L106 248 L118 262 Z"/>
+      <rect x="88" y="262" width="18" height="12"/>
+      <rect x="78" y="274" width="38" height="4"/>
+      <path d="M72 278 L84 264 L110 264 L122 278 Z" fill="#6d5a4d"/>
+      <rect x="84" y="278" width="26" height="14"/>
+      <rect x="74" y="292" width="46" height="5"/>
+    </g>
+    <!-- 崖上松 -->
+    <path d="M150 288 q6 -14 2 -22" stroke="#4e4239" stroke-width="1.8" fill="none"/>
+    <g fill="#5d6b52" opacity=".8">
+      <ellipse cx="151" cy="264" rx="11" ry="4"/>
+      <ellipse cx="144" cy="268" rx="7" ry="3"/>
+    </g>
+  </g>
+
+  <!-- 层叠远山 -->
+  <path d="M0 322 Q48 288 92 312 Q134 284 176 310 Q220 282 262 308 Q310 282 350 306 Q378 296 400 302 L400 356 L0 356 Z" fill="url(#mtFarLayer)"/>
+  <path d="M0 344 Q56 312 112 336 Q168 308 224 334 Q284 306 340 332 Q372 322 400 328 L400 380 L0 380 Z" fill="url(#mtMidLayer)" opacity=".9"/>
+
+  <!-- 江雾 -->
+  <rect x="0" y="352" width="400" height="64" fill="url(#cloudBand)" opacity=".8"/>
+
+  <!-- 长江 -->
+  <path d="M0 386 L400 372 L400 600 L0 600 Z" fill="url(#yangtze)"/>
+  <g stroke="#f7e2c6" stroke-width="1.3" fill="none" opacity=".5" stroke-linecap="round">
+    <path d="M16 408 q20 -5 40 0 t40 0 t40 0"/>
+    <path d="M264 422 q18 -4 36 0 t36 0"/>
+    <path d="M52 458 q20 -5 40 0 t40 0"/>
+    <path d="M240 480 q18 -4 36 0 t36 0"/>
+    <path d="M12 522 q22 -5 44 0 t44 0 t44 0"/>
+    <path d="M268 544 q18 -4 36 0 t36 0"/>
+    <path d="M120 574 q20 -5 40 0 t40 0"/>
+  </g>
+
+  <!-- 轻舟 -->
+  <g transform="translate(196 470)">
+    <ellipse cx="0" cy="26" rx="58" ry="8" fill="#c69b7c" opacity=".35"/>
+    <!-- 帆：受风鼓起 -->
+    <path d="M5 -80 Q34 -56 28 -12 L5 -12 Z" fill="#fffaf0" opacity=".95"/>
+    <path d="M5 -80 Q-10 -52 -6 -12 L5 -12 Z" fill="#f3e6d3"/>
+    <path d="M5 -80 Q24 -58 22 -14" stroke="#e8dcc8" stroke-width="1" fill="none" opacity=".7"/>
+    <path d="M5 -82 L5 -10" stroke="#8a6f56" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- 船身（底弧闭合、首尾翘起） -->
+    <path d="M-46 4 Q-40 20 -18 26 Q6 30 30 24 Q46 18 52 2 Q30 12 2 12 Q-28 12 -46 4 Z" fill="#7a5f48"/>
+    <path d="M-46 4 Q-24 -6 2 -6 Q30 -6 52 2 Q30 -1 2 -1 Q-26 -1 -46 4 Z" fill="#9c7f61"/>
+    <path d="M-44 4 Q-20 9 2 9 Q28 9 50 2" stroke="#6a5240" stroke-width="1.1" fill="none" opacity=".65"/>
+    <!-- 船夫 -->
+    <g transform="translate(-22 -4)">
+      <circle cx="0" cy="-16" r="6" fill="#a87d58"/>
+      <path d="M-5 -24 Q0 -30 5 -24 L6 -22 L-6 -22 Z" fill="#d8c193"/>
+      <path d="M-7 -10 Q-8 4 -4 12 L6 12 Q8 2 7 -10 Q0 -15 -7 -10 Z" fill="#6f8290"/>
+      <path d="M7 -6 L26 6" stroke="#8a6a4a" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M26 6 L30 18 L22 20 Z" fill="#8a7a6a" opacity=".8"/>
+    </g>
+  </g>
+
+  <!-- 两岸猿声：崖壁与猿 -->
+  <g>
+    <path d="M0 380 Q24 364 40 392 Q58 424 44 484 Q30 540 48 600 L0 600 Z" fill="url(#mtNearLayer)" opacity=".92"/>
+    <!-- 崖上藤蔓 -->
+    <g stroke="#5f6f52" stroke-width="1.4" fill="none" opacity=".55">
+      <path d="M20 400 q10 20 6 42"/>
+      <path d="M30 424 q-8 18 -4 36"/>
+    </g>
+    <!-- 猿影 -->
+    <g transform="translate(30 406)" fill="#3d332c" opacity=".8">
+      <ellipse cx="0" cy="0" rx="7" ry="8"/>
+      <circle cx="0" cy="-9" r="4.4"/>
+      <path d="M-7 4 q-8 6 -6 14" stroke="#3d332c" stroke-width="2" fill="none"/>
+      <path d="M7 4 q8 6 6 14" stroke="#3d332c" stroke-width="2" fill="none"/>
+    </g>
+  </g>
+  <g>
+    <path d="M400 400 Q372 384 356 412 Q338 448 354 504 Q368 552 352 600 L400 600 Z" fill="url(#mtNearLayer)" opacity=".9"/>
+    <g transform="translate(370 430) scale(.9)" fill="#3d332c" opacity=".75">
+      <ellipse cx="0" cy="0" rx="6.6" ry="7.6"/>
+      <circle cx="0" cy="-8.4" r="4.2"/>
+      <path d="M-6 4 q-7 6 -5 13" stroke="#3d332c" stroke-width="1.8" fill="none"/>
+    </g>
+  </g>
+
+  <!-- 猿啼声波 -->
+  <g stroke="#fff3dd" fill="none" opacity=".5" stroke-linecap="round">
+    <path d="M52 386 q12 -8 24 0" stroke-width="1.5"/>
+    <path d="M46 374 q18 -12 36 0" stroke-width="1.2" opacity=".7"/>
+    <path d="M40 362 q24 -16 48 0" stroke-width="1" opacity=".45"/>
+    <path d="M350 408 q-10 -7 -20 0" stroke-width="1.4" opacity=".6"/>
+    <path d="M356 396 q-15 -11 -30 0" stroke-width="1" opacity=".4"/>
+  </g>
+
+  <!-- 万重山前景 -->
+  <path d="M0 536 Q40 508 76 534 Q100 554 118 600 L0 600 Z" fill="url(#mtNearLayer)" opacity=".62"/>
+  <path d="M400 558 Q368 532 340 558 Q318 576 306 600 L400 600 Z" fill="url(#mtNearLayer)" opacity=".58"/>
+  <g stroke="#3f342d" stroke-width="1.2" fill="none" opacity=".45">
+    <path d="M30 546 q10 -16 18 -4"/>
+    <path d="M348 566 q-8 -14 -16 -4"/>
+  </g>
+</svg>
