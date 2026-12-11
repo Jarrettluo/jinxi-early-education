@@ -382,6 +382,7 @@ function openStory(poolIdx, autoplay){
   loadStoryContent(entry).then(function(content){
     renderContent(content);
     if (autoplay){ errorCount = 0; playChunk(0); }
+    else { prefetchChunk(0); }   // 打开即预取首段，点播放秒出声
   }).catch(function(err){
     paper.innerHTML = '<div class="empty">加载失败：' + escapeHTML(err.message) + '</div>';
   });
@@ -392,18 +393,23 @@ function renderContent(raw){
   var paras = text.split(/\n+/).map(function(p){ return p.trim(); }).filter(Boolean);
   if (!paras.length) paras = [text];
 
-  // 按段落 -> 句子 -> 合并成 ~170 字的朗读块，块与段落绑定
+  // 按段落 -> 句子 -> 合并成朗读块；首块更短（~70字）以便更快出声
   var chunks = [];
   var paraChunks = [];
+  var isFirst = true;
   paras.forEach(function(p){
     var sents = splitSentences(p);
     var buf = '';
     var local = [];
     sents.forEach(function(sn){
-      if ((buf + sn).length > 170 && buf){ local.push(buf); chunks.push(buf); buf = ''; }
+      var limit = isFirst ? 70 : 170;
+      if ((buf + sn).length > limit && buf){
+        local.push(buf); chunks.push(buf); buf = '';
+        isFirst = false;
+      }
       buf += sn;
     });
-    if (buf){ local.push(buf); chunks.push(buf); }
+    if (buf){ local.push(buf); chunks.push(buf); isFirst = false; }
     paraChunks.push(local);
   });
   if (!chunks.length){ chunks = [paras.join('')]; paraChunks = [[chunks[0]]]; }
